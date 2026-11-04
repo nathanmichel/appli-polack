@@ -1,0 +1,127 @@
+# Déploie l'API sur le serveur (instance OVHcloud Public Cloud, Ubuntu) à chaque modification
+# de l'API sur main, ou à la main (onglet Actions → « Déployer l'API » → Run workflow).
+#
+# Secrets requis : DEPLOY_HOST (adresse IP du serveur), DEPLOY_SSH_KEY (clé privée SSH),
+# API_DOMAIN (ex. api.polack.fr, pointant vers DEPLOY_HOST), API_DB_PASSWORD (mot de passe de
+# l'utilisateur polack_api), DATABASE_URL (déjà utilisé par l'import ; on en reprend hôte et base).
+# Tant que le serveur n'est pas configuré, le workflow s'arrête proprement (sans erreur).
+name: Déployer l'API
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/**"
+      - "models/**"
+      - "db/**"
+      - "Dockerfile"
+      - "deploy/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/deployer-api.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deployer-api
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DEPLOY_USER: ubuntu
+    steps:
+      - name: Vérifier que le serveur est configuré
+        id: config
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          API_DOMAIN: ${{ secrets.API_DOMAIN }}
+          API_DB_PASSWORD: ${{ secrets.API_DB_PASSWORD }}
+        run: |
+          missing=""
+          for name in DEPLOY_HOST DEPLOY_SSH_KEY API_DOMAIN API_DB_PASSWORD; do
+            [ -z "${!name}" ] && missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice::Déploiement ignoré : secrets manquants :$missing (voir le README, « Déploiement »)."
+            echo "pret=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "pret=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.pret == 'true'
+
+      - name: Préparer la connexion SSH et l'adresse de la base en lecture seule
+        if: steps.config.outputs.pret == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          API_DB_PASSWORD: ${{ secrets.API_DB_PASSWORD }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          ssh-keyscan -T 20 "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # Même hôte, port et base que l'import, mais avec l'utilisateur en lecture seule.
+          url=$(python3 - <<'EOF'
+          import os
+          import urllib.parse as u
+          p = u.urlsplit(os.environ["DATABASE_URL"])
+          password = u.quote(os.environ["API_DB_PASSWORD"], safe="")
+          netloc = f"polack_api:{password}@{p.hostname}" + (f":{p.port}" if p.port else "")
+          print(u.urlunsplit((p.scheme, netloc, p.path, p.query, p.fragment)))
+          EOF
+          )
+          echo "::add-mask::$url"
+          echo "API_DATABASE_URL=$url" >> "$GITHUB_ENV"
+
+      - name: Installer Docker sur le serveur (première fois seulement)
+        if: steps.config.outputs.pret == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy "$DEPLOY_USER@$DEPLOY_HOST" \
+            'command -v docker >/dev/null || (sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq docker.io docker-compose-v2 && sudo systemctl enable --now docker)'
+
+      - name: Copier le code de l'API et sa configuration
+        if: steps.config.outputs.pret == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          API_DOMAIN: ${{ secrets.API_DOMAIN }}
+        run: |
+          tar czf - --exclude=./.git --exclude=./mobile --exclude=./data --exclude=./.venv --exclude=./tests . \
+            | ssh -i ~/.ssh/deploy "$DEPLOY_USER@$DEPLOY_HOST" 'mkdir -p ~/polack && tar xzf - -C ~/polack'
+          # Valeurs entre apostrophes : Docker Compose n'y interprète pas les « $ ».
+          printf "API_DOMAIN='%s'\nAPI_DATABASE_URL='%s'\n" "$API_DOMAIN" "$API_DATABASE_URL" \
+            | ssh -i ~/.ssh/deploy "$DEPLOY_USER@$DEPLOY_HOST" 'umask 077 && cat > ~/polack/deploy/.env'
+
+      - name: Démarrer l'API
+        if: steps.config.outputs.pret == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy "$DEPLOY_USER@$DEPLOY_HOST" \
+            'cd ~/polack && sudo docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build --remove-orphans && sudo docker image prune -f'
+
+      - name: Vérifier que l'API répond en HTTPS
+        if: steps.config.outputs.pret == 'true'
+        env:
+          API_DOMAIN: ${{ secrets.API_DOMAIN }}
+        run: |
+          # Le premier déploiement attend l'obtention du certificat HTTPS (quelques dizaines de secondes).
+          for attempt in $(seq 1 30); do
+            if curl -fsS "https://$API_DOMAIN/sante"; then
+              echo
+              echo "API en ligne : https://$API_DOMAIN"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::L'API ne répond pas sur https://$API_DOMAIN/sante (DNS, ports 80/443 ou utilisateur polack_api ?)."
+          exit 1

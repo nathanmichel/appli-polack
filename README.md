@@ -261,8 +261,21 @@ secret `API_DB_PASSWORD` (16 caractères ou plus) en plus de `DATABASE_URL`.
 
 ### Déploiement
 
-Sur une petite instance OVHcloud Public Cloud (Ubuntu, Docker installé), avec un nom de domaine
-pointant vers son adresse IP :
+Automatique : le workflow **« Déployer l'API »** (`.github/workflows/deployer-api.yml`) installe
+Docker sur le serveur si besoin, y copie le code de l'API, écrit sa configuration et la démarre
+derrière HTTPS, puis vérifie `https://<domaine>/sante`. Il se relance à chaque modification de
+l'API sur `main` ; tant que ses secrets manquent, il s'arrête sans erreur. Secrets à créer :
+
+| Secret | Valeur |
+|---|---|
+| `DEPLOY_HOST` | adresse IP du serveur (instance OVHcloud Public Cloud, Ubuntu 24.04) |
+| `DEPLOY_SSH_KEY` | clé privée SSH dont la clé publique a été donnée à l'instance |
+| `API_DOMAIN` | domaine de l'API, ex. `api.polack.fr` (enregistrement DNS A vers l'IP) |
+| `API_DB_PASSWORD` | mot de passe de l'utilisateur `polack_api` (créé par le workflow « Utilisateur lecture seule de l'API ») |
+
+L'adresse de la base en lecture seule est déduite de `DATABASE_URL` (même hôte et même base).
+
+À la main, sur une instance avec Docker et un nom de domaine pointant vers son adresse IP :
 
 ```bash
 git clone https://github.com/nathanmichel/appli-polack.git && cd appli-polack
