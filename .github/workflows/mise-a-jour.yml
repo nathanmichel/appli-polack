@@ -1,0 +1,60 @@
+# Mise à jour automatique de la base à partir de data.assemblee-nationale.fr.
+#
+# Le portail republie ses archives chaque jour (vers 3 h, puis en fin de matinée et en début
+# d'après-midi, heure de Paris). L'import est idempotent : il ajoute les nouveaux scrutins,
+# dossiers et comptes rendus, met à jour ce qui a changé et supprime ce qui a disparu.
+#
+# Prérequis : un secret de dépôt DATABASE_URL pointant vers la base PostgreSQL de production,
+# au format postgresql+psycopg://utilisateur:motdepasse@hôte:5432/base?sslmode=require
+name: Mise à jour des données
+
+on:
+  schedule:
+    # Heures UTC : 5 h 17 et 15 h 17 (6 h 17 / 16 h 17 à Paris en hiver, une heure de plus en été).
+    - cron: "17 5,15 * * *"
+  workflow_dispatch: # lancement manuel depuis l'onglet Actions
+
+concurrency:
+  group: mise-a-jour-donnees
+  cancel-in-progress: false # ne jamais interrompre un import en cours
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Installer les dépendances
+        run: uv sync --frozen
+
+      - name: Vérifier que le secret DATABASE_URL est défini
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Secret DATABASE_URL absent : Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Importer les données
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: uv run python -m scripts.import_fr_assemblee
+
+      - name: Publier le rapport de vérification
+        if: success()
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          {
+            echo '## Rapport après import'
+            echo '```'
+            uv run python -m scripts.report --sample-size 0
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

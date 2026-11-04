@@ -55,6 +55,33 @@ Options utiles :
 | `--offline` | n'utilise que les archives déjà téléchargées |
 | `--verbose` | journal détaillé |
 
+## Mise à jour automatique
+
+Le portail republie ses archives chaque jour. Le workflow GitHub Actions
+`.github/workflows/mise-a-jour.yml` relance l'import **deux fois par jour** (5 h 17 et 15 h 17 UTC)
+vers la base de production : nouveaux scrutins, nouveaux dossiers et documents, nouveaux comptes
+rendus (publiés quelques jours après chaque séance), corrections et suppressions de la source.
+Le rapport de vérification est publié dans le résumé de chaque exécution (onglet **Actions**), et
+GitHub envoie un e-mail en cas d'échec.
+
+Mise en service :
+
+1. créer une base PostgreSQL hébergée (16 ou plus) ;
+2. dans le dépôt GitHub : **Settings → Secrets and variables → Actions → New repository secret**,
+   nom `DATABASE_URL`, valeur
+   `postgresql+psycopg://utilisateur:motdepasse@hôte:5432/base?sslmode=require` ;
+3. onglet **Actions → Mise à jour des données → Run workflow** pour un premier import (environ
+   3 minutes), ensuite tout est automatique.
+
+Sur une machine à soi (base SQLite locale par exemple), l'équivalent est une tâche cron :
+
+```
+17 6,16 * * *  cd /chemin/vers/appli-polack && uv run python -m scripts.import_fr_assemblee >> data/import.log 2>&1
+```
+
+Le workflow `.github/workflows/tests.yml` lance les tests sous SQLite **et** sous PostgreSQL à
+chaque envoi de code, pour qu'une modification ne casse pas la mise à jour de production.
+
 ## Vérifier le résultat
 
 ```bash
@@ -189,9 +216,11 @@ reconnue et mise à niveau sans perte. À la main : `uv run alembic upgrade head
 `DATABASE_URL`). Pour modifier le schéma : changer `models/schema.py`, puis
 `uv run alembic revision --autogenerate -m "description"` et relire le fichier généré.
 
-Pour passer à PostgreSQL : installer un pilote (`uv add "psycopg[binary]"`) puis lancer l'import
-avec `--db-url postgresql+psycopg://utilisateur@hôte/base`. Le code d'upsert utilise
-`INSERT … ON CONFLICT`, disponible sur les deux moteurs.
+PostgreSQL (moteur de production) : le pilote `psycopg` est installé avec le projet ; lancer
+l'import avec `--db-url postgresql+psycopg://utilisateur@hôte/base` ou la variable `DATABASE_URL`.
+Testé en réel : import complet et relance identiques à SQLite. Pour lancer les tests contre une
+base PostgreSQL **jetable** (elle est entièrement vidée) :
+`TEST_DATABASE_URL=postgresql+psycopg://… uv run pytest`.
 
 ## Organisation du code
 

@@ -1,0 +1,43 @@
+# Tests à chaque envoi de code, sous SQLite et sous PostgreSQL (moteur de production).
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: appli
+          POSTGRES_PASSWORD: appli
+          POSTGRES_DB: appli_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U appli"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Installer les dépendances
+        run: uv sync --frozen
+
+      - name: Tests sous SQLite
+        run: uv run pytest -q
+
+      - name: Tests sous PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://appli:appli@localhost:5432/appli_test
+        run: uv run pytest -q

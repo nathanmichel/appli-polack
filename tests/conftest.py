@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import zipfile
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -21,9 +22,18 @@ def load_fixture(name: str) -> dict:
     return json.loads((FIXTURES_DIR / name).read_text(encoding="utf-8"))
 
 
+# Par défaut, SQLite en mémoire. Avec TEST_DATABASE_URL (ex. une base PostgreSQL jetable en CI),
+# chaque test repart d'un schéma vide sur cette base. ATTENTION : la base est entièrement vidée.
+TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+
+
 @pytest.fixture
 def session() -> Iterator[Session]:
-    engine = get_engine("sqlite://")
+    engine = get_engine(TEST_DATABASE_URL or "sqlite://")
+    if TEST_DATABASE_URL:
+        with engine.begin() as connection:
+            connection.exec_driver_sql("DROP SCHEMA public CASCADE")
+            connection.exec_driver_sql("CREATE SCHEMA public")
     init_db(engine)
     with Session(engine) as db_session:
         yield db_session
