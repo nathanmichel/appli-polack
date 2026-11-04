@@ -41,3 +41,17 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql+psycopg://appli:appli@localhost:5432/appli_test
         run: uv run pytest -q
+
+  image-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construire l'image Docker de l'API
+        run: docker build -t polack-api .
+
+      - name: Vérifier que l'API démarre dans le conteneur
+        run: |
+          docker run --rm polack-api /app/.venv/bin/python -c \
+            "from api.main import create_app; print(create_app().title)"
