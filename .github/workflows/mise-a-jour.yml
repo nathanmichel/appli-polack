@@ -33,14 +33,10 @@ jobs:
       - name: Installer les dépendances
         run: uv sync --frozen
 
-      - name: Vérifier que le secret DATABASE_URL est défini
+      - name: Vérifier le secret DATABASE_URL (sans afficher le mot de passe)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "::error::Secret DATABASE_URL absent : Settings > Secrets and variables > Actions."
-            exit 1
-          fi
+        run: uv run python -m scripts.check_database_url
 
       - name: Importer les données
         env:
