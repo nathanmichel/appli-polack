@@ -143,6 +143,7 @@ class TexteDepute(BaseModel):
 
 
 class Etape(BaseModel):
+    code: str  # ex. AN1 (1re lecture à l'Assemblée), SN1 (au Sénat), CMP, CC, PROM…
     libelle: str
     date: dt.date | None
 

@@ -100,6 +100,7 @@ def test_dossier_detail_with_path(client: TestClient) -> None:
     assert body["titre"].startswith("Améliorer le traitement des maladies")
     assert body["procedure"] == "Proposition de loi ordinaire"
     assert body["parcours"] and body["parcours"][0]["date"]
+    assert body["parcours"][0]["code"] == "AN1"
     assert body["nombre_scrutins"] >= 1
     assert body["lien_source"].startswith("https://www.assemblee-nationale.fr/dyn/17/dossiers/")
 

@@ -115,7 +115,7 @@ def dossier_detail(session: Session, source_id: str) -> schemas.DossierDetail:
         **dossier_summary(dossier).model_dump(),
         derniere_etape=last_step,
         parcours=[
-            schemas.Etape(libelle=label or code, date=date)
+            schemas.Etape(code=code, libelle=label or code, date=date)
             for label, code, date in root_steps_with_start_date(session, dossier.id)
         ],
         auteurs=_authors(session, dossier.id),

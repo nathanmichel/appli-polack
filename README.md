@@ -5,7 +5,7 @@ Ce dépôt contient le socle de l'application mobile **Polack** :
 - un **pipeline de données** qui récupère automatiquement les données ouvertes des parlements et
   les stocke dans une base PostgreSQL (mise à jour deux fois par jour) ;
 - une **API en lecture seule** (`api/`) qui sert ces données à l'application ;
-- bientôt, l'**application mobile** (`mobile/`, React Native avec Expo).
+- l'**application mobile** (`mobile/`, React Native avec Expo) : voir [mobile/README.md](mobile/README.md).
 
 Périmètre actuel : l'Assemblée nationale (France), législature en cours (17e).
 
