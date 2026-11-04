@@ -253,7 +253,9 @@ class DossierLinker:
         self._idf = _idf(self._words.values())
         self._extended_idf = _idf(self._extended_words.values())
 
-        self._sitting_steps: dict[str, dict[str, str | None]] = {}
+        self._sitting_steps: dict[str, dict[str, str]] = {}
+        # Candidats supplémentaires réservés aux points d'ordre du jour (voir add_sitting_dossiers).
+        self._cited_in_sitting: dict[str, set[str]] = {}
         self._vote_steps: dict[str, tuple[str, str]] = {}
         for parsed in dossiers:
             for step in parsed.steps:
@@ -287,7 +289,6 @@ class DossierLinker:
                     )
         return None
 
-
     def link_agenda_item(self, sitting_ref: str | None, title: str) -> DossierLink | None:
         """Rattache un point de l'ordre du jour (ex. « Lutte contre les fermetures abusives de
         comptes bancaires ») à l'un des dossiers débattus dans la séance.
@@ -296,7 +297,8 @@ class DossierLinker:
         un seul dossier a été débattu : un point « Dépôt de motions de censure » ne doit pas
         être rattaché au texte discuté ensuite.
         """
-        sitting = self._sitting_steps.get(sitting_ref or "", {})
+        debated: dict[str, str | None] = dict(self._sitting_steps.get(sitting_ref or "", {}))
+        sitting = {**{uid: None for uid in self._cited_in_sitting.get(sitting_ref or "", ())}, **debated}
         if not sitting:
             return None
         words = _words(text_designation(title))
@@ -322,16 +324,18 @@ class DossierLinker:
         return len(shared) >= 2 and sum(self._extended_idf[w] for w in shared) > TITLE_SCORE_MARGIN
 
     def add_sitting_dossiers(self, dossiers_by_sitting: Mapping[str, Iterable[str]]) -> None:
-        """Ajoute aux candidats d'une séance les dossiers cités par ses scrutins.
+        """Ajoute aux candidats d'une séance, pour les points d'ordre du jour seulement, les
+        dossiers cités par ses scrutins.
 
         L'étape « discussion en séance » d'un dossier ne référence pas toujours la séance
         (ex. lecture d'un texte de CMP), alors que les scrutins de la séance le citent.
+        Le rattachement des scrutins (`link`) n'est pas modifié : sa fiabilité a été mesurée
+        sans ces candidats.
         """
         for sitting_ref, dossier_uids in dossiers_by_sitting.items():
-            steps = self._sitting_steps.setdefault(sitting_ref, {})
-            for dossier_uid in dossier_uids:
-                if dossier_uid in self._words:
-                    steps.setdefault(dossier_uid, None)
+            known = {uid for uid in dossier_uids if uid in self._words}
+            if known:
+                self._cited_in_sitting.setdefault(sitting_ref, set()).update(known)
 
 
 def _idf(vocabularies: Iterable[frozenset[str]]) -> dict[str, float]:

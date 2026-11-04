@@ -170,8 +170,10 @@ def _parse_speech(report_uid: str, paragraph: Element, agenda_item: str | None) 
     name = _optional(speaker.findtext(f"{NS}nom")) if speaker is not None else None
     actor = paragraph.get("id_acteur") or ""
     text_element = paragraph.find(f"{NS}texte")
+    # id_syceron est unique et toujours présent dans les données actuelles ; à défaut, la position.
+    paragraph_id = paragraph.get("id_syceron") or f"pos{paragraph.get('ordre_absolu_seance')}"
     return SpeechRecord(
-        source_id=f"{report_uid}:{paragraph.get('id_syceron')}",
+        source_id=f"{report_uid}:{paragraph_id}",
         agenda_item_source_id=agenda_item,
         position=parse_int(paragraph.get("ordre_absolu_seance")),
         speaker_source_id=actor if actor.startswith("PA") else None,

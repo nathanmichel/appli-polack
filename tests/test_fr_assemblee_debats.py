@@ -199,3 +199,19 @@ def test_procedural_agenda_items_are_never_linked(linker: fr_assemblee_dossiers.
     synthetic = fr_assemblee_debats.ParsedReport(sitting=report.sitting, items=(procedural,), speeches=())
 
     assert fr_assemblee_debats._item_links(synthetic, linker) == {"X:1:1": None}
+
+
+def test_dossiers_cited_by_votes_do_not_change_vote_linking() -> None:
+    # Le scrutin 499 (séance « drones » seule) reste rattaché par la séance, même si un autre
+    # dossier est cité dans cette séance : les candidats ajoutés ne servent qu'à l'ordre du jour.
+    from ingestion import fr_assemblee
+
+    dossiers = [fr_assemblee_dossiers.parse_dossier(load_fixture(p.name)) for p in FIXTURES_DIR.glob("dossier_*.json")]
+    linker = fr_assemblee_dossiers.DossierLinker(dossiers)
+    vote = fr_assemblee.parse_vote_event(load_fixture("scrutin_VTANR5L17V499.json"))
+    before = linker.link(vote)
+
+    linker.add_sitting_dossiers({vote.sitting_ref: {TIKTOK}})
+
+    assert linker.link(vote) == before
+    assert before is not None and (before.dossier_source_id, before.method) == (DRONES, LinkMethod.SITTING)

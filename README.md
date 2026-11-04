@@ -143,14 +143,13 @@ mars 2026 seulement). Les autres sont rattachés par la séance où ils ont eu l
 Pour ne garder que les rattachements publiés :
 `… WHERE dossier_link_method = 'source'`.
 
-Les candidats d'une séance sont les dossiers dont une étape « discussion en séance » y renvoie,
-complétés par les dossiers que citent explicitement les scrutins de la même séance (certaines
-lectures, notamment de textes de CMP, ne renvoient pas à la séance).
+Les candidats d'une séance sont les dossiers dont une étape « discussion en séance » y renvoie.
 
 ### Rattachement des points de l'ordre du jour à leur dossier
 
-Même principe pour les « textes discutés » (points racines des comptes rendus), avec deux
-garde-fous : le titre du point doit ressembler nettement au dossier même quand un seul dossier a
+Même principe pour les « textes discutés » (points racines des comptes rendus). Les candidats
+de la séance y sont complétés par les dossiers que citent explicitement ses scrutins (certaines
+lectures, notamment de textes de CMP, ne renvoient pas à la séance). Deux garde-fous : le titre du point doit ressembler nettement au dossier même quand un seul dossier a
 été débattu, et les points de pure procédure (nominations, questions au Gouvernement, démissions,
 souhaits de bienvenue…) ne sont jamais rattachés. Les sous-points (discussion générale, articles…)
 héritent du dossier de leur point racine. Environ 60 % des textes discutés sont rattachés ; les
