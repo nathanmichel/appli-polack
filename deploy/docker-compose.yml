@@ -1,0 +1,34 @@
+# Déploiement de l'API sur un serveur (ex. instance OVHcloud Public Cloud) :
+#   cp deploy/.env.exemple deploy/.env   puis le compléter
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+# Caddy obtient et renouvelle automatiquement le certificat HTTPS du domaine API_DOMAIN
+# (le domaine doit pointer vers l'adresse IP du serveur, ports 80 et 443 ouverts).
+services:
+  api:
+    build:
+      context: ..
+    restart: unless-stopped
+    environment:
+      API_DATABASE_URL: ${API_DATABASE_URL}
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

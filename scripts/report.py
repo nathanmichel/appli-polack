@@ -20,6 +20,7 @@ from typing import Any
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
+from db.queries import root_steps_with_start_date
 from db.session import get_engine
 from models.schema import (
     AgendaItem,
@@ -307,35 +308,6 @@ def print_vote_event(session: Session, source_id: str) -> None:
     print(f"  {'Total':<10} {totals[0]:>6} {totals[1]:>7} {totals[2]:>6} {totals[3]:>4} {totals[4]:>6}")
 
 
-def _root_steps_with_start_date(session: Session, dossier_id: int) -> list[tuple[str | None, str, object]]:
-    """Étapes racines du parcours, datées par la première date de leur branche.
-
-    La source ne date que les sous-étapes (dépôt, commission, séance…), pas les lectures.
-    """
-    steps = session.execute(
-        select(DossierStep.id, DossierStep.parent_id, DossierStep.label, DossierStep.code, DossierStep.date)
-        .where(DossierStep.dossier_id == dossier_id)
-        .order_by(DossierStep.id)
-    ).all()
-    parent = {step.id: step.parent_id for step in steps}
-
-    def root_of(step_id: int) -> int:
-        while parent[step_id] is not None:
-            step_id = parent[step_id]
-        return step_id
-
-    start: dict[int, object] = {}
-    for step in steps:
-        if step.date is not None:
-            root = root_of(step.id)
-            start[root] = min(start.get(root, step.date), step.date)
-    roots = [step for step in steps if step.parent_id is None]
-    return sorted(
-        ((step.label, step.code, start.get(step.id)) for step in roots),
-        key=lambda item: (item[2] is None, str(item[2])),
-    )
-
-
 def print_dossier(session: Session, source_id: str) -> None:
     dossier = session.scalar(select(Dossier).where(Dossier.source_id == source_id))
     if dossier is None:
@@ -352,7 +324,7 @@ def print_dossier(session: Session, source_id: str) -> None:
     ).all()
     print("  Auteurs : " + ", ".join(f"{role} {count}" for role, count in authors))
     print("  Parcours (date de début de chaque étape) :")
-    for label, code, date in _root_steps_with_start_date(session, dossier.id):
+    for label, code, date in root_steps_with_start_date(session, dossier.id):
         print(f"    {date or '—'!s:<10}  {label or code}")
     kinds = session.execute(
         select(VoteEvent.subject_kind, func.count())

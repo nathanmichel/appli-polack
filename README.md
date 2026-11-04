@@ -1,7 +1,11 @@
-# appli-polack — pipeline de données parlementaires
+# Polack — l'activité parlementaire expliquée simplement
 
-Ce projet récupère automatiquement les données ouvertes des parlements et les stocke dans une
-base locale. Il servira de socle à une application de vulgarisation de l'activité parlementaire.
+Ce dépôt contient le socle de l'application mobile **Polack** :
+
+- un **pipeline de données** qui récupère automatiquement les données ouvertes des parlements et
+  les stocke dans une base PostgreSQL (mise à jour deux fois par jour) ;
+- une **API en lecture seule** (`api/`) qui sert ces données à l'application ;
+- bientôt, l'**application mobile** (`mobile/`, React Native avec Expo).
 
 Périmètre actuel : l'Assemblée nationale (France), législature en cours (17e).
 
@@ -222,6 +226,63 @@ Testé en réel : import complet et relance identiques à SQLite. Pour lancer le
 base PostgreSQL **jetable** (elle est entièrement vidée) :
 `TEST_DATABASE_URL=postgresql+psycopg://… uv run pytest`.
 
+## API de l'application
+
+API en lecture seule (FastAPI), avec des réponses en français pensées pour l'application grand
+public : libellés en clair (« pour », « contre », « adoptée »…), vote de chaque groupe déjà calculé,
+identifiants officiels de l'Assemblée dans les adresses (stables d'un import à l'autre).
+
+```bash
+uv run uvicorn api.main:app --reload
+```
+
+Documentation interactive : <http://127.0.0.1:8000/docs>. Principaux points d'accès :
+
+| Adresse | Contenu |
+|---|---|
+| `/accueil` | derniers votes importants (ensemble d'un texte, motions) avec le vote des groupes, dernières lois promulguées |
+| `/recherche?q=…` | députés, lois et groupes |
+| `/deputes/{PA…}` | fiche député : groupe, circonscription, mandat, participation aux scrutins, nombre d'interventions |
+| `/deputes/{PA…}/votes`, `/interventions`, `/textes` | ses votes (importants par défaut), ses prises de parole, ses textes déposés ou cosignés |
+| `/dossiers`, `/dossiers/{DLR…}` | lois : parcours daté, auteurs, votes importants par groupe, explications de vote de chaque groupe |
+| `/scrutins`, `/scrutins/{VTANR…}` | scrutins : résultat, vote de chaque groupe et de chaque député |
+| `/groupes`, `/groupes/{PO…}` | groupes actuels : composition, positions sur les derniers grands votes |
+
+Variables : `API_DATABASE_URL` (base à lire ; en production, l'utilisateur en lecture seule),
+`API_CORS_ORIGINS` (origines web autorisées, inutile pour l'application mobile).
+Les réponses sont mises en cache 5 minutes (les données changent deux fois par jour).
+
+### Utilisateur en lecture seule
+
+L'API ne doit jamais pouvoir modifier la base. Le workflow **« Utilisateur lecture seule de
+l'API »** (onglet Actions, lancement manuel) crée l'utilisateur PostgreSQL `polack_api`, qui peut
+lire toutes les tables, y compris celles des migrations futures, et rien d'autre. Prérequis : un
+secret `API_DB_PASSWORD` (16 caractères ou plus) en plus de `DATABASE_URL`.
+
+### Déploiement
+
+Sur une petite instance OVHcloud Public Cloud (Ubuntu, Docker installé), avec un nom de domaine
+pointant vers son adresse IP :
+
+```bash
+git clone https://github.com/nathanmichel/appli-polack.git && cd appli-polack
+```
+
+```bash
+cp deploy/.env.exemple deploy/.env
+```
+
+Compléter `deploy/.env` (domaine de l'API, adresse de la base avec l'utilisateur `polack_api`),
+puis :
+
+```bash
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+```
+
+Caddy obtient et renouvelle automatiquement le certificat HTTPS. Après chaque import, les
+statistiques PostgreSQL sont recalculées (`ANALYZE`) : sans cela, certaines réponses de l'API
+passaient de 15 ms à plusieurs secondes.
+
 ## Organisation du code
 
 ```
@@ -234,8 +295,11 @@ models/schema.py            tables SQLAlchemy du modèle générique
 db/session.py               connexion à la base, application des migrations
 db/migrations/              migrations Alembic du schéma
 db/upsert.py                insertion ou mise à jour en lots (+ suppression des lignes disparues)
-scripts/            points d'entrée : import, rapport de vérification
-tests/              tests pytest et extraits réels du portail
+db/queries.py               requêtes de lecture partagées (rapport, API)
+api/                        API FastAPI : main.py (create_app), routes.py, schemas.py, services/
+scripts/                    import, rapport, vérification de DATABASE_URL, utilisateur lecture seule
+deploy/                     déploiement de l'API (Docker Compose + Caddy pour le HTTPS)
+tests/                      tests pytest et extraits réels du portail
 ```
 
 Pour ajouter une source (ex. Parlement européen) : créer `ingestion/eu_parlement.py` avec ses
@@ -244,5 +308,6 @@ propres fonctions de parsing et une fonction `import_all`, en réutilisant `inge
 
 ## Pas encore couvert
 
-Amendements (texte et auteurs), lien entre l'annonce d'un résultat dans le compte rendu et le scrutin précis, analyse NLP,
-interface utilisateur, autres parlements.
+Amendements (texte et auteurs), lien entre l'annonce d'un résultat dans le compte rendu et le
+scrutin précis, résumés des lois en langage courant, cohérence discours / votes, autres
+parlements. La recherche ne tient pas encore compte des accents (« zone » ne trouve pas « zoné »).

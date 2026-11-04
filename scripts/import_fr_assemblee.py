@@ -14,6 +14,7 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
+from sqlalchemy import Engine
 from sqlalchemy.orm import Session
 
 from db.session import get_engine, init_db
@@ -60,6 +61,19 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def refresh_statistics(engine: Engine) -> None:
+    """Met à jour les statistiques du planificateur PostgreSQL après l'import.
+
+    Sans elles, juste après un gros import, PostgreSQL choisit de mauvais plans : la fiche
+    d'un député passait de 15 ms à plus de 7 s dans l'API.
+    """
+    if engine.dialect.name != "postgresql":
+        return
+    with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as connection:
+        connection.exec_driver_sql("ANALYZE")
+    logger.info("Statistiques PostgreSQL mises à jour (ANALYZE)")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     logging.basicConfig(
@@ -75,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
             stats = fr_assemblee.import_all(
                 session, args.data_dir, legislature=args.legislature, offline=args.offline
             )
+        refresh_statistics(engine)
     except Exception:
         logger.exception("Échec de l'import")
         return 1

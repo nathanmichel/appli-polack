@@ -1,0 +1,27 @@
+# Crée (ou met à jour) l'utilisateur PostgreSQL en lecture seule de l'API, à lancer à la main
+# une fois (onglet Actions → « Utilisateur lecture seule de l'API » → Run workflow).
+#
+# Prérequis : secrets DATABASE_URL (administrateur, déjà utilisé par l'import) et
+# API_DB_PASSWORD (mot de passe choisi pour l'utilisateur polack_api, 16 caractères ou plus).
+name: Utilisateur lecture seule de l'API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create-user:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Installer les dépendances
+        run: uv sync --frozen
+      - name: Créer ou mettre à jour l'utilisateur polack_api
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          READONLY_PASSWORD: ${{ secrets.API_DB_PASSWORD }}
+        run: uv run python -m scripts.create_readonly_user --user polack_api
