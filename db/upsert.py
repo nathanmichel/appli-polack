@@ -43,14 +43,21 @@ def upsert(
 
     # Une même clé deux fois dans un lot ferait échouer PostgreSQL ; on garde la dernière.
     unique_rows = list({tuple(row[c] for c in conflict_columns): row for row in rows}.values())
+    columns = list(unique_rows[0])
+    update_columns = [column for column in columns if column not in conflict_columns]
 
-    statement = insert(model)
-    update_columns = [column for column in unique_rows[0] if column not in conflict_columns]
+    # Instruction unique sur la table (mode Core), exécutée sur la liste complète des lignes :
+    # SQLAlchemy la regroupe lui-même en « INSERT … VALUES (…), (…) » par paquets
+    # (« insertmanyvalues »). En mode ORM, il retirait les valeurs nulles et ne regroupait que
+    # les lignes consécutives de même forme : vers une base distante, cela faisait un
+    # aller-retour réseau par ligne ou presque (import de plus de 45 minutes).
+    statement = insert(model.__table__)
     statement = statement.on_conflict_do_update(
         index_elements=list(conflict_columns),
         set_={column: statement.excluded[column] for column in update_columns},
     )
-    for chunk in chunked(unique_rows, CHUNK_SIZE):
+    full_rows = [{column: row[column] for column in columns} for row in unique_rows]
+    for chunk in chunked(full_rows, CHUNK_SIZE):
         session.execute(statement, list(chunk))
     return len(unique_rows)
 
