@@ -1,0 +1,116 @@
+"""Tests du chargement en base : comptages, résolution des groupes, idempotence."""
+
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from ingestion import fr_assemblee
+from models.schema import (
+    IndividualVote,
+    Legislature,
+    Mandate,
+    Member,
+    Membership,
+    Parliament,
+    PoliticalGroup,
+    VoteEvent,
+)
+from tests.conftest import FIXTURES_DIR, load_fixture, write_archives
+
+ALL_TABLES = (Parliament, Legislature, Member, Mandate, PoliticalGroup, Membership, VoteEvent, IndividualVote)
+
+
+def _counts(session: Session) -> dict[str, int]:
+    return {model.__tablename__: session.scalar(select(func.count()).select_from(model)) for model in ALL_TABLES}
+
+
+def _fixture_voter_count() -> int:
+    total = 0
+    for path in FIXTURES_DIR.glob("scrutin_*.json"):
+        parsed = fr_assemblee.parse_vote_event(load_fixture(path.name))
+        total += len(parsed.votes)
+    return total
+
+
+def test_import_loads_every_entity(session: Session, raw_dir: Path) -> None:
+    stats = fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    counts = _counts(session)
+    assert counts["parliament"] == 1
+    assert counts["legislature"] == 1
+    assert counts["member"] == len(list(FIXTURES_DIR.glob("acteur_*.json")))
+    assert counts["political_group"] == 14
+    assert counts["vote_event"] == 2
+    assert counts["individual_vote"] == _fixture_voter_count()
+    assert stats.individual_votes == counts["individual_vote"]
+    assert stats.unknown_members == 0
+
+
+def test_import_twice_creates_no_duplicates(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+    first = _counts(session)
+
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    assert _counts(session) == first
+
+
+def _without_first_voter(doc: dict) -> dict:
+    """Simule une correction de la source : le premier votant du premier groupe disparaît."""
+    corrected = copy.deepcopy(doc)
+    group = corrected["scrutin"]["ventilationVotes"]["organe"]["groupes"]["groupe"][0]
+    nominal = group["vote"]["decompteNominatif"]
+    for list_name in ("pours", "contres", "abstentions", "nonVotants"):
+        voters = (nominal.get(list_name) or {}).get("votant")
+        if voters:
+            nominal[list_name] = {"votant": voters[1:]} if isinstance(voters, list) and len(voters) > 1 else None
+            return corrected
+    raise AssertionError("aucun votant dans le premier groupe de l'extrait")
+
+
+def test_reimport_removes_votes_deleted_upstream(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+    before = _counts(session)["individual_vote"]
+
+    stats = fr_assemblee.import_all(session, write_archives(raw_dir, _without_first_voter), offline=True)
+
+    removed_per_scrutin = len(list(FIXTURES_DIR.glob("scrutin_*.json")))
+    assert _counts(session)["individual_vote"] == before - removed_per_scrutin
+    assert stats.pruned_rows == removed_per_scrutin
+
+
+def test_reimport_updates_changed_values(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    def retitle(doc: dict) -> dict:
+        changed = copy.deepcopy(doc)
+        changed["scrutin"]["titre"] = "Titre corrigé"
+        return changed
+
+    fr_assemblee.import_all(session, write_archives(raw_dir, retitle), offline=True)
+
+    titles = set(session.scalars(select(VoteEvent.title)))
+    assert titles == {"Titre corrigé"}
+
+
+def test_import_resolves_po0_group_from_membership_at_vote_date(session: Session, raw_dir: Path) -> None:
+    stats = fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    rows = session.execute(
+        select(Member.source_id, PoliticalGroup.source_id)
+        .join(IndividualVote, IndividualVote.member_id == Member.id)
+        .join(VoteEvent, VoteEvent.id == IndividualVote.vote_event_id)
+        .outerjoin(PoliticalGroup, PoliticalGroup.id == IndividualVote.group_id)
+        .where(VoteEvent.source_id == "VTANR5L17V499")
+    ).all()
+
+    groups = dict(rows)
+    assert stats.unresolved_groups == 0
+    assert None not in groups.values()
+    # Christophe Barthès siégeait au groupe RN le 2 décembre 2024.
+    assert groups["PA793238"] == "PO845401"
+    assert stats.resolved_group_refs == len(rows)

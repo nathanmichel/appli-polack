@@ -1,0 +1,460 @@
+{
+ "scrutin": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+  "uid": "VTANR5L17V499",
+  "numero": "499",
+  "organeRef": "PO838901",
+  "legislature": "17",
+  "sessionRef": "SCR5A2025O1",
+  "seanceRef": "RUANR5L17S2025IDS28739",
+  "dateScrutin": "2024-12-02",
+  "quantiemeJourSeance": "2",
+  "typeVote": {
+   "codeTypeVote": "SPO",
+   "libelleTypeVote": "scrutin public ordinaire",
+   "typeMajorite": "Majorité absolue des suffrages exprimés"
+  },
+  "sort": {
+   "code": "rejeté",
+   "libelle": "L'Assemblée nationale n'a pas adopté"
+  },
+  "titre": "le sous-amendement n° 84 de Mme Batho à l'amendement n° 45 de M. Taupiac et à l'amendement identique suivant à l'article premier de la proposition de loi visant à améliorer le traitement des maladies affectant les cultures végétales à l'aide d'aéronefs télépilotés (première lecture).",
+  "demandeur": {
+   "texte": "Président du groupe \"La France insoumise - Nouveau Front Populaire\"",
+   "referenceLegislative": null
+  },
+  "objet": {
+   "libelle": "le sous-amendement n° 84 de Mme Batho à l'amendement n° 45 de M. Taupiac et à l'amendement identique suivant à l'article premier de la proposition de loi visant à améliorer le traitement des maladies affectant les cultures végétales à l'aide d'aéronefs télépilotés (première lecture).",
+   "dossierLegislatif": null,
+   "referenceLegislative": null
+  },
+  "modePublicationDesVotes": "DecompteNominatif",
+  "syntheseVote": {
+   "nombreVotants": "130",
+   "suffragesExprimes": "128",
+   "nbrSuffragesRequis": "65",
+   "annonce": "L'Assemblée nationale n'a pas adopté",
+   "decompte": {
+    "nonVotants": "2",
+    "pour": "34",
+    "contre": "94",
+    "abstentions": "2",
+    "nonVotantsVolontaires": "0"
+   }
+  },
+  "ventilationVotes": {
+   "organe": {
+    "organeRef": "PO838901",
+    "groupes": {
+     "groupe": [
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "124",
+       "vote": {
+        "positionMajoritaire": "contre",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "0",
+         "contre": "32",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": null,
+         "contres": {
+          "votant": [
+           {
+            "acteurRef": "PA793238",
+            "mandatRef": "PM842426",
+            "parDelegation": "true",
+            "numPlace": "073"
+           },
+           {
+            "acteurRef": "PA794434",
+            "mandatRef": "PM842990",
+            "parDelegation": "false",
+            "numPlace": "084"
+           }
+          ]
+         },
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "93",
+       "vote": {
+        "positionMajoritaire": "contre",
+        "decompteVoix": {
+         "nonVotants": "1",
+         "pour": "0",
+         "contre": "40",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": null,
+         "contres": {
+          "votant": [
+           {
+            "acteurRef": "PA721158",
+            "mandatRef": "PM843806",
+            "parDelegation": "false",
+            "numPlace": "281"
+           },
+           {
+            "acteurRef": "PA722190",
+            "mandatRef": "PM843659",
+            "parDelegation": "false",
+            "numPlace": "267"
+           }
+          ]
+         },
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "71",
+       "vote": {
+        "positionMajoritaire": "pour",
+        "decompteVoix": {
+         "nonVotants": "1",
+         "pour": "14",
+         "contre": "0",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": {
+          "votant": [
+           {
+            "acteurRef": "PA794938",
+            "mandatRef": "PM843308",
+            "parDelegation": "false",
+            "numPlace": "619"
+           },
+           {
+            "acteurRef": "PA793912",
+            "mandatRef": "PM842795",
+            "parDelegation": "false",
+            "numPlace": "621"
+           }
+          ]
+         },
+         "contres": null,
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "66",
+       "vote": {
+        "positionMajoritaire": "pour",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "7",
+         "contre": "0",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": {
+          "votant": [
+           {
+            "acteurRef": "PA841893",
+            "mandatRef": "PM843449",
+            "parDelegation": "false",
+            "numPlace": "552"
+           },
+           {
+            "acteurRef": "PA793816",
+            "mandatRef": "PM842657",
+            "parDelegation": "false",
+            "numPlace": "433"
+           }
+          ]
+         },
+         "contres": null,
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "47",
+       "vote": {
+        "positionMajoritaire": "contre",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "0",
+         "contre": "7",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": null,
+         "contres": {
+          "votant": [
+           {
+            "acteurRef": "PA721816",
+            "mandatRef": "PM843551",
+            "parDelegation": "false",
+            "numPlace": "180"
+           },
+           {
+            "acteurRef": "PA342240",
+            "mandatRef": "PM842819",
+            "parDelegation": "false",
+            "numPlace": "192"
+           }
+          ]
+         },
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "38",
+       "vote": {
+        "positionMajoritaire": "pour",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "11",
+         "contre": "0",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": {
+          "votant": [
+           {
+            "acteurRef": "PA610968",
+            "mandatRef": "PM840381",
+            "parDelegation": "false",
+            "numPlace": "516"
+           },
+           {
+            "acteurRef": "PA335999",
+            "mandatRef": "PM843494",
+            "parDelegation": "false",
+            "numPlace": "504"
+           }
+          ]
+         },
+         "contres": null,
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "36",
+       "vote": {
+        "positionMajoritaire": "contre",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "0",
+         "contre": "6",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": null,
+         "contres": {
+          "votant": [
+           {
+            "acteurRef": "PA793520",
+            "mandatRef": "PM842582",
+            "parDelegation": "false",
+            "numPlace": "372"
+           },
+           {
+            "acteurRef": "PA805166",
+            "mandatRef": "PM849145",
+            "parDelegation": "false",
+            "numPlace": "358"
+           }
+          ]
+         },
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "34",
+       "vote": {
+        "positionMajoritaire": "contre",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "0",
+         "contre": "5",
+         "abstentions": "1",
+         "nonVotantsVolontaires": "1"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": null,
+         "contres": {
+          "votant": [
+           {
+            "acteurRef": "PA332228",
+            "mandatRef": "PM842816",
+            "parDelegation": "false",
+            "numPlace": "213"
+           },
+           {
+            "acteurRef": "PA722336",
+            "mandatRef": "PM843203",
+            "parDelegation": "false",
+            "numPlace": "214"
+           }
+          ]
+         },
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "23",
+       "vote": {
+        "positionMajoritaire": "pour",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "1",
+         "contre": "0",
+         "abstentions": "1",
+         "nonVotantsVolontaires": "1"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": {
+          "votant": [
+           {
+            "acteurRef": "PA822617",
+            "mandatRef": "PM840264",
+            "parDelegation": "false",
+            "numPlace": "465"
+           }
+          ]
+         },
+         "contres": null,
+         "abstentions": {
+          "votant": [
+           {
+            "acteurRef": "PA793796",
+            "mandatRef": "PM842723",
+            "parDelegation": "false",
+            "numPlace": "484"
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "17",
+       "vote": {
+        "positionMajoritaire": "pour",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "1",
+         "contre": "0",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": {
+          "votant": [
+           {
+            "acteurRef": "PA267306",
+            "mandatRef": "PM843251",
+            "parDelegation": "false",
+            "numPlace": "587"
+           }
+          ]
+         },
+         "contres": null,
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "16",
+       "vote": {
+        "positionMajoritaire": "contre",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "0",
+         "contre": "4",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": null,
+         "contres": {
+          "votant": [
+           {
+            "acteurRef": "PA840889",
+            "mandatRef": "PM842534",
+            "parDelegation": "false",
+            "numPlace": "091"
+           },
+           {
+            "acteurRef": "PA841769",
+            "mandatRef": "PM843323",
+            "parDelegation": "false",
+            "numPlace": "096"
+           }
+          ]
+         },
+         "abstentions": null
+        }
+       }
+      },
+      {
+       "organeRef": "PO0",
+       "nombreMembresGroupe": "9",
+       "vote": {
+        "positionMajoritaire": "pour",
+        "decompteVoix": {
+         "nonVotants": "0",
+         "pour": "0",
+         "contre": "0",
+         "abstentions": "0",
+         "nonVotantsVolontaires": "0"
+        },
+        "decompteNominatif": {
+         "nonVotants": null,
+         "pours": null,
+         "contres": null,
+         "abstentions": null
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "miseAuPoint": null,
+  "lieuVote": "Hémicycle"
+ }
+}

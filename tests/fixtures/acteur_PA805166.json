@@ -1,0 +1,186 @@
+{
+ "acteur": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "uid": {
+   "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+   "@xsi:type": "IdActeur_type",
+   "#text": "PA805166"
+  },
+  "etatCivil": {
+   "ident": {
+    "civ": "Mme",
+    "prenom": "Anne",
+    "nom": "Bergantz",
+    "alpha": "Bergantz",
+    "trigramme": "ABERG"
+   },
+   "infoNaissance": {
+    "dateNais": "1968-09-17",
+    "villeNais": "Chalon-sur-Saône",
+    "depNais": "Saône-et-Loire",
+    "paysNais": "France"
+   },
+   "dateDeces": {
+    "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "@xsi:nil": "true"
+   }
+  },
+  "profession": {
+   "libelleCourant": "responsable de service social",
+   "socProcINSEE": {
+    "catSocPro": "Cadres administratifs et techniques de la fonction publique",
+    "famSocPro": "Cadres et professions intellectuelles supérieures"
+   }
+  },
+  "uri_hatvp": "https://www.hatvp.fr/pages_nominatives/bergantz-anne-24898",
+  "mandats": {
+   "mandat": [
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM805911",
+     "acteurRef": "PA805166",
+     "legislature": "16",
+     "typeOrgane": "GP",
+     "dateDebut": "2022-11-10",
+     "datePublication": "2022-11-11",
+     "dateFin": "2024-06-09",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO800484"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM849258",
+     "acteurRef": "PA805166",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-10-23",
+     "datePublication": "2024-10-23",
+     "dateFin": null,
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO845454"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM849187",
+     "acteurRef": "PA805166",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-10-22",
+     "datePublication": "2024-10-22",
+     "dateFin": "2024-10-22",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Députée non-inscrite"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM849145",
+     "acteurRef": "PA805166",
+     "legislature": "17",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2024-07-07",
+     "datePublication": null,
+     "dateFin": null,
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO838901"
+     },
+     "suppleants": null,
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Ile-de-France",
+       "regionType": "Métropolitain",
+       "departement": "Yvelines",
+       "numDepartement": "78",
+       "numCirco": "2"
+      },
+      "causeMandat": "remplacement d'un député nommé au Gouvernement",
+      "refCirconscription": "PO839857"
+     },
+     "mandature": {
+      "datePriseFonction": "2024-10-22",
+      "causeFin": null,
+      "premiereElection": "1",
+      "placeHemicycle": "358",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM805854",
+     "acteurRef": "PA805166",
+     "legislature": "16",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2022-10-09",
+     "datePublication": null,
+     "dateFin": "2024-06-09",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO791932"
+     },
+     "suppleants": null,
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Ile-de-France",
+       "regionType": "Métropolitain",
+       "departement": "Yvelines",
+       "numDepartement": "78",
+       "numCirco": "2"
+      },
+      "causeMandat": "remplacement d'un député nommé au Gouvernement",
+      "refCirconscription": "PO792372"
+     },
+     "mandature": {
+      "datePriseFonction": "2022-11-10",
+      "causeFin": "Fin de législature",
+      "premiereElection": "0",
+      "placeHemicycle": "358",
+      "mandatRemplaceRef": null
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,55 @@
+"""Outils partagés par les tests : lecture des extraits réels et base SQLite en mémoire."""
+
+from __future__ import annotations
+
+import json
+import zipfile
+from collections.abc import Callable, Iterator
+from pathlib import Path
+
+import pytest
+from sqlalchemy.orm import Session
+
+from db.session import get_engine, init_db
+from ingestion import fr_assemblee
+
+FIXTURES_DIR = Path(__file__).parent / "fixtures"
+
+
+def load_fixture(name: str) -> dict:
+    """Charge un extrait JSON réel du portail (voir tests/fixtures/)."""
+    return json.loads((FIXTURES_DIR / name).read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def session() -> Iterator[Session]:
+    engine = get_engine("sqlite://")
+    init_db(engine)
+    with Session(engine) as db_session:
+        yield db_session
+    engine.dispose()
+
+
+def write_archives(directory: Path, transform_scrutin: Callable[[dict], dict] | None = None) -> Path:
+    """Reconstitue des archives ZIP au format du portail à partir des extraits.
+
+    `transform_scrutin` permet de simuler une correction de la source (ex. un vote retiré).
+    """
+    sources = fr_assemblee.source_files(fr_assemblee.DEFAULT_LEGISLATURE)
+    with zipfile.ZipFile(directory / sources.actors_filename, "w") as archive:
+        for path in sorted(FIXTURES_DIR.glob("acteur_*.json")):
+            archive.write(path, f"json/acteur/{path.name.removeprefix('acteur_')}")
+        for path in sorted(FIXTURES_DIR.glob("organe_*.json")):
+            archive.write(path, f"json/organe/{path.name.removeprefix('organe_')}")
+    with zipfile.ZipFile(directory / sources.votes_filename, "w") as archive:
+        for path in sorted(FIXTURES_DIR.glob("scrutin_*.json")):
+            doc = load_fixture(path.name)
+            if transform_scrutin is not None:
+                doc = transform_scrutin(doc)
+            archive.writestr(f"json/{path.name.removeprefix('scrutin_')}", json.dumps(doc, ensure_ascii=False))
+    return directory
+
+
+@pytest.fixture
+def raw_dir(tmp_path: Path) -> Path:
+    return write_archives(tmp_path)

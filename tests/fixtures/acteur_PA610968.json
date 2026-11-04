@@ -1,0 +1,222 @@
+{
+ "acteur": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "uid": {
+   "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+   "@xsi:type": "IdActeur_type",
+   "#text": "PA610968"
+  },
+  "etatCivil": {
+   "ident": {
+    "civ": "M.",
+    "prenom": "Pouria",
+    "nom": "Amirshahi",
+    "alpha": "Amirshahi",
+    "trigramme": "PAM"
+   },
+   "infoNaissance": {
+    "dateNais": "1972-03-27",
+    "villeNais": "Shemran",
+    "depNais": {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:nil": "true"
+    },
+    "paysNais": "Iran"
+   },
+   "dateDeces": {
+    "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "@xsi:nil": "true"
+   }
+  },
+  "profession": {
+   "libelleCourant": "Cadre territorial de catégorie A",
+   "socProcINSEE": {
+    "catSocPro": "Cadres administratifs et techniques de la fonction publique",
+    "famSocPro": "Cadres et professions intellectuelles supérieures"
+   }
+  },
+  "uri_hatvp": "https://www.hatvp.fr/pages_nominatives/amirshahi-pouria",
+  "mandats": {
+   "mandat": [
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM656030",
+     "acteurRef": "PA610968",
+     "legislature": "14",
+     "typeOrgane": "GP",
+     "dateDebut": "2012-06-26",
+     "datePublication": "2012-06-27",
+     "dateFin": "2016-03-07",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO656002"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM846016",
+     "acteurRef": "PA610968",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-19",
+     "datePublication": "2024-07-19",
+     "dateFin": null,
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO845439"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM840382",
+     "acteurRef": "PA610968",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-01",
+     "datePublication": null,
+     "dateFin": "2024-07-18",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM711718",
+     "acteurRef": "PA610968",
+     "legislature": "14",
+     "typeOrgane": "GP",
+     "dateDebut": "2016-03-08",
+     "datePublication": null,
+     "dateFin": "2017-06-20",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO645633"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM840381",
+     "acteurRef": "PA610968",
+     "legislature": "17",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2024-06-30",
+     "datePublication": null,
+     "dateFin": null,
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO838901"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2024-06-30",
+       "dateFin": null,
+       "suppleantRef": "PA840187"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Ile-de-France",
+       "regionType": "Métropolitain",
+       "departement": "Paris",
+       "numDepartement": "75",
+       "numCirco": "5"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO839803"
+     },
+     "mandature": {
+      "datePriseFonction": "2024-07-01",
+      "causeFin": null,
+      "premiereElection": "1",
+      "placeHemicycle": "516",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM645235",
+     "acteurRef": "PA610968",
+     "legislature": "14",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2012-06-20",
+     "datePublication": null,
+     "dateFin": "2017-06-20",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO644420"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2012-06-20",
+       "dateFin": "2017-06-20",
+       "suppleantRef": "PA643204"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Français établis hors de France",
+       "regionType": "Français établis hors de France",
+       "departement": "Français établis hors de France",
+       "numDepartement": "099",
+       "numCirco": "9"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO645028"
+     },
+     "mandature": {
+      "datePriseFonction": "2012-06-20",
+      "causeFin": "Fin de législature",
+      "premiereElection": "0",
+      "placeHemicycle": "516",
+      "mandatRemplaceRef": null
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+[project]
+name = "appli-polack"
+version = "0.1.0"
+description = "Pipeline de données parlementaires (étape 1 : Assemblée nationale)"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
