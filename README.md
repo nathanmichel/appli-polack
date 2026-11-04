@@ -215,6 +215,5 @@ propres fonctions de parsing et une fonction `import_all`, en réutilisant `inge
 
 ## Pas encore couvert
 
-Amendements (texte et auteurs), applaudissements par groupe (à extraire des didascalies),
-lien entre l'annonce d'un résultat dans le compte rendu et le scrutin précis, analyse NLP,
+Amendements (texte et auteurs), lien entre l'annonce d'un résultat dans le compte rendu et le scrutin précis, analyse NLP,
 interface utilisateur, autres parlements.
