@@ -98,9 +98,15 @@ def download(url: str, destination: Path, *, offline: bool = False) -> Path:
     return destination
 
 
-def iter_zip_json(archive_path: Path, prefix: str) -> Iterator[tuple[str, dict[str, Any]]]:
-    """Parcourt les fichiers JSON d'une archive dont le chemin commence par `prefix`."""
+def iter_zip_files(archive_path: Path, prefix: str, suffix: str) -> Iterator[tuple[str, bytes]]:
+    """Parcourt (nom, contenu brut) des fichiers d'une archive : chemin commençant par `prefix`, finissant par `suffix`."""
     with zipfile.ZipFile(archive_path) as archive:
         for name in sorted(archive.namelist()):
-            if name.startswith(prefix) and name.endswith(".json"):
-                yield name, json.loads(archive.read(name))
+            if name.startswith(prefix) and name.endswith(suffix):
+                yield name, archive.read(name)
+
+
+def iter_zip_json(archive_path: Path, prefix: str) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Parcourt les fichiers JSON d'une archive dont le chemin commence par `prefix`."""
+    for name, content in iter_zip_files(archive_path, prefix, ".json"):
+        yield name, json.loads(content)

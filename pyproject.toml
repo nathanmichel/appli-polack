@@ -5,6 +5,7 @@ description = "Pipeline de données parlementaires (étape 1 : Assemblée nation
 requires-python = ">=3.11"
 dependencies = [
     "alembic>=1.20.1",
+    "defusedxml>=0.7.1",
     "sqlalchemy>=2.0",
 ]
 

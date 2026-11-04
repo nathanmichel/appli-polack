@@ -42,6 +42,10 @@ STAT_LABELS = {
     "links_seance": "Scrutins rattachés : séance",
     "links_seance_titre": "Scrutins rattachés : séance et titre",
     "unlinked_vote_events": "Scrutins sans dossier",
+    "sittings": "Séances (comptes rendus)",
+    "agenda_items": "Points d'ordre du jour",
+    "linked_agenda_items": "Textes discutés rattachés à un dossier",
+    "speeches": "Paragraphes de compte rendu",
     "pruned_rows": "Lignes supprimées (disparues de la source)",
 }
 

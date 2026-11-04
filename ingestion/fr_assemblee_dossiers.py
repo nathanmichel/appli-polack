@@ -30,7 +30,16 @@ from sqlalchemy.orm import Session
 
 from db.upsert import chunked, prune, source_id_map, upsert
 from ingestion.sources import as_list, iter_zip_json, parse_date, parse_int, record_rows
-from models.schema import Document, DocumentAuthor, Dossier, DossierStep, Legislature, LinkMethod, VoteEvent
+from models.schema import (
+    AgendaItem,
+    Document,
+    DocumentAuthor,
+    Dossier,
+    DossierStep,
+    Legislature,
+    LinkMethod,
+    VoteEvent,
+)
 
 if TYPE_CHECKING:
     from ingestion.fr_assemblee import ParsedVoteEvent
@@ -244,7 +253,7 @@ class DossierLinker:
         self._idf = _idf(self._words.values())
         self._extended_idf = _idf(self._extended_words.values())
 
-        self._sitting_steps: dict[str, dict[str, str]] = {}
+        self._sitting_steps: dict[str, dict[str, str | None]] = {}
         self._vote_steps: dict[str, tuple[str, str]] = {}
         for parsed in dossiers:
             for step in parsed.steps:
@@ -277,6 +286,52 @@ class DossierLinker:
                         dossier_source_id=best_uid, step_source_id=sitting[best_uid], method=LinkMethod.SITTING_TITLE
                     )
         return None
+
+
+    def link_agenda_item(self, sitting_ref: str | None, title: str) -> DossierLink | None:
+        """Rattache un point de l'ordre du jour (ex. « Lutte contre les fermetures abusives de
+        comptes bancaires ») à l'un des dossiers débattus dans la séance.
+
+        Contrairement aux scrutins, le titre doit ressembler nettement au dossier même quand
+        un seul dossier a été débattu : un point « Dépôt de motions de censure » ne doit pas
+        être rattaché au texte discuté ensuite.
+        """
+        sitting = self._sitting_steps.get(sitting_ref or "", {})
+        if not sitting:
+            return None
+        words = _words(text_designation(title))
+        if len(sitting) == 1:
+            ((dossier_uid, step_uid),) = sitting.items()
+            if self._resembles(words, dossier_uid):
+                return DossierLink(dossier_source_id=dossier_uid, step_source_id=step_uid, method=LinkMethod.SITTING)
+            return None
+        for vocabulary, idf in ((self._words, self._idf), (self._extended_words, self._extended_idf)):
+            best_uid = _clear_winner(words, sitting, vocabulary, idf)
+            if best_uid is not None and self._resembles(words, best_uid):
+                return DossierLink(
+                    dossier_source_id=best_uid, step_source_id=sitting[best_uid], method=LinkMethod.SITTING_TITLE
+                )
+        return None
+
+    def _resembles(self, words: frozenset[str], dossier_uid: str) -> bool:
+        """Le titre ressemble au dossier : par son titre, ou à défaut par au moins deux mots rares
+        des titres de ses textes (un seul mot, ex. « Gouvernement », ne suffit pas)."""
+        if sum(self._idf.get(w, 0.0) for w in words & self._words[dossier_uid]) > TITLE_SCORE_MARGIN:
+            return True
+        shared = words & self._extended_words[dossier_uid]
+        return len(shared) >= 2 and sum(self._extended_idf[w] for w in shared) > TITLE_SCORE_MARGIN
+
+    def add_sitting_dossiers(self, dossiers_by_sitting: Mapping[str, Iterable[str]]) -> None:
+        """Ajoute aux candidats d'une séance les dossiers cités par ses scrutins.
+
+        L'étape « discussion en séance » d'un dossier ne référence pas toujours la séance
+        (ex. lecture d'un texte de CMP), alors que les scrutins de la séance le citent.
+        """
+        for sitting_ref, dossier_uids in dossiers_by_sitting.items():
+            steps = self._sitting_steps.setdefault(sitting_ref, {})
+            for dossier_uid in dossier_uids:
+                if dossier_uid in self._words:
+                    steps.setdefault(dossier_uid, None)
 
 
 def _idf(vocabularies: Iterable[frozenset[str]]) -> dict[str, float]:
@@ -444,6 +499,9 @@ def prune_stale_dossiers(session: Session, parliament_id: int, dossiers: Dossier
             update(VoteEvent)
             .where(VoteEvent.dossier_id.in_(chunk))
             .values(dossier_id=None, dossier_step_id=None, dossier_link_method=None)
+        )
+        session.execute(
+            update(AgendaItem).where(AgendaItem.dossier_id.in_(chunk)).values(dossier_id=None, dossier_link_method=None)
         )
 
     removed = prune(session, DossierStep, parliament_id, set(dossiers.step_ids))

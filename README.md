@@ -10,6 +10,9 @@ Périmètre actuel : l'Assemblée nationale (France), législature en cours (17e
 - **Étape 2** : dossiers législatifs (textes et parcours complet : dépôt, commissions, séances,
   Sénat, CMP, Conseil constitutionnel, promulgation), documents avec auteurs, rapporteurs et
   cosignataires, et rattachement de chaque scrutin au dossier qu'il concerne.
+- **Étape 3** : comptes rendus intégraux des séances publiques : séances, ordre du jour (rattaché
+  aux dossiers), et chaque paragraphe (orateur, qualité, groupe au moment de la prise de parole,
+  texte intégral, horodatage vidéo, article et amendement discutés, interruptions).
 
 ## Prérequis
 
@@ -29,7 +32,7 @@ uv run python -m scripts.import_fr_assemblee
 Le script :
 
 1. crée ou met à jour le schéma de la base (migrations Alembic, voir plus bas) ;
-2. télécharge les trois archives du portail dans `data/raw/`, seulement si elles ont changé depuis
+2. télécharge les quatre archives du portail dans `data/raw/`, seulement si elles ont changé depuis
    le dernier passage (en-tête HTTP `If-Modified-Since`) ;
 3. lit les fichiers JSON directement dans les ZIP ;
 4. écrit dans la base `data/parlement.db` (SQLite) ;
@@ -39,7 +42,8 @@ Le script :
 Il est **idempotent** : on peut le relancer autant de fois qu'on veut, il met à jour les lignes
 existantes sans créer de doublons. Les lignes qui ont disparu de la source (vote retiré d'un
 scrutin, appartenance rectifiée, scrutin supprimé) sont supprimées de la base. Un import complet
-prend moins d'une minute.
+prend environ 70 secondes ; la base SQLite pèse environ 450 Mo (dont 110 millions de caractères
+de débats).
 
 Options utiles :
 
@@ -59,8 +63,10 @@ uv run python -m scripts.report
 
 Affiche le nombre de lignes de chaque table, un contrôle de cohérence (décompte officiel de chaque
 scrutin comparé aux votes nominatifs importés), la répartition des rattachements aux dossiers,
-20 rattachements « séance + titre » tirés au hasard à vérifier à la main, le détail par groupe de
-trois scrutins et trois dossiers (parcours daté, scrutins rattachés, votes sur l'ensemble).
+20 rattachements « séance + titre » tirés au hasard à vérifier à la main, un résumé des débats
+(paragraphes par nature, textes discutés rattachés, députés qui interviennent le plus), le détail
+par groupe de trois scrutins et trois dossiers (parcours daté, scrutins rattachés, parole et
+interruptions par groupe, extrait des explications de vote, votes sur l'ensemble).
 Pour un élément précis : `--scrutin VTANR5L17V4696` ou `--dossier DLR5L17N51670` (répétables).
 
 ## Lancer les tests
@@ -83,6 +89,7 @@ Portail officiel : <https://data.assemblee-nationale.fr> (licence Ouverte / Etal
 | Députés, groupes, mandats | `…/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip` |
 | Scrutins | `…/repository/17/loi/scrutins/Scrutins.json.zip` |
 | Dossiers législatifs et documents | `…/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip` |
+| Comptes rendus de séance (XML) | `…/repository/17/vp/syceronbrut/syseron.xml.zip` (« syseron » : orthographe du portail) |
 
 (`…` = `https://data.assemblee-nationale.fr/static/openData/repository`)
 
@@ -110,6 +117,13 @@ importées.
 - Les étapes d'un dossier ne sont datées qu'au niveau des sous-étapes, et la source inclut les
   séances **programmées** : `last_step_date` peut donc être dans le futur.
 
+- Les comptes rendus sont en XML uniquement, lus avec `defusedxml` (protection contre les XML
+  piégés). Les points de l'ordre du jour y sont tantôt imbriqués, tantôt à plat : l'arbre est
+  reconstruit dans l'ordre du document d'après leur niveau (`nivpoint`).
+- Un compte rendu est publié quelques jours après la séance : les scrutins les plus récents n'ont
+  pas encore de séance (`vote_event.sitting_id` vide), ils la retrouveront au prochain import.
+- Le nom de l'orateur contient parfois son groupe (« Mme X (HOR) ») : il est conservé tel quel.
+
 ### Rattachement des scrutins à leur dossier
 
 Le dossier n'est publié dans le scrutin que pour 39 % des scrutins (systématiquement depuis
@@ -128,6 +142,19 @@ mars 2026 seulement). Les autres sont rattachés par la séance où ils ont eu l
 
 Pour ne garder que les rattachements publiés :
 `… WHERE dossier_link_method = 'source'`.
+
+Les candidats d'une séance sont les dossiers dont une étape « discussion en séance » y renvoie,
+complétés par les dossiers que citent explicitement les scrutins de la même séance (certaines
+lectures, notamment de textes de CMP, ne renvoient pas à la séance).
+
+### Rattachement des points de l'ordre du jour à leur dossier
+
+Même principe pour les « textes discutés » (points racines des comptes rendus), avec deux
+garde-fous : le titre du point doit ressembler nettement au dossier même quand un seul dossier a
+été débattu, et les points de pure procédure (nominations, questions au Gouvernement, démissions,
+souhaits de bienvenue…) ne sont jamais rattachés. Les sous-points (discussion générale, articles…)
+héritent du dossier de leur point racine. Environ 60 % des textes discutés sont rattachés ; les
+autres sont surtout des questions au Gouvernement, des débats thématiques et des annonces.
 
 ## Modèle de données
 
@@ -149,6 +176,11 @@ dans la source) ; le couple est unique, c'est la clé de mise à jour.
 | `dossier_step` | une étape du parcours (arbre via `parent_id`) : code, libellé, date, texte associé | `L17-VD222125S48339` |
 | `document` | un document : type, titre, numéro, date de dépôt | `PIONANR5L17B1933` |
 | `document_author` | auteur, rapporteur ou cosignataire d'un document (`member_id` vide si ce n'est pas un député de la base : sénateur, ministre…) | `PIONANR5L17B1933:PA1008:auteur` |
+| `sitting` | une séance publique : date, numéro, session, présidence, état du compte rendu | `RUANR5L17S2025IDS28912` |
+| `agenda_item` | un point de l'ordre du jour (arbre via `parent_id`), avec son dossier | `CRSANR5L17S2025O1N079:3604147:5` |
+| `speech` | un paragraphe du compte rendu : orateur (`member_id`, nom, qualité), groupe au moment de la prise de parole, président de séance ou non, nature (`speech`, `interruption`, `vote_procedure`, `procedure`), texte, horodatage vidéo, article et amendement discutés | `CRSANR5L17S2025O1N079:3604151` |
+
+`vote_event.sitting_id` relie chaque scrutin à sa séance.
 
 ### Évolutions du schéma (migrations)
 
@@ -169,6 +201,7 @@ ingestion/
   sources.py                téléchargement avec cache, lecture des ZIP, utilitaires de parsing
   fr_assemblee.py           Assemblée nationale : députés, groupes, scrutins ; point d'entrée import_all
   fr_assemblee_dossiers.py  dossiers, étapes, documents, auteurs ; rattachement des scrutins
+  fr_assemblee_debats.py    comptes rendus : séances, ordre du jour, interventions
 models/schema.py            tables SQLAlchemy du modèle générique
 db/session.py               connexion à la base, application des migrations
 db/migrations/              migrations Alembic du schéma
@@ -183,5 +216,6 @@ propres fonctions de parsing et une fonction `import_all`, en réutilisant `inge
 
 ## Pas encore couvert
 
-Débats et comptes rendus, amendements (texte et auteurs), analyse NLP, interface utilisateur,
-autres parlements.
+Amendements (texte et auteurs), applaudissements par groupe (à extraire des didascalies),
+lien entre l'annonce d'un résultat dans le compte rendu et le scrutin précis, analyse NLP,
+interface utilisateur, autres parlements.

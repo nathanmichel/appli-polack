@@ -1,6 +1,7 @@
 """Modèle de données générique, commun à tous les parlements."""
 
 from models.schema import (
+    AgendaItem,
     Base,
     Document,
     DocumentAuthor,
@@ -14,12 +15,16 @@ from models.schema import (
     Membership,
     Parliament,
     PoliticalGroup,
+    Sitting,
+    Speech,
+    SpeechKind,
     SubjectKind,
     VoteEvent,
     VotePosition,
 )
 
 __all__ = [
+    "AgendaItem",
     "Base",
     "Document",
     "DocumentAuthor",
@@ -33,6 +38,9 @@ __all__ = [
     "Membership",
     "Parliament",
     "PoliticalGroup",
+    "Sitting",
+    "Speech",
+    "SpeechKind",
     "SubjectKind",
     "VoteEvent",
     "VotePosition",

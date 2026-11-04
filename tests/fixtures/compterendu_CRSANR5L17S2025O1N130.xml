@@ -1,0 +1,848 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<compteRendu xmlns="http://schemas.assemblee-nationale.fr/referentiel">
+  <uid>CRSANR5L17S2025O1N130</uid>
+  <seanceRef>RUANR5L17S2025IDS29165</seanceRef>
+  <sessionRef>SCR5A2025O1</sessionRef>
+  <metadonnees>
+    <dateSeance>20250313150000000</dateSeance>
+    <dateSeanceJour>jeudi 13 mars 2025</dateSeanceJour>
+    <numSeanceJour>2</numSeanceJour>
+    <numSeance>130</numSeance>
+    <typeAssemblee>AN</typeAssemblee>
+    <legislature>17</legislature>
+    <session>Session ordinaire 2024-2025</session>
+    <nomFichierJo>20250130</nomFichierJo>
+    <validite>valide</validite>
+    <etat>complet</etat>
+    <diffusion>public</diffusion>
+    <version>avant_JO</version>
+    <environnement>PROD</environnement>
+    <heureGeneration>2025-03-21T12:46:59.000+01:00</heureGeneration>
+    <sommaire>
+      <presidentSeance id_syceron="3663719">Présidence de Mme Clémence Guetté</presidentSeance>
+      <sommaire1 valeur_pts_odj="1">
+        <titreStruct id_syceron="3661754">
+          <intitule>Lutte contre les fermetures abusives de comptes bancaires</intitule>
+          <sousIntitule>0</sousIntitule>
+        </titreStruct>
+        <para id_syceron="3661755" />
+        <sommaire2>
+          <titreStruct id_syceron="3661757">
+            <intitule>Présentation <italique>(suite)</italique></intitule>
+          </titreStruct>
+          <para id_syceron="3661759">M. Jean-Paul Mattei, rapporteur de la commission des finances, de l’économie générale et du contrôle budgétaire</para>
+          <para id_syceron="3661781">M. Éric Coquerel, président de la commission des finances, de l’économie générale et du contrôle budgétaire</para>
+        </sommaire2>
+        <sommaire2>
+          <titreStruct id_syceron="3661792">
+            <intitule>Discussion générale</intitule>
+          </titreStruct>
+          <para id_syceron="3661794">Mme Sophie Pantel</para>
+          <para id_syceron="3661802">Mme Marina Ferrari</para>
+          <para id_syceron="3661809">Mme Félicie Gérard</para>
+          <para id_syceron="3662340">M. Michel Castellani</para>
+          <para id_syceron="3662348">M. Emmanuel Maurel</para>
+          <para id_syceron="3662358">M. Alexandre Allegret-Pilot</para>
+          <para id_syceron="3662503">M. Bruno Clavet</para>
+          <para id_syceron="3662511">M. David Amiel</para>
+          <para id_syceron="3662517">M. Aurélien Le Coq</para>
+          <para id_syceron="3663074">M. Tristan Lahais</para>
+          <para id_syceron="3663085">M. Philippe Juvin</para>
+          <para id_syceron="3663096">M. Belkhir Belhaddad</para>
+          <para id_syceron="3663107">M. Jean-Paul Mattei, rapporteur</para>
+          <para id_syceron="3663282">Mme Véronique Louwagie, ministre déléguée chargée du commerce, de l’artisanat, des petites et moyennes entreprises et de l’économie sociale et solidaire</para>
+          <para id_syceron="3663286">M. Éric Coquerel, président de la commission des finances</para>
+        </sommaire2>
+        <sommaire2>
+          <titreStruct id_syceron="3663290">
+            <intitule>Discussion des articles</intitule>
+          </titreStruct>
+          <sommaire3>
+            <titreStruct id_syceron="3663292">
+              <intitule>Article 1<exposant>er</exposant></intitule>
+            </titreStruct>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3663293"> 4</lienAdt>, <lienAdt id_syceron="3663295"> 31</lienAdt>, <lienAdt id_syceron="3663296"> 40, 41</lienAdt></para>
+          </sommaire3>
+          <sommaire3>
+            <titreStruct id_syceron="3662799">
+              <intitule>Article 2</intitule>
+            </titreStruct>
+            <para id_syceron="3662802">M. Arthur Delaporte</para>
+            <para id_syceron="3662805">M. Jean-Philippe Tanguy</para>
+            <para id_syceron="3662809">Mme Véronique Louwagie, ministre déléguée</para>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3662811"> 39</lienAdt>, <lienAdt id_syceron="3662818"> 14</lienAdt>, <lienAdt id_syceron="3662868"> 32</lienAdt>, <lienAdt id_syceron="3662876"> 29</lienAdt>, <lienAdt id_syceron="3662198"> 27</lienAdt>, <lienAdt id_syceron="3662218"> 8</lienAdt>, <lienAdt id_syceron="3662224"> 45</lienAdt>, <lienAdt id_syceron="3662227"> 15</lienAdt>, <lienAdt id_syceron="3662233"> 43</lienAdt>, <lienAdt id_syceron="3662235"> 38</lienAdt>, <lienAdt id_syceron="3662244"> 44</lienAdt>, <lienAdt id_syceron="3662251"> 46</lienAdt>, <lienAdt id_syceron="3662260"> 28</lienAdt>, <lienAdt id_syceron="3662462"> 3</lienAdt>, <lienAdt id_syceron="3662670"> 22</lienAdt>, <lienAdt id_syceron="3662675"> 35</lienAdt></para>
+            <para>Sous-amendement n<sup>o</sup> <lienAdt id_syceron="3662676"> 48</lienAdt></para>
+            <para>Amendement n<sup>o</sup> <lienAdt id_syceron="3662682"> 19</lienAdt></para>
+            <para>Sous-amendement n<sup>os</sup> <lienAdt id_syceron="3662688"> 52, 50</lienAdt></para>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3663001"> 26</lienAdt>, <lienAdt id_syceron="3663016"> 33</lienAdt>, <lienAdt id_syceron="3663026"> 12, 10</lienAdt>, <lienAdt id_syceron="3663049"> 11</lienAdt>, <lienAdt id_syceron="3663059"> 17</lienAdt>, <lienAdt id_syceron="3663065"> 34</lienAdt></para>
+          </sommaire3>
+          <sommaire3>
+            <titreStruct id_syceron="3663180">
+              <intitule>Après l’article 2</intitule>
+            </titreStruct>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3663182"> 16</lienAdt>, <lienAdt id_syceron="3663184"> 18</lienAdt></para>
+          </sommaire3>
+          <sommaire3>
+            <titreStruct id_syceron="3663200">
+              <intitule>Article 3</intitule>
+            </titreStruct>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3663201"> 36</lienAdt>, <lienAdt id_syceron="3663209"> 5</lienAdt></para>
+            <para>Sous-amendement n<sup>o</sup> <lienAdt id_syceron="3663221"> 53</lienAdt></para>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3663406"> 30</lienAdt>, <lienAdt id_syceron="3663408"> 37</lienAdt>, <lienAdt id_syceron="3663415"> 13</lienAdt>, <lienAdt id_syceron="3663418"> 7 rectifié</lienAdt></para>
+          </sommaire3>
+          <sommaire3>
+            <titreStruct id_syceron="3663430">
+              <intitule>Après l’article 3</intitule>
+            </titreStruct>
+            <para>Amendement n<sup>o</sup> <lienAdt id_syceron="3663431"> 25</lienAdt></para>
+          </sommaire3>
+        </sommaire2>
+        <sommaire2>
+          <titreStruct id_syceron="3663447">
+            <intitule>Explications de vote</intitule>
+          </titreStruct>
+          <para id_syceron="3663449">M. David Amiel (EPR)</para>
+          <para id_syceron="3663457">M. Aurélien Le Coq (LFI-NFP)</para>
+          <para id_syceron="3663470">M. Tristan Lahais (EcoS)</para>
+          <para id_syceron="3663482">Mme Félicie Gérard (HOR)</para>
+          <para id_syceron="3663487">M. Philippe Juvin (DR)</para>
+          <para id_syceron="3663499">M. Inaki Echaniz (SOC)</para>
+          <para id_syceron="3663532">M. Jean-Philippe Tanguy (RN)</para>
+          <para id_syceron="3663550">M. Alexandre Allegret-Pilot (UDR)</para>
+        </sommaire2>
+        <sommaire2>
+          <titreStruct id_syceron="3663554">
+            <intitule>Vote sur l’ensemble</intitule>
+          </titreStruct>
+          <para id_syceron="3663558">M. Jean-Paul Mattei, rapporteur</para>
+          <para id_syceron="3663571">M. Éric Coquerel, président de la commission des finances</para>
+          <para id_syceron="3663577">Mme Véronique Louwagie, ministre déléguée</para>
+          <sommaire3>
+            <titreStruct id_syceron="3663581">
+              <intitule>
+                <italique>Suspension et reprise de la séance</italique>
+              </intitule>
+            </titreStruct>
+            <presidentSeance id_syceron="3663584">Présidence de Mme Nadège Abomangoli</presidentSeance>
+          </sommaire3>
+        </sommaire2>
+      </sommaire1>
+      <sommaire1 valeur_pts_odj="2">
+        <titreStruct id_syceron="3663587">
+          <intitule>Effets psychologiques de TikTok sur les mineurs</intitule>
+          <sousIntitule>0</sousIntitule>
+        </titreStruct>
+        <para id_syceron="3663588" />
+        <sommaire2>
+          <titreStruct id_syceron="3663590">
+            <intitule>Présentation</intitule>
+          </titreStruct>
+          <para id_syceron="3663592">Mme Laure Miller, rapporteure de la commission des affaires sociales</para>
+          <para id_syceron="3663621">Mme Marie Lebec</para>
+          <para id_syceron="3663630">M. Arnaud Saint-Martin</para>
+          <para id_syceron="3663644">M. Arthur Delaporte</para>
+          <para id_syceron="3662907">M. Jean-Claude Raux</para>
+          <para id_syceron="3662922">M. Jean Moulliere</para>
+          <para id_syceron="3662930">M. Frédéric Petit</para>
+          <para id_syceron="3663119">Mme Constance de Pélichy</para>
+          <para id_syceron="3663131">M. Frédéric Maillot</para>
+          <para id_syceron="3663141">M. Éric Michoux</para>
+          <para id_syceron="3663337">Mme Caroline Parmentier</para>
+        </sommaire2>
+        <sommaire2>
+          <titreStruct id_syceron="3663343">
+            <intitule>Discussion des articles</intitule>
+          </titreStruct>
+          <sommaire3>
+            <titreStruct id_syceron="3663344">
+              <intitule>Article unique</intitule>
+            </titreStruct>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3663345"> 10</lienAdt>, <lienAdt id_syceron="3663361"> 18</lienAdt>, <lienAdt id_syceron="3663371"> 15</lienAdt>, <lienAdt id_syceron="3663380"> 1</lienAdt>, <lienAdt id_syceron="3663646"> 2</lienAdt>, <lienAdt id_syceron="3663651"> 3</lienAdt>, <lienAdt id_syceron="3663656"> 6</lienAdt>, <lienAdt id_syceron="3663658"> 4</lienAdt>, <lienAdt id_syceron="3663665"> 5</lienAdt>, <lienAdt id_syceron="3663670"> 16</lienAdt>, <lienAdt id_syceron="3663675"> 7</lienAdt>, <lienAdt id_syceron="3663677"> 17</lienAdt></para>
+          </sommaire3>
+          <sommaire3>
+            <titreStruct id_syceron="3663690">
+              <intitule>Titre</intitule>
+            </titreStruct>
+            <para>Amendements n<sup>os</sup> <lienAdt id_syceron="3663691"> 12, 11</lienAdt></para>
+          </sommaire3>
+        </sommaire2>
+        <sommaire2>
+          <titreStruct id_syceron="3663695">
+            <intitule>Vote sur l’ensemble</intitule>
+          </titreStruct>
+        </sommaire2>
+      </sommaire1>
+      <sommaire1 valeur_pts_odj="3">
+        <titreStruct id_syceron="3663701">
+          <intitule>Ordre du jour de la prochaine séance</intitule>
+        </titreStruct>
+      </sommaire1>
+    </sommaire>
+  </metadonnees>
+  <contenu>
+    <quantiemes>
+      <journee>Deuxième séance du jeudi 13 mars 2025</journee>
+      <session>Session ordinaire 2024-2025</session>
+    </quantiemes>
+    <ouvertureSeance nivpoint="1" valeur_ptsodj="0" ordinal_prise="1" id_preparation="2637622" ordre_absolu_seance="1" code_grammaire="OUV_SEAN_1_1" code_style="Présidence" code_parole="" sommaire="1" id_syceron="3663719" valeur="">
+      <orateurs />
+      <texte>Présidence de Mme Clémence Guetté<br /> vice-présidente</texte>
+      <paragraphe valeur_ptsodj="0" ordinal_prise="1" id_preparation="2637623" ordre_absolu_seance="2" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="OUV_SEAN_2_1" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3661751" valeur="" roledebat="president">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="952.93">La séance est ouverte.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="0" ordinal_prise="1" id_preparation="2637624" ordre_absolu_seance="3" code_grammaire="OUV_SEAN_2_2" code_style="Info Italiques" code_parole="" sommaire="0" id_syceron="3661752" valeur="">
+        <orateurs />
+        <texte>
+          <italique>(La séance est ouverte à quinze heures.)</italique>
+        </texte>
+      </paragraphe>
+    </ouvertureSeance>
+    <point nivpoint="1" valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637626" ordre_absolu_seance="5" code_grammaire="TITRE_TEXTE_DISCUSSION" code_style="Titre" code_parole="" sommaire="1" id_syceron="3661754" valeur=" (n[[o]] 1025)">
+      <orateurs />
+      <texte>Lutte contre les fermetures abusives de comptes bancaires</texte>
+    </point>
+    <point nivpoint="2" valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637627" ordre_absolu_seance="6" code_grammaire="SOUS_TITRE_TEXTE_DISCUSSION" code_style="Sous-tit_info" code_parole="" sommaire="1" id_syceron="3661755" valeur="">
+      <orateurs />
+      <texte>Suite de la discussion d’une proposition de loi</texte>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637628" ordre_absolu_seance="7" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="ODJ_APPEL_DISCUSSION" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3661756" valeur=" (n[[os]] 321, 1025)" roledebat="president">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="958.01">L’ordre du jour appelle la suite de la discussion de la proposition de loi visant à lutter contre les fermetures abusives de comptes bancaires (n<exposant>os</exposant> 321, 1025).</texte>
+      </paragraphe>
+    </point>
+    <point nivpoint="2" valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637629" ordre_absolu_seance="8" code_grammaire="PRESENTATION_1_0" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3661757" valeur="">
+      <orateurs />
+      <texte>Présentation <italique>(suite)</italique></texte>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637630" ordre_absolu_seance="9" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3661758" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="963.94">La parole est à M. Jean-Paul Mattei, rapporteur de la commission des finances, de l’économie générale et du contrôle budgétaire.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637631" ordre_absolu_seance="10" id_acteur="PA720728" id_mandat="PM843257" id_nomination_oe="-1" id_nomination_op="-5059542" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3661759" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Jean-Paul Mattei</nom>
+            <id>720728</id>
+            <qualite>rapporteur de la commission des finances, de l’économie générale et du contrôle budgétaire</qualite>
+          </orateur>
+        </orateurs>
+        <texte stime="1000.42">En adoptant à l’unanimité, le 9 octobre dernier, la proposition de loi de M. le sénateur Philippe Folliot, la chambre haute a voulu manifester son engagement en faveur d’une meilleure protection des clients des banques. Je sais qu’une telle initiative ne manquera pas de susciter dans notre assemblée le même intérêt, dans la continuité des travaux que nous menons en vue de mieux encadrer et de mieux réguler les pratiques commerciales des banques, après l’adoption de la proposition de loi visant à réduire et à encadrer les frais bancaires sur succession, dont la deuxième lecture est en cours au Sénat.<br />Les fermetures abusives de comptes bancaires sont un phénomène social mal documenté. Elles n’en constituent pas moins une injustice à bas bruit, aux dires des associations de consommateurs que j’ai rencontrées et de nombre de nos mandants, dont vous n’avez pas manqué de relayer les expériences malheureuses.<br />Quelque 83 millions de comptes bancaires sont actifs en France et 99 % de nos concitoyens disposent d’un compte. La plupart n’en possèdent qu’un seul, qui sert de support aux opérations de la vie courante. C’est pour ces derniers qu’une résiliation brusque et non motivée emporte les conséquences les plus graves.<br />Les raisons qui peuvent conduire une banque à résilier une convention de compte courant, c’est-à-dire à fermer un compte, sont diverses et certaines sont bien sûr légitimes, notamment lorsque le client a commis des incivilités répétées ou manqué avec persistance de transmettre les informations que la banque est tenue de recueillir.<br />Dans d’autres cas, les raisons qui ont poussé la banque à résilier apparaissent plus obscures. Il arrive que le conseiller bancaire ne soit pas désireux de les exposer à son client, qui se retrouve alors dans un grand désarroi. Une résiliation en l’absence de tout manquement de la part du client a de fortes chances de résulter d’une pratique commerciale que nous sommes fondés, je crois, à considérer comme abusive.<br />Certains de nos concitoyens semblent particulièrement exposés à ce qui constitue bien plus qu’un désagrément passager, lorsque les conditions pour trouver une autre banque dans un délai court ne sont pas réunies. Cela peut être le cas des Français de l’étranger, mais cette situation concerne avant tout les Français les plus fragiles économiquement, que les banques peuvent considérer comme des clients à risque ou pas assez intéressants. Nous devons les protéger. Nous devons aussi garantir aux entreprises, en particulier aux PME ainsi qu’aux artisans et commerçants, la stabilité et la prévisibilité des relations bancaires, car les particuliers ne sont pas les seuls à rencontrer de telles difficultés.<br />Les banques ne constituent pas un service public, exception faite de la mission d’accessibilité bancaire confiée à la Banque postale. Ce sont des entreprises privées, obéissant à des logiques commerciales, qui définissent librement leur stratégie de risque en ciblant tel profil de clientèle plutôt que tel autre. Elles n’en exercent pas moins, au service de nos concitoyens, une mission d’intérêt général. Tant le législateur que le pouvoir réglementaire ont accru le caractère indispensable des services qu’elles fournissent.<br />Établir et conserver une relation de confiance avec une banque est nécessaire pour disposer d’un compte de dépôt, dont on a besoin pour recevoir son salaire, percevoir des prestations sociales, s’acquitter de ses factures et payer ses impôts. Je rappelle à titre d’exemple que tout versement de salaire en espèces est proscrit au-delà de 1 500 euros ou encore qu’un particulier ne peut effectuer auprès d’un professionnel un paiement en espèces d’un montant supérieur à 1 000 euros. Sans moyen de paiement adapté, pour un particulier comme pour une entreprise, toute activité économique normale est impossible. Ajoutons à cela que les banques sont dans une situation de monopole, s’agissant en particulier de l’octroi de prêts.<br />Le législateur est donc fondé à considérer qu’un intérêt général s’attache à la loyauté, à l’équité et plus largement au maintien, autant qu’il est possible, des relations contractuelles entre une banque et son client.<br />Le premier droit du client – c’était l’objet de la version initiale de la proposition de loi déposée au Sénat – devrait être de connaître les motifs de la résiliation de son compte. La communication de ces motifs, qu’elle se fasse systématiquement ou à la demande du client, constitue un gage de transparence et permet surtout à celui qui voit son compte fermer d’en comprendre les raisons et d’éviter que cette situation ne se reproduise à l’avenir.<br />Cette simple information contribuera de manière importante à combattre le sentiment d’impuissance et d’arbitraire que ressentent les clients concernés. Notre économie, qui repose sur des relations de confiance entre ses différents acteurs, a tout à gagner à une telle évolution. Pour autant, la connaissance par le client des motifs de résiliation ne rompt pas l’asymétrie de fait qui existe entre la banque et lui, dès lors qu’il ne peut les contester.<br />Afin d’assurer aux consommateurs une véritable protection contre les fermetures abusives, le texte qui vous est présenté aujourd’hui va plus loin, puisqu’il prévoit l’interdiction pour une banque de résilier une convention de compte de dépôt si le motif de résiliation porte exclusivement sur l’un des quatre critères suivants : l’absence de rentabilité ; le refus par le client d’accepter une modification de la convention ; le fait que le montant des retraits soit jugé trop important par l’établissement de crédit ; la qualité d’élu de la République du client. Ce dernier motif a été introduit par la commission des finances de notre assemblée.<br />Je suis pleinement favorable à un encadrement plus strict des conditions de résiliation unilatérale par les banques. En revanche, je ne suis pas convaincu qu’une interdiction pour des motifs prédéfinis, que les banques auront beau jeu de ne pas mentionner, soit effective. Le risque est que la motivation communiquée au client ne soit finalement que de pure forme sans que celui-ci puisse la contester.<br />Avant d’exposer plus en détail la réécriture globale que je propose, je dois vous avertir des risques juridiques que mes travaux m’ont conduit à identifier grâce aux auditions tant des représentants de l’administration et du secteur bancaire en général que des associations de consommateurs. Il convient de les prendre en compte, si nous ne voulons pas que le dispositif sur lequel nous voterons tout à l’heure demeure inopérant.<br />Le premier de ces risques tient principalement au caractère automatique de la communication des motifs de résiliation par les banques qui, comme vous le savez, sont tenues à des obligations de vigilance particulières en ce qui concerne la lutte contre le blanchiment de capitaux et le financement du terrorisme. Lorsque les banques constatent des opérations douteuses sur un compte, par exemple des retraits incompatibles avec le train de vie ordinaire du client ou encore des virements injustifiés vers certains pays présentant des risques élevés, elles sont tenues d’effectuer un signalement auprès de Tracfin. Ce signalement peut les conduire – c’est bien légitime –, à résilier le compte d’un client afin de ne pas se rendre complices des opérations en cause. Naturellement, dans ce cas, il est inenvisageable pour la banque de faire connaître le motif de la résiliation. Ce faisant, elle s’exposerait d’ailleurs à des sanctions. Nous devons donc absolument éviter de faire peser sur les banques des injonctions contradictoires et je vous invite à être particulièrement attentifs à la rédaction de l’article 2.<br />Le deuxième risque a trait à la constitutionnalité de la loi, si nous la votons telle qu’elle vous est présentée. En effet, il ne faut pas se méprendre sur la nature de la relation qui lie les banques à leurs clients : la convention de compte de dépôt demeure un contrat <italique>intuitu personae</italique>, c’est-à-dire nécessairement conclu en considération de la personne des contractants.<br />Pour finir, vous me permettrez de vous présenter en quelques mots l’équilibre général que je propose. Le dispositif que je vous invite à voter établit un triple niveau de protection pour les clients des banques et leur apporte donc des garanties bien plus substantielles que la seule communication des motifs de résiliation.<br />D’une part, il encadre les conditions dans lesquelles une banque est fondée à résilier une convention de compte courant : elle ne peut motiver légitimement cette résiliation par des considérations liées à la seule absence de rentabilité individuelle du client ou à la lourdeur administrative de la gestion du profil de certains clients, en particulier des personnes politiquement exposées.<br />D’autre part, il impose à la banque, dès la notification à son client de la résiliation de sa convention de compte, de lui faire part de la possibilité dont il dispose de saisir le médiateur de l’établissement, pour vérifier que le motif de cette résiliation est bien légitime et recevoir des explications au sujet de ce motif.<br />Enfin, la saisine du médiateur, du fait de la prorogation automatique du préavis de deux mois qui en découle, permet au client lésé de bénéficier d’un délai supplémentaire pour faire face aux conséquences de la résiliation.<br />Cette proposition de loi traite d’enjeux importants, mais elle court le risque d’être inapplicable si l’Assemblée nationale ne veille pas à renforcer la sécurité juridique de son dispositif. La réécriture que je propose, par le rôle qu’elle confère au médiateur et au dialogue qui s’établit avec le client, permettra aussi – ce n’est pas accessoire – de réhumaniser la relation bancaire et de lutter efficacement contre le sentiment d’arbitraire, tout en instituant une véritable voie de recours, à même d’inciter les banques à renforcer leurs bonnes pratiques et à toujours prendre en compte l’intérêt du client.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637652" ordre_absolu_seance="31" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3661780" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="1542.51">La parole est à M. le président de la commission des finances, de l’économie générale et du contrôle budgétaire.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="1" id_preparation="2637653" ordre_absolu_seance="32" id_acteur="PA721202" id_mandat="PM840435" id_nomination_oe="-1" id_nomination_op="PM846773" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3661781" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Éric Coquerel</nom>
+            <id>721202</id>
+            <qualite>président de la commission des finances, de l’économie générale et du contrôle budgétaire</qualite>
+          </orateur>
+        </orateurs>
+        <texte stime="1575.61">Les gens sont seuls face aux banques. Seuls, car une banque n’agit pas à titre gracieux, elle ne compatit pas : elle ne suit que le fanal de son propre profit. Seuls, car une banque, pour n’être ni une autorité publique ni un juge, n’en est pas moins capable de priver de compte bancaire individus et entreprises, unilatéralement et sans avoir à se justifier.<br />Pourtant, avant d’atteindre ce point de rupture qu’est la fermeture de compte, les établissements de crédit sont bien heureux de dégager, sur le dos de leurs clients, des profits en constante augmentation. Selon le journal <italique>Le Monde</italique>, les bénéfices des cinq grands groupes bancaires français ont encore augmenté de 11 % en 2024 par rapport à 2023. Ce sont 32 milliards d’euros de profits, qui assoient un peu plus leur empire sur les gens et les entreprises. En outre, les banques renoncent publiquement à leurs engagements climatiques, en se retirant par exemple de la <italique>Net Zero Banking Alliance</italique>, et se frottent les mains à l’idée de financer les dépenses militaires qu’elles ont rapidement traduites en juteux profits.<br />Ces mêmes établissements de crédit se satisfont également, en Europe, d’engranger chaque année entre 5 et 6 milliards d’euros de frais bancaires, selon les chiffres de la Cour des comptes européenne, qui juge ces montants bien trop élevés.<br />D’où vient que ces immenses entreprises, qui ne connaissent que si peu la crise, peuvent priver quelqu’un d’un service essentiel sans en rendre compte ? En effet, permettre à quelqu’un de disposer d’un compte en banque constitue bien un service essentiel. C’est tout le sens de l’article L. 312-1 du code monétaire et financier, qui prévoit le droit à l’ouverture d’un compte de dépôt, dont je rappelle qu’il est également obligatoire.<br />Les protections en vigueur sont largement insuffisantes. Vous n’êtes pas assez rentable pour votre banque ? Elle peut fermer votre compte bancaire sans explication. Vous êtes une personne politiquement exposée, c’est-à-dire tout simplement un élu ? La banque peut, dès votre élection, fermer votre compte bancaire ou ceux des membres de votre famille sans explication. Qui, ici, n’a pas connu, pour soi-même ou son entourage, la fermeture sans crier gare et sans raison légitime d’un compte particulier – voire d’un compte d’entreprise, ce qui met celle-ci en danger ? Il est souvent difficile à celui que marque cet opprobre de retrouver une autre banque.<br />Actuellement, un délai de préavis de deux mois est certes imposé à la banque, mais pensez-vous qu’un tel délai soit suffisant pour les clients qui rencontrent des difficultés financières ? Je rappelle qu’en France, selon CSA Research, près d’une personne sur quatre est à découvert à partir du 16 du mois. Pensez-vous qu’un préavis change quoi que ce soit pour ceux qui habitent dans une zone rurale isolée, où l’offre de services bancaires est limitée, voire inexistante, ne serait-ce que dans les communes qui n’ont pas les moyens de s’offrir un distributeur bancaire ? À ce sujet, une proposition de loi visant à lutter contre la désertification bancaire dans les territoires ruraux a été adoptée au Sénat et déposée auprès de notre assemblée en juillet dernier.<br />La fermeture d’un compte peut légitimement donner lieu à un litige bancaire. On en revient encore au profit : celui des professionnels du litige bancaire, comme l’association France Conso Banque, dont l’action se résume en trois chiffres : un numéro surtaxé à 80 centimes la minute, 90 euros pour une adhésion et 200 euros pour une conciliation.<br />Il est ainsi fort commode que les consommateurs ignorent leurs droits, même s’il existe un médiateur, et demeurent pris dans la gangue de l’arbitraire bancaire.<br />Toutefois, j’entends les inquiétudes légitimes relatives aux fermetures de comptes pour soupçon de blanchiment de capital ou de financement du terrorisme. L’objet de cette proposition de loi n’est pas de miner le travail des services de renseignement financier de l’État, notamment Tracfin. Mes portes et celles de ma commission leur sont grandes ouvertes, notamment pour une audition en commission à envisager d’ici très peu de temps. Nous pourrions ainsi étudier concrètement la manière de préserver leur action, sans pour autant pénaliser la quasi-totalité des usagers qui n’ont aucun rapport avec le blanchiment ou le terrorisme.<br />Je souhaite que ce texte soit adopté dans sa version la plus étendue, et si ce n’était pas le cas, il sera toujours temps de le modifier au cours de la navette. Mais je le dis clairement : je ne voudrais pas que les inquiétudes, sans doute légitimes, de Tracfin et, je le sais, du rapporteur, soient instrumentalisées par un lobby bancaire qui veut que rien ne change.<br />Je conclurai en prenant un peu de hauteur : l’enjeu des fermetures abusives de comptes bancaires n’est qu’un des nombreux visages de l’asymétrie entre le client et sa banque. La notion même de client mérite d’être remise en question. En effet, si nous disposions en France d’un pôle public bancaire, on pourrait parler d’usager et non de client, et considérer alors l’accès à des services bancaires comme un service public et non exclusivement comme la source d’un profit privé toujours croissant sur le dos de celles et ceux qui peinent toujours plus. Mais dans la situation actuelle, limiter les fermetures abusives de comptes bancaires ne corrigera que modérément l’asymétrie de la relation bancaire car c’est insuffisant à l’échelle de ce qu’il faudrait imposer aux banques, même si cela offrira une protection supplémentaire pour les consommateurs. Voilà pourquoi j’appuierai ce texte dans sa version étendue. <italique>(Applaudissements sur les bancs du groupe LFI-NFP.)</italique></texte>
+      </paragraphe>
+    </point>
+    <point nivpoint="2" valeur_ptsodj="1" ordinal_prise="2" id_preparation="2637664" ordre_absolu_seance="43" code_grammaire="DISC_GENERALE_1" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3661792" valeur="" bibard="">
+      <orateurs />
+      <texte>Discussion générale</texte>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="2" id_preparation="2637665" ordre_absolu_seance="44" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3661793" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="1876.83">La parole est à Mme Sophie Pantel.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="2" id_preparation="2637666" ordre_absolu_seance="45" id_acteur="PA841381" id_mandat="PM842966" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3661794" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme Sophie Pantel</nom>
+            <id>841381</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="1895.26">Cette proposition de loi peut permettre de mieux protéger nos concitoyens, notamment les plus fragiles, des pratiques parfois peu scrupuleuses de certains grands groupes bancaires, puisqu’elle vise à contrôler les clôtures abusives de comptes. Elle est donc accueillie favorablement par le groupe Socialistes et apparentés. Nous apporterons ainsi une pierre à l’édifice d’un meilleur encadrement des pratiques de l’oligopole bancaire français et nous formulons le vœu d’être amenés à nouveau à légiférer de manière constructive, comme nous l’avons fait récemment ici au sujet des banques, en émettant régulièrement des votes à l’unanimité. Je pense au débat portant sur l’encadrement des CumCums, lors duquel l’ensemble de cet hémicycle s’était rassemblé en faveur d’un texte permettant de lutter contre cette fraude fiscale des banques. Je pense également aux discussions portant sur l’encadrement des frais bancaires prélevés sur les successions, au terme desquelles le travail transpartisan que nous avions entrepris s’était conclu, lui aussi, par un vote à l’unanimité. Mais j’en profite pour rappeler qu’en dépit de l’unanimité des deux chambres sur l’encadrement des CumCums, celui-ci reste en attente d’une décision du Conseil constitutionnel, et que l’encadrement des frais sur succession est en attente d’une inscription à l’ordre du jour au Sénat.<br />Aujourd’hui, le groupe Socialistes et apparentés votera évidemment, je le répète, le texte qui nous est proposé, et s’opposera aux amendements qui viseraient à le détricoter. À cet égard, j’appellerai votre attention sur trois points sur lesquels se sont cristallisés les débats en commission et qui m’obligent à rappeler quelques éléments de contexte.<br />Le premier est d’ordre technique. La proposition de loi, dans la version que nous soutenons, a vocation à imposer à une banque de fournir à son client une explication du motif de la clôture, ni plus ni moins. Il est vrai que techniquement, un cas extrêmement rare peut poser problème : celui où une banque clôture un compte d’une personne suspectée de blanchiment ou de financement d’activités illégales, voire de terrorisme. La parfaite information du client n’est alors pas souhaitable. Ce point doit évidemment être traité avec la rigueur nécessaire, mais sans qu’on remette en cause l’objectif du texte : protéger les populations les plus vulnérables face aux abus de certains groupes bancaires. C’est dans ce but que nous proposerons un amendement permettant de concilier ces deux enjeux : la communication du motif serait impérative et automatique, sauf dans les circonstances extrêmes que je viens d’évoquer. En ce cas, les services de renseignement français seraient chargés d’utiliser la latitude qui est la leur pour indiquer aux banques concernées la conduite à tenir au cas par cas.<br />Le deuxième point est d’ordre économique. La souscription d’un compte bancaire n’est pas un acte de consommation anodin puisqu’elle engage la vie quotidienne et que celle-ci est étroitement liée aux facultés de paiement qui découlent dudit compte. Nous ne pouvons ignorer ce point sans risquer de sacrifier la défense de nos concitoyens sur l’autel de la libre concurrence partout et tout le temps.<br />Le troisième point est d’ordre conceptuel. Il a pu en effet être reproché à l’encadrement des clôtures de comptes d’être une entrave au droit des contrats ou à la liberté d’action des agents économiques. Mais je tiens à rappeler que les banques n’évoluent absolument pas dans un marché concurrentiel en France : à l’abri d’un oligopole très rentable, elles bénéficient du monopole de la création monétaire et sont les seules à avoir le droit de transformer 1 euro de dépôt en 10 euros de crédit. En plus, l’État assure la stabilité des banques en garantissant leurs dépôts et en se portant éventuellement à leur chevet comme l’ont montré les crises précédentes. Il n’y a donc pas de raison que leurs relations avec les clients s’inscrivent dans un libéralisme exacerbé.<br />Au moment où nous allons débattre, dans le cadre de l’examen de cette proposition de loi, du modèle des affaires des banques, il me semble important de rappeler que ces dernières se rémunèrent deux fois : une fois en prélevant des frais sur nos comptes, et une seconde fois en utilisant notre argent comme ressources pour leurs opérations financières.<br />Nous voterons donc ce texte, mais en proposant plusieurs améliorations. J’appelle notamment votre attention sur l’amendement visant à rétablir l’article 1<exposant>er</exposant> qui allongeait le délai de préavis pour une clôture de compte de deux à quatre mois pour tous les Français, et sur l’amendement permettant d’articuler protection des consommateurs et sécurité nationale, conformément au premier point que j’ai développé.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="2" id_preparation="2637673" ordre_absolu_seance="52" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3661801" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2187.15">La parole est à Mme Marina Ferrari.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="2" id_preparation="2637674" ordre_absolu_seance="53" id_acteur="PA795120" id_mandat="PM858429" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3661802" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme Marina Ferrari</nom>
+            <id>795120</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2202.49">Le texte que nous examinons, issu du travail du sénateur Folliot, tend à lutter contre les fermetures abusives de comptes bancaires en assurant une meilleure protection des consommateurs dans les relations qu’ils entretiennent avec leur banque. Actuellement, vous le savez, la fermeture d’un compte à l’initiative de la banque se fait d’une manière complètement discrétionnaire, celle-ci n’étant pas tenue de justifier sa décision. Cette résiliation unilatérale doit toutefois être précédée d’un préavis de deux mois. Ainsi, l’absence de motivation donnée par la banque, et surtout l’impossibilité de demander des explications exposent aujourd’hui le client à une forme d’arbitraire qui est souvent source d’une grande incompréhension. Cette situation est d’autant moins satisfaisante qu’elle peut ouvrir la porte à certaines dérives au détriment du client : alors que les banques peuvent être amenées à fermer des comptes bancaires en raison d’un manquement de sa part ou si son comportement rend difficile la poursuite de la relation contractuelle, les résiliations peuvent également être motivées par des raisons purement commerciales. Dans ce dernier cas, certains clients, particuliers ou entreprises, jugés peu rentables ou trop risqués, se voient ainsi fermer leur compte bancaire, et par la suite, peuvent rencontrer de réelles difficultés pour établir à nouveau une relation contractuelle avec une autre banque qui soit satisfaisante. Ces difficultés sont d’ailleurs exacerbées en zone rurale où l’offre de services bancaires est plus réduite, voire parfois inexistante. De plus, la fermeture du compte bancaire peut entraîner des charges particulièrement lourdes quand le client était lié à sa banque par d’autres relations contractuelles, par exemple lorsqu’un prêt obtenu auprès de celle-ci permettait de rembourser des échéances… Le remboursement devient alors très compliqué.<br />Les associations de consommateurs confirment que les fermetures de comptes peuvent donner lieu à des abus, même si malheureusement, et c’est fort regrettable, il n’existe pas en l’état de données chiffrées. L’article 3, introduit en commission, vise à résoudre ce problème en prévoyant qu’un rapport annuel sur les résiliations unilatérales soit remis au Parlement.<br />Par ailleurs, afin de protéger les consommateurs de fermetures de comptes potentiellement abusives, la rédaction initiale du texte proposait qu’en cas de fermeture d’un compte bancaire, la banque fournisse gratuitement aux clients qui en auraient fait la demande expresse le motif de cette résiliation. Mais ce dispositif a largement évolué depuis puisque, tel qu’issu des travaux de notre commission des finances, le texte prévoit dorénavant l’automaticité de la communication de la motivation et l’interdiction non plus de trois mais de quatre motifs de résiliation si celle-ci se fonde exclusivement sur l’un d’entre eux : l’absence de rentabilité du compte, le refus du client d’accepter une modification de la convention, les montants des retraits jugés trop importants, le quatrième étant maintenant la qualité d’élu de la République.<br />À notre sens, cette interdiction soulève de sérieuses difficultés car une telle disposition pourrait nuire à l’efficacité et à la sécurité juridique du texte. Certains motifs d’interdiction de résiliation sont imprécis : je pense notamment à la notion de rentabilité des comptes ou à celle de qualité d’élu de la République, lesquelles mériteraient d’être mieux définies. L’interdiction de résiliation unilatérale résultant d’un refus par le client d’accepter une modification de la convention pourrait, quant à elle, porter une atteinte excessive à la liberté contractuelle.<br />Par ailleurs, point plus saillant encore, la dérogation à l’obligation de motivation lorsque celle-ci contrevient aux objectifs de sécurité nationale ou de maintien de l’ordre public pourrait conduire à une forme de divulgation en négatif pour les clients qui ont fait l’objet d’une déclaration de soupçon auprès de Tracfin. En effet, en l’absence d’information par la banque sur le motif de la résiliation, le client serait alors certain de faire l’objet d’une surveillance. CQFD.<br />Comme en commission, le rapporteur Mattei va donc nous proposer une rédaction alternative de l’article 2 pour pallier toutes ces difficultés. Elle permettrait, si elle était adoptée, de qualifier précisément ce qui constituerait une fermeture de compte abusive tout en donnant la possibilité au client qui penserait subir l’arbitraire de saisir un tiers de confiance en la qualité du médiateur de l’établissement bancaire pour vérifier que son compte n’a pas été fermé de manière illégitime. Cette solution aurait également le mérite de remettre de l’humain au cœur de la relation bancaire par le nouveau rôle attribué au médiateur. Si cette réécriture était adoptée, le groupe Les Démocrates voterait en faveur de ce texte qui permettrait alors de concilier le renforcement de la protection des consommateurs avec la liberté contractuelle et les exigences qui pèsent sur les banques. <italique>(M. le rapporteur applaudit.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="2" id_preparation="2637680" ordre_absolu_seance="59" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3661808" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2461.85">La parole est à Mme Félicie Gérard.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="2" id_preparation="2637681" ordre_absolu_seance="60" id_acteur="PA794470" id_mandat="PM843104" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3661809" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme Félicie Gérard</nom>
+            <id>794470</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2484.98">Nous examinons une proposition de loi qui concerne un sujet du quotidien pour certains de nos compatriotes : les fermetures abusives de comptes bancaires. L’initiative de ce texte revient au sénateur Philippe Folliot. Sa proposition de loi a mis en lumière un sujet important. Les pistes envisagées par la version originale de ce texte semblaient appropriées puisqu’elles allaient dans le sens d’un dialogue nécessaire entre les acteurs du secteur bancaire et les pouvoirs publics.<br />Mais après avoir déjà été fortement remaniée lors de son examen au Sénat, la proposition de loi, dans sa rédaction actuelle, rend automatique l’information du client en cas de fermeture de compte décidée par l’établissement bancaire, précise que ce dernier dispose d’un délai de quinze jours pour motiver sa décision et interdit la fermeture d’un compte pour des motifs non fondés. Ces nouvelles mesures nous semblent disproportionnées et contre-productives au regard du rôle crucial que jouent les établissements bancaires, notamment dans la lutte contre le blanchiment d’argent et le financement du terrorisme.<br />Disproportionnée tout d’abord, car la rédaction actuelle crée un déséquilibre dans la relation entre l’établissement bancaire et le client en ne respectant pas les principes de liberté contractuelle. Un client peut aujourd’hui fermer son compte bancaire sans avoir à se justifier et, par parallélisme des formes, une banque possède la même faculté. La proposition de loi semble ignorer la nature contractuelle de la relation liant la banque à son client, et ne tient pas compte non plus des solutions qui existent déjà pour les personnes dont le compte est résilié.<br />Contre-productif ensuite, car le texte qui nous est proposé ne prend pas suffisamment en compte, je le redis, le rôle que jouent les banques dans la lutte contre le blanchiment et le financement du terrorisme en limitant trop fortement la capacité des banques à fermer un compte suspect sans avoir à en révéler la raison. Or cette capacité donnée aux banques est une pierre angulaire de notre dispositif de renseignement financier, donc de la lutte contre le blanchiment.<br />En outre, nous manquons cruellement de données et d’analyses de fond sur les résiliations de comptes de dépôt par les banques. Le sujet n’est pas encore suffisamment documenté. À cet égard, l’engagement pris par le gouvernement de saisir le comité consultatif du secteur financier pour évaluer la réalité des pratiques bancaires en matière de résiliation de compte est un premier pas encourageant.<br />Ces différents points de vigilance ont été au cœur de nos débats en commission des finances. Le rapporteur du texte, Jean-Paul Mattei, a d’ailleurs formulé en commission des propositions claires de nature à sécuriser juridiquement la proposition de loi et à préserver la capacité des banques à agir pour lutter contre le blanchiment et le terrorisme. Par sa proposition de compromis, il avait trouvé, aux effets indésirables du texte, une réponse qui nous semblait à la fois efficace et mesurée.<br />Nous regrettons donc que les débats en commission n’aient pas permis d’éclaircir les nombreux points d’ombre qui existent encore, malgré les avertissements répétés de M. le rapporteur sur les risques qu’entraînerait l’adoption de la proposition de loi en l’état.<br />Au groupe Horizons &amp; indépendants, nous partageons pleinement l’objectif d’améliorer l’information des clients, mais nous considérons que sa poursuite ne doit pas se faire au détriment de principes fondamentaux du droit ou de l’efficacité de nos dispositifs de lutte contre la fraude et le terrorisme.<br />En l’état, la proposition de loi ne permet pas de garantir ces éléments. Nous soutiendrons donc les amendements de réécriture proposés par M. le rapporteur. Le sort qui leur sera réservé conditionnera notre vote final sur le texte. <italique>(Applaudissements sur les bancs du groupe HOR. – Mme Marina Ferrari applaudit également.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="3" id_preparation="2637716" ordre_absolu_seance="69" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662339" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2708.97">La parole est à M. Michel Castellani.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="3" id_preparation="2637717" ordre_absolu_seance="70" id_acteur="PA719138" id_mandat="PM842672" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3662340" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Michel Castellani</nom>
+            <id>719138</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2735.54">Le groupe LIOT se réjouit de l’examen d’une proposition de loi qui vise à mettre fin à une situation injuste et lourde de conséquences pour les personnes victimes d’une fermeture abusive de leur compte bancaire. Il semble en effet anormal qu’une banque puisse décider de la fermeture d’un compte sans que son titulaire n’ait son mot à dire.<br />La possibilité d’une telle décision unilatérale crée un déséquilibre dans la relation entre une banque et ses clients, qui peuvent se retrouver exclus du système bancaire sans explication ni recours. Cette situation recèle potentiellement un effet très important pour les particuliers, notamment les plus précaires, les entreprises, les associations et, plus généralement, toute personne ou tout organisme pour lesquels l’accès aux services financiers est essentiel, pour ne pas dire indispensable, dans son activité quotidienne. Elle engendre également des difficultés majeures dans la recherche d’une nouvelle banque, en particulier pour les personnes résidant dans des zones rurales ou à l’étranger.<br />Elle peut susciter un sentiment d’injustice et d’incompréhension chez les clients concernés. Les fermetures peuvent résulter de diverses stratégies internes des établissements bancaires, comme une évolution de leur politique de gestion des risques les conduisant à écarter certains clients jugés fragiles ou exagérément risqués. Une banque peut également choisir d’abandonner certaines catégories de clientèle, dans le cadre d’une stratégie commerciale la conduisant à préférer se concentrer sur des segments plus rentables.<br />De plus, ne connaissant pas les raisons de la fermeture de leur compte, les clients ne peuvent pas prendre les mesures nécessaires pour éviter que la situation se reproduise ailleurs. Ce manque d’explications renforce la méfiance à l’égard des établissements bancaires et cette opacité peut être perçue comme une forme de discrimination, notamment lorsque des professions ou secteurs d’activité sont plus particulièrement visés par des fermetures soudaines.<br />La situation doit donc changer. La proposition de loi introduit une obligation pour les établissements bancaires de fournir gratuitement, sur demande du client, une justification écrite en cas de fermeture de compte. Cette mesure simple permettrait aux usagers d’identifier les raisons exactes de la résiliation et, le cas échéant, de prendre les mesures nécessaires pour éviter qu’une telle situation se reproduise. Elle permettrait également de limiter les pratiques abusives et d’assurer une meilleure transparence dans la gestion des risques bancaires. La proposition de loi comporte donc différentes mesures justes qui introduisent plus de transparence dans le processus de fermeture d’un compte.<br />Le groupe LIOT soutient la proposition de M. le rapporteur de récrire certaines dispositions concernant la lutte contre le blanchiment d’argent et le financement du terrorisme afin de ne pas affaiblir le dispositif Tracfin. Il soutient également l’obligation de justification si le compte fermé appartient à une personne politiquement exposée.<br />Nous soutenons la proposition de loi, car elle répond aux attentes des clients et peut tous nous concerner. Le groupe LIOT votera en sa faveur sous réserve du sort que connaîtront les amendements de M. le rapporteur. Plus largement, nous affirmons la nécessité d’un système bancaire qui soit plus responsable et plus respectueux des droits de ses clients et qui, par conséquent, devra aller plus loin que ne le prévoit la proposition de loi.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="3" id_preparation="2637724" ordre_absolu_seance="77" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662347" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2942.54">La parole est à M. Emmanuel Maurel.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="3" id_preparation="2637725" ordre_absolu_seance="78" id_acteur="PA842271" id_mandat="PM843776" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3662348" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Emmanuel Maurel</nom>
+            <id>842271</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="2957.91">En examinant la proposition de loi votée à l’unanimité par le Sénat sur les fermetures abusives de comptes bancaires, nous faisons œuvre utile auprès des Français – n’est-ce pas, monsieur Amiel ? Des millions d’entre eux, appartenant le plus souvent aux classes populaires, en situation de précarité ou venant de subir un accident de vie, sont en effet exposés à cette mésaventure particulièrement handicapante et source, on le comprend, d’une très forte angoisse.<br />Chaque année, plusieurs dizaines de milliers de comptes sont fermés par les banques et ce nombre explose en temps de crise économique et sociale, ce qui n’est pas un hasard. La plupart du temps, la fermeture d’un compte bancaire correspond donc bien à une situation de pauvreté extrême, voire absolue, dont le client n’est pas responsable. Cela n’empêche pas certaines banques, dont on connaît la brutalité, de prendre une telle décision de façon très injuste.<br />Pour le dire poliment, les établissements bancaires ne se caractérisent pas toujours par leur empathie ni par leur patience vis-à-vis des clients qui se retrouvent soudainement dans la gêne. Cette situation est d’autant plus révoltante que le système bancaire français, contrairement à d’autres, n’est ni sur le fil du rasoir ni au bord du précipice. Par souci d’insistance, je répète ce qui a été dit par le président Coquerel : en 2024, les banques françaises ont enregistré 32 milliards d’euros de bénéfices, après 27 milliards en 2023 et 25 milliards en 2022. Il s’agit donc d’un secteur qui se porte bien, qui s’enrichit parfois sur le dos de ses clients et qui devrait avoir une attitude un peu plus responsable.<br />Si les fermetures abusives de comptes n’ont aucune justification économique étant donné la bonne santé des banques que je viens de rappeler, elles plongent de nombreuses personnes et leur famille dans des difficultés inextricables et elles minent la confiance de nos concitoyens dans les institutions financières, considérées à juste titre comme déconnectées des contraintes de la vie quotidienne.<br />La moindre des choses que puisse faire la représentation nationale est de réduire cette nuisance. La proposition de loi que nous examinons fait suite à plusieurs avancées, comme le plafonnement des frais d’incidents bancaires ou l’interdiction des frais bancaires manifestement excessifs. Toutefois, il reste beaucoup à faire. Par exemple, pour reprendre ce qu’a dit M. le président de la commission, l’accumulation en montants colossaux des frais bancaires perçus sans aucune justification économique fait partie des problèmes que nous devons régler.<br />Notre travail s’inscrit dans le cadre d’une idée simple : l’inégalité de la relation contractuelle entre la banque et son client. Je le dis pour Mme Gérard, même si elle est partie : il faut mettre fin au mythe selon lequel la relation entre une banque et un client résulterait d’un contrat entre deux parties égales. Dans les faits, la relation est totalement asymétrique.<br />Par ailleurs, sans faire des banques un service public, la possession d’un compte est la condition préalable à l’accomplissement d’actes aussi élémentaires que la perception d’un salaire, le paiement de factures ou le remboursement d’un prêt. Sans compte bancaire, on est donc démuni, dans tous les sens du terme. À l’ère digitale, où le client est gentiment mais fermement incité à tout faire lui-même au moyen d’applications censées lui faciliter l’existence, l’interruption ou l’arrêt d’un service bancaire entraîne une véritable paralysie sociale. Notre tâche est d’améliorer le quotidien des Français et de corriger une relation profondément asymétrique – n’en déplaise à Mme Gérard –, d’où l’utilité du texte proposé par M. Mattei et de certains des amendements qui seront soumis au débat.<br />Le premier garde-fou tient dans l’obligation faite à l’établissement bancaire de motiver sa décision et de l’assortir d’un préavis. Sur ce dernier point, je pense qu’on peut prévoir une durée plus longue que deux mois. L’obligation de motivation ne doit bien sûr pas aboutir à des situations rocambolesques qui permettraient à un escroc, un voleur ou un terroriste d’apprendre ce qu’on sait de lui. La rédaction du texte devrait nous les épargner. Pour le reste, notre but doit être de protéger les consommateurs honnêtes et de les prémunir contre le sentiment d’arbitraire et d’impuissance que provoquent les fermetures abusives.<br />Par ailleurs, le droit d’avoir un compte bancaire ne doit pas pouvoir être remis en cause par une simple absence de rentabilité du client, par sa réticence à accepter une modification de son contrat ou par des retraits d’argent jugés trop importants par son agence. J’espère que l’Assemblée maintiendra cet encadrement, qui constitue l’autre innovation importante de la proposition de loi. Voilà pourquoi notre groupe votera en faveur de ce texte, qui aura au moins le mérite de faciliter l’existence d’un certain nombre de nos concitoyens. <italique>(Applaudissements sur les bancs des groupes EcoS et SOC.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="3" id_preparation="2637734" ordre_absolu_seance="87" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662357" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="3251.61">La parole est à M. Alexandre Allegret-Pilot.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="3" id_preparation="2637735" ordre_absolu_seance="88" id_acteur="PA841067" id_mandat="PM842687" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3662358" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Alexandre Allegret-Pilot</nom>
+            <id>841067</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="3276.82">Comme souvent, nous manquons peut-être l’essentiel. Pour l’affichage, ce texte est plus que bienvenu. En droit, il est inapplicable et ne résoudra en rien les difficultés qui minent la vie de nos concitoyens. Serions-nous dans un exercice de communication ?<br />Les fermetures inexpliquées de comptes bancaires perturbent trop souvent, trop silencieusement, la vie des Français. Oui, il est impératif de protéger les consommateurs et nécessaire d’imposer aux banques une justification claire de leurs décisions. Non, certains motifs de fermeture ne sont pas acceptables.<br />La lutte contre le blanchiment d’argent et le financement du terrorisme est fondamentale. Cependant, cette cause ne doit pas être détournée et les banques ne doivent pas se substituer pas aux institutions, en devenant des juges de fortune, des inspecteurs financiers ou des polices politiques.<br />Aujourd’hui, elles disposent d’un pouvoir discrétionnaire exorbitant. Elles peuvent fermer arbitrairement les comptes d’individus, d’associations ou de partis politiques, sans avoir à se justifier. Il en sera malheureusement de même sous l’empire de ce texte. Leur pouvoir disproportionné ouvre la porte à toutes les dérives. Ce n’est pas aux banques d’exercer une justice parallèle au gré de leurs propres appréciations. Cette délégation de pouvoir ne dit pas son nom : elle est une délégation d’abus de pouvoir.<br />Il y a trois mois, j’ai constaté que je n’avais plus accès à un de mes comptes bancaires. J’ai contacté la filiale d’un très grand groupe français dont j’étais le client et qui m’a indiqué qu’il s’agissait probablement d’un désagrément temporaire. Après plus de deux mois dans cette situation, j’ai reçu un courrier de cet établissement, qui administrait mes dépôts depuis sept ans. Sans un courriel personnalisé, sans un appel, sans un rendez-vous avec un conseiller, et alors qu’en sept ans ni virement suspect ni le moindre découvert n’avaient été enregistrés, ce courrier m’informait de la fermeture unilatérale et discrétionnaire de mon compte, comme la loi l’autorise, sans aucune forme de justification. La seule évolution qu’avait connue ce compte en banque concernait le statut de son titulaire, passé de simple citoyen à député d’opposition.<br />C’est inadmissible, d’autant qu’une justification n’aurait rien changé au résultat. Je sais que nous sommes nombreux, dans cet hémicycle et en dehors, entrepreneurs, militants, journalistes, associations, à faire les frais de cette pression économique motivée par des raisons politiques. L’argumentation prudentielle et réputationnelle ne saurait être entendue, tant elle est inaudible.<br />Nous pouvons continuer à donner des leçons de démocratie à la Terre entière ou nous pouvons commencer par balayer devant notre porte. C’est le sens de l’amendement que j’ai présenté, avec le groupe UDR et avec le soutien du Rassemblement national, et qui a été adopté en commission.<br />À l’UDR, nous croyons fermement aux vertus du libre jeu du marché. Mais nous croyons aussi à l’équilibre des forces et, donc, à la protection du consommateur. Le monopole bancaire doit être mieux encadré, pour mettre un terme à ces abus qui font honte à la France, qui déstabilisent l’économie et qui dissuadent l’entreprise individuelle comme l’aventure collective.<br />Ces pratiques fragilisent des entreprises déjà confrontées quotidiennement aux défis économiques et aux lourdeurs administratives. Comment honorer les commandes, régler les fournisseurs ou assurer le versement des salaires quand un compte bancaire est brutalement clôturé ? Quelles sont ces pratiques dignes des régimes les moins recommandables ? La stabilité économique, mais aussi la confiance des salariés, des fournisseurs et des clients, sont en jeu. Surtout, alors que le nombre de défaillances d’entreprises atteint un record historique, ce sont nos PME que nous achevons.<br />Nous sommes donc évidemment pour une obligation claire et vérifiable de la communication de la motivation d’une fermeture d’un compte bancaire. Nous sommes aussi favorables au fait que certains motifs soient irrecevables, afin de protéger nos concitoyens d’une combinaison qui ne devrait pas exister, celle qui lie monopole et arbitraire.<br />Pour autant, parce que ses membres sont attentifs à la liberté d’entreprise et à la qualité de la norme, le groupe UDR refuse la dérive introduite par les communistes au Sénat. J’appelle votre attention sur ce point. Dans son esprit actuel et parce qu’elle créerait une obligation d’immobilité perpétuelle à la charge des établissements, elle constitue une contrainte économique intenable. Notre groupe veut protéger les consommateurs, il ne veut pas tuer les banques. Par ailleurs, la rédaction actuelle est un jeu de dupes puisque la banque n’aurait qu’à invoquer cumulativement deux critères ou à conclure des contrats à durée déterminée pour s’extraire de l’interdiction de fermer un compte.<br />L’idée était pourtant intéressante : à l’article 2, le 2<exposant>o</exposant> du V <italique>bis</italique> porte sur toutes les modifications à l’initiative de la banque, même les plus saugrenues, affectant substantiellement l’équilibre économique de la relation. Le 3<exposant>o</exposant>, relatif au montant des retraits qui pourraient être jugés trop importants par la banque, fait quant à lui référence à une condition potestative. Ce texte est malheureusement un ballon de baudruche qui va vite se dégonfler. Les Français méritent mieux que l’amateurisme, à supposer qu’il soit involontaire.<br />Enfin, et parce qu’une obligation n’a aucune consistance si elle n’est pas assortie de sanctions, nous avons déposé, avec nos alliés du Rassemblement national, plusieurs amendements qui visent à rendre effectives les nouvelles obligations des banques. On peut toujours espérer que vous les voterez en pensant à tous les Français qui subissent cette forme insupportable de discrimination qu’est la fermeture abusive de leur compte bancaire. <italique>(Applaudissements sur les bancs du groupe UDR.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637687" ordre_absolu_seance="101" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662502" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="3560.20">La parole est à M. Bruno Clavet.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637688" ordre_absolu_seance="102" id_acteur="PA840159" id_mandat="PM840345" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3662503" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Bruno Clavet</nom>
+            <id>840159</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="3577.48">Avoir un compte en banque est une nécessité absolue. Sans compte, impossible de percevoir un salaire, de payer un loyer, de régler ses factures ou de faire fonctionner une entreprise ou une association. Être privé d’un compte bancaire constitue donc un facteur majeur d’exclusion.<br />Pourtant, une banque peut fermer un compte unilatéralement, du jour au lendemain, sans justification ni voie de recours. Cette décision brutale peut frapper un particulier, une entreprise, une association, un commerçant ou un agriculteur, mais aussi un syndicat ou un parti politique et leurs membres. Des élus locaux, des militants, parfois même leurs conjoints ou leurs parents subissent de véritables persécutions bancaires : certains voient leur compte fermé sans motif, d’autres essuient des refus répétés pour en ouvrir un, ce qui compromet non seulement leur vie de tous les jours, mais aussi leur capacité à exercer leur mandat ou à mener des campagnes électorales.<br />Ces pratiques, qui relèvent d’une forme de discrimination, constituent une entrave à l’exercice démocratique – aucune autre entité privée ou publique ne bénéficie d’un tel pouvoir discrétionnaire dans notre pays –, et il est impératif d’agir pour corriger ce problème. Le texte qui nous est présenté constitue un premier pas contre les fermetures abusives de comptes bancaires et le groupe Rassemblement national soutiendra les mesures de transparence qui y sont proposées. Cependant il pourrait aller plus loin, en prévoyant par exemple, selon des critères définis, des sanctions financières pour les banques qui fermeraient un compte de façon unilatérale et abusive. Il pourrait également prévoir l’aménagement d’une contribution des banques privées pour financer la mission d’accessibilité bancaire de La Banque Postale. Tel sera l’objet des amendements que nous vous présenterons.<br />En outre, les fermetures abusives ne sont qu’un symptôme d’un problème plus large, car c’est bien l’ensemble du rapport de force entre les banques et leurs clients qui est profondément déséquilibré. En effet, il existe un autre scandale : le matraquage financier des classes populaires par des frais bancaires injustifiés et exorbitants. Quelques chiffres pour l’illustrer : en 2023, les banques françaises ont encaissé 7 milliards d’euros en frais d’incidents bancaires ; chaque année, la somme prélevée sur les plus précaires, via les frais de découvert et de rejet de prélèvement, s’élève à 2,2 milliards d’euros ; 13 millions de Français sont concernés, tous les ans, par des frais d’incidents. Il s’agit donc d’un système d’une grande perversité, où la détresse des uns fait la prospérité des autres.<br />C’est aussi un engrenage : vous tombez dans le rouge pour pallier l’augmentation du coût de la vie ? La banque ne vous laisse aucune chance et vous facture des frais. Vous injectez de l’argent pour remonter la pente ? Les frais ont déjà grignoté une partie de votre dépôt. Alors vous n’avez plus d’autre choix que de souscrire à un crédit, un prêt à la consommation – une solution temporaire qui devient un piège financier. Résultat : des millions de Français sont à la limite du glissement définitif, mais sont maintenus dans l’illusion de pouvoir s’en sortir – tout simplement parce qu’ils continuent à rapporter des milliards.<br />Je parle ici des Français de la classe modeste, de la classe populaire, ceux qui travaillent, se lèvent tôt et font tourner le pays, mais que vous, socialistes et macronistes, avez abandonnés. Voilà des années que vous leur promettez de vous attaquer à la question des frais bancaires, avec le succès que l’on connaît. En 2013, François Hollande annonçait un plafonnement des frais bancaires pour les clients les plus fragiles, mais cela n’a donné qu’un encadrement minimal qui n’a strictement rien changé. En 2018, Emmanuel Macron promettait de s’attaquer aux frais d’incidents bancaires, mais n’a finalement accouché que d’une charte d’engagement des banques, qu’aucune ne respecte. Enfin, en 2021, Bruno Le Maire affirmait vouloir faire pression sur les établissements bancaires pour modérer leurs tarifs ; résultat : trois ans plus tard, les frais n’ont jamais été aussi élevés – preuve, s’il en fallait, que les macronistes ne sont pas les maestros de la finance qu’ils prétendent être. Peut-être sont-ils soumis à leurs amis banquiers, peut-être manquent-ils de courage ; j’ai envie de vous dire que c’est sûrement les deux.<br />Bref, en la matière, tous ceux qui se sont succédé au pouvoir ont échoué à protéger les classes populaires, et c’est d’ailleurs pour cela qu’elles ne votent plus pour vous. Le Rassemblement national, lui, défendra l’intérêt des Français. Nous voulons que des sanctions réelles et dissuasives soient appliquées contre les banques qui abusent de leur position dominante. En résumé, nous voulons établir un équilibre dans les relations entre les banques et leurs clients. Notre conviction, c’est que le système bancaire ne doit pas être une machine à ponctionner les classes populaires et moyennes, mais un outil au service de l’économie réelle, des travailleurs, des commerçants, des artisans et des entreprises. Le Rassemblement national se battra pour que le système bancaire cesse d’être un prédateur et devienne un partenaire au service de tous les Français. <italique>(Applaudissements sur les bancs des groupes RN et UDR.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637695" ordre_absolu_seance="109" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662510" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="3850.20">La parole est à M. David Amiel.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637696" ordre_absolu_seance="110" id_acteur="PA795950" id_mandat="PM843419" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3662511" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. David Amiel</nom>
+            <id>795950</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="3866.46">Comme les orateurs précédents, nous partageons naturellement les intentions des auteurs de la proposition de loi. La fermeture d’un compte bancaire, sans justification, parfois du jour au lendemain, plonge ceux qui en sont victimes – commerçants, artisans, tous nos concitoyens – dans une situation très difficile. Il existe certes un droit au compte bancaire, mais organiser, en quelques semaines, le déplacement de ses comptes est loin d’être aisé. Obtenir des explications de l’établissement bancaire qui vous met dans une telle situation apparaît donc, franchement, comme la moindre des choses. C’est l’exigence qu’on aurait dans bien d’autres situations contractuelles similaires ; il n’y a pas de raison que, sur ce point, la relation entre un client et une banque sorte du droit commun. Pour lutter contre le sentiment d’arbitraire et d’impuissance des clients, qui perdent confiance dans le système contractuel et dans les établissements financiers, il fallait donc avancer.<br />La question principale – et délicate – qui doit nous occuper aujourd’hui est toutefois de savoir comment procéder pour informer les clients honnêtes sans avertir les délinquants et les criminels. Loin des propos idéologiques qui ont été agités à cette tribune, c’est ce souci de garantir l’efficacité des procédures judiciaires et des enquêtes qui doit nous guider. Car le risque est d’informer les personnes qui font l’objet d’une déclaration de soupçon pour blanchiment ou financement du terrorisme : leur faire connaître la raison de la clôture de leur compte, c’est leur donner le temps de faire disparaître les preuves.<br />En l’état actuel, la proposition de loi ne répond pas à cette préoccupation puisque la solution qui consisterait à ne pas informer les clients dans quelques cas, dont celui du blanchiment, serait évidemment une manière de les informer par la négative. S’il n’y a qu’une seule situation dans laquelle votre compte est fermé sans explications, il ne faut pas être grand clerc pour deviner que vos agissements sont connus. C’est loin d’être anecdotique puisque plus de 50 % des signalements à Tracfin sont aujourd’hui opérés par les établissements financiers. Comme l’a rappelé Mme la ministre déléguée, l’interdiction de demander la clôture d’un compte pour des retraits massifs d’espèces freinera également la lutte contre le blanchiment d’argent. Tel qu’il est actuellement rédigé, l’article 2 de la proposition de loi risque donc de fragiliser considérablement les enquêtes.<br />Le président Coquerel l’a lui-même reconnu, notant à cette tribune que les inquiétudes de Tracfin étaient légitimes et proposant de conduire des auditions supplémentaires pour améliorer le texte dans le cadre de la navette. Nul besoin cependant d’attendre : le rapporteur proposera des amendements de réécriture de l’article 2 qui permettront d’intégrer ces préoccupations essentielles. En effet, lors de l’examen en commission, nos inquiétudes, qui sont loin d’être dérisoires – il s’agit de la lutte contre la fraude fiscale, la criminalité organisée et le terrorisme –, n’ont pas été prises en compte.<br />Nous devons construire un dispositif qui offre aux clients les informations auxquelles ils ont le droit d’avoir accès, sans menacer le travail mené pour la sécurité des Français. Le groupe Ensemble pour la République soutiendra donc les propositions du rapporteur Mattei. <italique>(Mme Marina Ferrari applaudit.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637701" ordre_absolu_seance="115" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662516" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4105.82">La parole est à M. Aurélien Le Coq.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637702" ordre_absolu_seance="116" id_acteur="PA841515" id_mandat="PM843089" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3662517" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Aurélien Le Coq</nom>
+            <id>841515</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4126.41">Le régime des banquiers, c’est terminé – voilà la loi dont nous aurions besoin. La proposition de loi qui nous est soumise ne suffira pas à supprimer les abus des banques, ces escrocs qui sélectionnent leurs clients de manière discrétionnaire, s’engraissent sur le dos des plus pauvres, fraudent le fisc, multiplient les investissements polluants ; mais c’est mieux que rien.<br />Dans notre pays, avoir accès à un service bancaire est un droit, mais de trop nombreuses banques décident de fermer des comptes bancaires sans avoir à le justifier. Les pauvres, dehors – pardon, il faut dire que le profil du client est « trop à risque », c’est-à-dire, si l’on traduit, qu’il ne rapporte pas suffisamment d’argent –, et sans qu’il y ait besoin d’explications ; c’est le régime du fric et de l’arbitraire.<br />Pourtant, un compte en banque fermé du jour en lendemain crée des difficultés bien concrètes. Comment vivre ne serait-ce que quelques jours, quelques semaines, voire quelques mois sans compte bancaire ? Sans compte bancaire, pas de salaire, pas de pension de retraite, pas de remboursements de frais médicaux, pas de paiement de loyer.<br />En commission, les macronistes se sont évertués à tout faire pour que ce tout début de mise en place d’une minuscule transparence des banques soit encore amoindri. Là où le texte contraint – et vous parlez d’une contrainte – les banques à justifier les fermetures de comptes à leurs clients, vous trouvez que c’est déjà trop :…</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637706" ordre_absolu_seance="120" id_acteur="PA795950" id_mandat="PM843419" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="INTERRUPTION_1_10" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662521" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. David Amiel</nom>
+            <id>795950</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4167.59">Vous ne m’avez pas écouté !</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="4" id_preparation="2637707" ordre_absolu_seance="121" id_acteur="PA841515" id_mandat="PM843089" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662522" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Aurélien Le Coq</nom>
+            <id>841515</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4220.83">…les Français devraient en plus faire la démarche de demander eux-mêmes la justification à la banque.<br />En réalité, vous savez pertinemment que pour beaucoup de nos concitoyens, le recours à un droit est un parcours du combattant. Ainsi, 17 % de la population française est concernée par l’illectronisme ; l’exclusion numérique touche 15 millions de Français dont 5 millions cumulent fragilité sociale et numérique. Vous rêvez de la <italique>start-up nation</italique>, mais vous vous moquez que votre monde, aussi dématérialisé que déshumanisé, sacrifie toute une partie de la population. Si en plus cela peut permettre aux banques de n’avoir de comptes à rendre à personne, tant mieux !<br />Si, au moins, le manque de transparence était le seul abus des banques ; mais trop, ce n’est jamais assez pour un banquier. Je profite de ma prise de parole à cette tribune pour dénoncer un véritable scandale : combien de Français, en ouvrant leur compte en banque, constatent qu’on leur a volé de l’argent – pardon, qu’on leur a prélevé des commissions d’intervention, des frais de découvert ou des frais de prélèvement ? Oui, les banques se remplissent les poches en se servant dans les comptes en banque des plus pauvres. Elles prennent, à ceux qui galèrent pour manger, de quoi engraisser un peu plus les actionnaires, sous le regard complice des gouvernements macronistes, qui pensent sans doute qu’il est dans l’ordre des choses que les riches prennent aux pauvres. Cependant, je l’ai dit : pour un banquier, trop, ce n’est jamais assez, alors ces frais augmentent : 14 % en 5 ans, et cette année encore ils devraient augmenter de 5 %. Au nom de quoi les banques sont-elles ainsi autorisées à prélever cet impôt privé ? C’est un racket organisé.<br />Pourquoi les frais bancaires sont-ils du vol ? Parce qu’ils ne rémunèrent rien, ne correspondent à aucun travail ; ce sont des opérations menées en quelques secondes, automatisées, sur lesquelles les banques font en moyenne 86 % de marge. Le butin, lui, est élevé : 6,5 milliards d’euros pris chaque année à 8 millions de Français. À qui profite le crime ? Aux actionnaires, comme d’habitude : en 2024, les cinq plus grands groupes bancaires français ont réalisé 32 milliards d’euros de profit, et les deux plus grands groupes bancaires ont chacun versé 6 milliards d’euros de dividendes. Les banques sont en lice pour le record du plus grand braquage de l’année. Remarquez, en matière de record, les actionnaires ont la palme : ils ont touché 100 milliards d’euros de dividendes l’année dernière – année où le nombre d’entreprises qui ferment a également battu un record. Coïncidence, évidemment !<br />Pendant ce temps, les pauvres paient, paient et paient encore – en moyenne, 300 euros de frais bancaires par an. La Macronie nous vantait le ruissellement, mais elle a fait mieux : elle a réussi à inverser la gravité. La richesse ruisselle des travailleurs et des précaires, qui produisent, vers les actionnaires, qui se gavent.<br />Le groupe LFI-NFP votera cette proposition de loi qui oblige les banques à rendre un minimum de comptes à leurs clients, mais ce n’est qu’un début. Il faut désormais contrôler drastiquement les banquiers : la présidente Mathilde Panot a déposé une proposition de loi pour plafonner les frais bancaires ; celle-ci doit être adoptée. Il est temps de siffler la fin de la récré. <italique>(M. le président de la commission des finances applaudit.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637748" ordre_absolu_seance="127" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663073" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4425.43">La parole est à M. Tristan Lahais.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637749" ordre_absolu_seance="128" id_acteur="PA841223" id_mandat="PM842804" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3663074" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Tristan Lahais</nom>
+            <id>841223</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4438.97">Je vous demande de pardonner la redondance de mon intervention avec celles qui l’ont précédée, notamment celles venant de la gauche de cet hémicycle.<br />En 2025, certains de nos compatriotes peuvent encore découvrir un beau jour, par un courrier de leur banque, que leur compte bancaire sera clôturé dans un délai de deux mois, sans autre information justifiant cette décision unilatérale. Pourtant, posséder un compte bancaire, comme d’ailleurs certains documents administratifs, est indispensable pour pouvoir effectivement s’insérer dans la société et parer à bien des nécessités de la vie quotidienne : recevoir un salaire, verser un loyer, exercer une activité professionnelle, toucher des allocations ou encore acquitter ses factures. Ces fermetures abusives, dont le seul but est d’améliorer la rentabilité des établissements bancaires, aggravent les difficultés sociales de nombre de nos compatriotes.<br />Pour les personnes concernées, une course de vitesse s’engage afin de trouver une nouvelle banque, d’ouvrir un nouveau compte bancaire, de réorganiser les différents virements opérés via l’ancien compte, etc. Il s’agit d’un véritable périple pour nos concitoyens vivant en zone rurale – au cours de la décennie qui vient de s’écouler, les banques ont toutes fermé leurs portes dans 654 communes. Encore le fameux délai de deux mois est-il souvent écourté – mes collègues Mélanie Vogel et Karim Ben Cheikh l’ont maintes fois répété au Sénat et dans cette assemblée – par les difficultés de communication rencontrées par nos concitoyens vivant hors de France.<br />Aussi la proposition de loi que nous étudions constitue-t-elle une petite avancée : elle permettra de corriger dans une certaine mesure une asymétrie du droit, excessivement favorable aux banques et défavorable à nos concitoyens. Laissées à la discrétion des banques, ces fermetures arbitraires leur permettaient en effet de se séparer des comptes fragiles sans avoir à se justifier, quitte à plonger leurs clients, déjà précaires, dans une détresse plus grande encore.<br />Cette situation pose également un problème pour les banques qui assurent un rôle de service public auprès des clients exclus du système bancaire ordinaire : celles-ci se retrouvent en première ligne du fait du désengagement des autres établissements.<br />Grâce au travail de nos collègues sénateurs des groupes de gauche – que je remercie –, la version du texte parvenue en commission des finances permet de lutter concrètement contre les fermetures abusives des comptes bancaires : en contraignant les banques à informer systématiquement leur client des motifs ayant conduit à la fermeture de son compte, nous contribuons à prévenir le non-recours au droit de la part de nos concitoyens qui pourraient être confrontés à une fermeture abusive.<br />Toutefois, nous regrettons que la proposition de loi n’aille pas assez loin et ne s’inscrive pas dans une démarche plus large de régulation du secteur bancaire. En effet, les banques sont plus promptes à fermer les comptes non rentables qu’à verdir leurs investissements – toujours estimés à 100 milliards d’euros dans les énergies fossiles – ou à lutter contre l’évasion fiscale.<br />Il faudra tôt ou tard que nous nous penchions sur le scandale que constitue la cherté des services financiers, illustration des pratiques d’un secteur fort avec les faibles et faibles avec les forts. La France est parmi les pays d’Europe où les frais bancaires sont les plus élevés, au détriment des ménages les plus modestes et des personnes en situation de précarité. En 2018, UFC-Que choisir estimait à 6,7 milliards le montant des frais bancaires facturés et évaluait la marge moyenne réalisée sur les incidents bancaires à environ 86 %. Opaque et injuste, un véritable impôt privé s’est mis en place, au profit des seules banques ; il est aujourd’hui impératif de l’abroger, en fixant pour ces frais une cible : leur rentabilité ne devrait pas excéder la rentabilité moyenne des autres activités du secteur.<br />Enfin, nous devons lutter plus généralement pour l’inclusion financière de toutes et tous. Les associations défendent des propositions visant à améliorer la détection de la fragilité bancaire, à mieux informer les clients de leurs droits ou encore à plafonner les frais d’incidents. Ce travail devrait nous mobiliser davantage. Nous soutiendrons donc cette proposition de loi, mais également tous les amendements de nos collègues tendant à promouvoir la régulation et l’inclusion.<br />Mme la ministre et M. le rapporteur ont souligné certains défauts du dispositif, susceptibles de compromettre la sécurité nationale. Ces difficultés doivent nous conduire non à renoncer à octroyer davantage de droits aux personnes les plus frappées par l’exclusion, mais à étudier les modalités permettant de les lever. Comme d’autres collègues de gauche l’ont souligné, des amendements ont été déposés à cette fin et nous les soutiendrons. <italique>(Applaudissements sur les bancs du groupe EcoS. – M. le président de la commission des finances applaudit également.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637759" ordre_absolu_seance="138" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663084" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4718.21">La parole est à M. Philippe Juvin.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637760" ordre_absolu_seance="139" id_acteur="PA346782" id_mandat="PM840426" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3663085" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Philippe Juvin</nom>
+            <id>346782</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4745.85">L’objectif de cette proposition de loi est louable sur le principe : il n’est pas normal que l’on ferme abusivement un compte bancaire. Chacun voit bien toutes les difficultés que cela peut causer dans la vie quotidienne. Il faut un compte bancaire pour percevoir ses revenus, s’acquitter de son loyer, effectuer des paiements. Oui, il est parfaitement légitime que toute personne puisse être informée des raisons pour lesquelles une banque prend la décision, parfois lourde de conséquences, de clôturer son compte. Pourtant, il convient de se garder de certains écueils, que cette proposition de loi n’évite pas.<br />Le premier est sans doute la dramatisation. J’ai entendu notre collègue Le Coq : dans un propos particulièrement modéré, subtil, équilibré, sage et réfléchi, il a successivement qualifié les banquiers d’escrocs, de voleurs et ajouté une troisième qualification que j’ai notée sur une feuille laissée sur mon pupitre. Bref. Si nous commençons à discuter sur de telles bases, il sera difficile de nous mettre d’accord.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637762" ordre_absolu_seance="141" id_acteur="PA794802" id_mandat="PM843191" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="INTERRUPTION_1_10" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663087" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Charles Sitzenstuhl</nom>
+            <id>794802</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="4815.26">Il peut faire mieux !</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637763" ordre_absolu_seance="142" id_acteur="PA346782" id_mandat="PM840426" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663088" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Philippe Juvin</nom>
+            <id>346782</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="5032.44">Probablement !<br />Nous sommes perplexes sur les dispositions proposées par le texte. Nous pouvons tout d’abord nous interroger sur l’ampleur réelle du phénomène. En effet, le service de médiation auprès de la Fédération bancaire française, organisme chargé de résoudre les litiges qui peuvent survenir entre des clients et des établissements bancaires, indique dans son rapport d’activité de 2023 : « Autrefois, les clôtures abusives constituaient aussi des cas de saisines fréquents : cela a quasiment disparu ».<br />Il faut en outre rappeler que notre droit prévoit déjà plusieurs protections, notamment un préavis de deux mois en cas de résiliation, ce qui laisse un temps raisonnable à la personne concernée pour trouver une autre banque qu’elle soit physique ou en ligne. Le droit au compte permet également à toute personne physique ou morale de s’adresser à la Banque de France qui lui désigne ensuite un établissement pour lui permettre d’ouvrir un compte bancaire. Dire que rien n’existe est faux. Dire que ce serait l’enfer, que des gens arriveraient avec un pistolet automatique pour vous braquer n’est pas tout à fait exact non plus. La réalité est plus subtile et peut-être moins catastrophique.<br />Cette proposition de loi est-elle bien ficelée ? Dans sa version actuelle, elle pose plusieurs difficultés. Pour le dire simplement, elle est pleine de bonnes intentions, mais contribue à créer de nouveaux problèmes. Or, comme bien souvent avec les politiques publiques, il y a ce que l’on voit, c’est-à-dire les conséquences à court terme d’une mesure et ses gagnants, et ce que l’on ne voit pas, c’est-à-dire les effets inattendus, indirects et à plus long terme.<br />Dans le cas de cette proposition de loi sur la fermeture des comptes bancaires, l’obligation de motivation systématique pourrait faire obstacle au travail réalisé avec les banques par Tracfin en matière de lutte contre le blanchiment d’argent ou le financement du terrorisme. En effet, l’article 2 prévoit que les banques ont l’obligation d’indiquer systématiquement au client les motifs de la résiliation, sauf « lorsque cette motivation contrevient aux objectifs de sécurité nationale ou de maintien de l’ordre public ». Ainsi, le silence de la banque indiquerait de fait à la personne concernée qu’elle est soupçonnée par Tracfin de pratiquer des activités liées au blanchiment d’argent ou au financement du terrorisme.<br />Enfin, nous vous alertons sur les interdictions de résiliation pour certains motifs que contient l’article 2, particulièrement celui relatif au refus du client d’une modification de la convention. Que signifie une telle interdiction en pratique ? Elle pourrait contraindre les banques à négocier au cas par cas les clauses et les tarifs de chaque client. Est-ce là la simplification que nous voulons apporter au pays ? Tout le monde est pour la simplification, mais nous ne cessons de complexifier la vie du pays et de ses acteurs. Outre la lourdeur administrative qu’il introduit – comme si nos entreprises en avaient encore besoin –, ce texte constitue une entorse manifeste aux principes fondamentaux du droit des contrats, dont la liberté contractuelle. Comme bien souvent en France, le législateur, dans un geste infantilisant, veut s’immiscer dans des relations contractuelles entre adultes. Ce n’est pas son rôle et, quant à nous, nous croyons en la liberté et aux contrats !<br />Aussi, parce que nous pensons que ce texte créerait plus de difficultés qu’il n’apporterait de solutions, la Droite Républicaine votera contre la proposition de loi, du moins en l’état. Notre position pourra évoluer après l’examen des amendements, si les dispositions les plus problématiques sont écartées au cours des débats.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637770" ordre_absolu_seance="149" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663095" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="5040.42">La parole est à M. Belkhir Belhaddad.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637771" ordre_absolu_seance="150" id_acteur="PA720362" id_mandat="PM843011" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3663096" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Belkhir Belhaddad</nom>
+            <id>720362</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="5057.80">La fermeture d’un compte bancaire peut avoir de lourdes conséquences, tant pour un particulier que pour une entreprise. Il s’agit d’un problème social à bas bruit. Sans compte en banque, il est impossible de percevoir un salaire, de payer un loyer, de régler ses factures ou de faire fonctionner une entreprise ou une association.<br />Sur ce point, le droit semble consacrer un déséquilibre dans la relation du consommateur avec sa banque : actuellement, en dehors des cas relevant du droit au compte, les banques qui ferment un compte de dépôt n’ont pas à le justifier.<br />Face à cette situation, de nature à susciter un sentiment d’impuissance et d’arbitraire chez le client concerné, je ne peux que partager l’objectif visé par la proposition de loi, qui tend à introduire davantage de transparence et d’équilibre dans la relation entre les banques et leurs clients.<br />Il ne faudrait pas occulter le fait que le compte bancaire génère de la rémunération pour les banques, notamment les frais perçus au titre de la tenue de compte, qui peuvent d’ailleurs donner lieu à des abus.<br />Encadrer de manière plus juste les conditions de fermeture unilatérale d’un compte bancaire semble ainsi pertinent. Même si les mesures prévues par la proposition de loi ne semblent concerner qu’un nombre restreint de consommateurs, celle-ci s’inscrit également dans les débats relatifs à la lutte contre l’exclusion bancaire ou encore à la question du plafonnement des frais bancaires, puisqu’elle aborde la relation client-banque.<br />Malgré la légitimité de ses objectifs, la proposition de loi soulève, en l’état, de nombreux problèmes. Trouver un juste équilibre entre l’exigence de justification en cas de fermeture de compte bancaire, le respect des obligations des banques en matière de lutte contre le blanchiment et contre le terrorisme, et celui du principe de la liberté contractuelle – évoquée il y a quelques instants – est en effet essentiel.<br />Par ailleurs, comme je l’ai indiqué, il n’existe pas de chiffres ou de statistiques sur l’ampleur du phénomène des fermetures de comptes bancaires. À cet égard, le rapport à remettre au Parlement que prévoit la proposition de loi permettra d’ajuster au mieux les mesures prises.<br />À l’heure du tout-numérique et de l’automatisation de la relation client, l’intelligence artificielle risque de remplacer le conseiller bancaire. Il importe pourtant que le client ne se sente plus démuni et puisse être accompagné en cas de résiliation unilatérale de son compte bancaire, en particulier dans les territoires ruraux ou isolés, où accéder au service bancaire est de plus en plus difficile. Même si je partage l’objectif visé par la proposition de loi, le texte issu des travaux de la commission des finances ne me semble pas entièrement satisfaisant sur ces points.<br />M. le rapporteur propose différents aménagements qui répondent aux enjeux à l’origine de la proposition de loi, tout en améliorant la sécurité juridique du dispositif. Par le rôle donné au médiateur et au dialogue qui s’établit entre la banque et le client dont la convention de compte a été résiliée, par l’institution d’une voie de recours, les modifications envisagées sont à même d’amener les banques à faire évoluer leurs pratiques dans le bon sens, conformément aux intérêts de leurs clients.<br />Pour peu que les modifications proposées par M. le rapporteur soient adoptées, je voterai le texte : celui-ci traite d’enjeux importants pour nos concitoyens et, même lorsque le monde connaît des bouleversements majeurs, le législateur doit continuer de se saisir des sujets de préoccupation quotidiens des Françaises et des Français.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637781" ordre_absolu_seance="160" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663106" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="5291.65">La discussion générale est close.<br /> La parole est à M. le rapporteur.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="5" id_preparation="2637782" ordre_absolu_seance="161" id_acteur="PA720728" id_mandat="PM843257" id_nomination_oe="-1" id_nomination_op="-5059542" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3663107" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Jean-Paul Mattei</nom>
+            <id>720728</id>
+            <qualite>rapporteur</qualite>
+          </orateur>
+        </orateurs>
+        <texte stime="5311.04">L’objet de ce texte est non de faire le procès des banques, mais de rétablir un peu de transparence dans la relation contractuelle entre le client et la banque, ce qui me semble nécessaire.<br />Une fois n’est pas coutume, nous sommes amenés à améliorer la copie du Sénat. À ce titre, je regrette que n’ayons pas essayé de réfléchir sur le fond en commission. C’est pourquoi j’ai proposé un amendement de réécriture de l’article 2.<br />Cela a été dit par plusieurs orateurs, dont je me permets de reprendre les propos : il n’est pas question de prétendre qu’en cas de fermeture d’un compte, il n’existerait aucune information. Néanmoins, par rapport à un document écrit, numérique, éventuellement produit de façon automatique à l’aide d’une intelligence artificielle, et fournissant une réponse qui ne résoudra peut-être rien, prévoir l’intervention d’un tiers de confiance indépendant, le médiateur – dont la mission, bien encadrée, consiste à répondre aux exigences du client – constitue une avancée.<br />Cette assemblée est souveraine et je peux entendre des points de vue différents, mais puisque nous sommes d’accord sur le fond, il ne reste que des problèmes de forme. Laissons une chance à la relation entre la banque et son client : si nous y remettons un peu d’humain, je crois que nous aurons fait un grand pas.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637787" ordre_absolu_seance="165" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="ANN_SCR_AUTRE_1_0" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663280" valeur="" roledebat="president">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="5415.52">Sur les amendements identiques n<exposant>os</exposant> 4 et 31, je suis saisie par le groupe Socialistes et apparentés d’une demande de scrutin public.<br /> Le scrutin est annoncé dans l’enceinte de l’Assemblée nationale.<br />La parole est à Mme la ministre déléguée chargée du commerce, de l’artisanat, des petites et moyennes entreprises et de l’économie sociale et solidaire.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637789" ordre_absolu_seance="167" id_acteur="PA608016" id_mandat="-1" id_nomination_oe="PM855103" id_nomination_op="-1" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3663282" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme Véronique Louwagie</nom>
+            <id>608016</id>
+            <qualite>ministre déléguée chargée du commerce, de l’artisanat, des petites et moyennes entreprises et de l’économie sociale et solidaire</qualite>
+          </orateur>
+        </orateurs>
+        <texte stime="5416.47">Mon intervention sur la présentation du texte ayant eu lieu lors de la séance précédente, je me contenterai de trois remarques en réaction à ce qui vient d’être dit.<br />La première va dans le sens des propos du rapporteur. Plusieurs orateurs ont fait le procès des banques en mentionnant le niveau de leurs profits et les frais qu’elles facturent à leurs clients ; ce n’est pas le sujet du texte, qui concerne tout ce qui a trait à la fermeture des comptes bancaires. Il ne faudrait pas que le vote sur ce texte ne serve qu’à exprimer, sur certains sujets, une opposition que je ne partage d’ailleurs pas. Une telle démarche ne correspond pas à l’esprit de la proposition de loi ; il ne faut pas se tromper de combat.<br />Deuxièmement, vous avez été plusieurs – notamment MM. Amiel et Juvin, ainsi que Mmes Gérard et Ferrari – à relever des difficultés dont j’ai moi-même fait état. Monsieur le président de la commission des finances, vous avez indiqué qu’il faudrait utiliser la navette pour en venir à bout, ce qui revenait implicitement à reconnaître leur existence. Mais j’appelle votre attention sur un élément : nous ne pouvons être certains, à ce stade, qu’une navette aura bien lieu.<br />Je vous invite donc à prendre en compte cette réalité en faisant preuve de bon sens et de pragmatisme, en particulier concernant Tracfin, la cellule de renseignement financier, qui a besoin de disposer de certaines informations spécifiques. Je rappelle que la proposition de loi visant à sortir la France du piège du narcotrafic sera examinée ici même dans quelques jours ; elle comporte un volet sur le financement du terrorisme et si le présent texte était adopté en l’état, il irait à l’encontre de certains de ses dispositifs. <italique>(Mme Marina Ferrari applaudit.)</italique></texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637792" ordre_absolu_seance="171" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="PAROLE_GENERIQUE" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663285" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>Mme la présidente</nom>
+            <id>795310</id>
+            <qualite />
+          </orateur>
+        </orateurs>
+        <texte stime="5479.65">La parole est à M. le président de la commission des finances.</texte>
+      </paragraphe>
+      <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637794" ordre_absolu_seance="173" id_acteur="PA720728" id_mandat="PM843257" id_nomination_oe="-1" id_nomination_op="-5059542" code_grammaire="INTERRUPTION_1_10" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663287" valeur="">
+        <orateurs>
+          <orateur>
+            <nom>M. Jean-Paul Mattei</nom>
+            <id>720728</id>
+            <qualite>rapporteur</qualite>
+          </orateur>
+        </orateurs>
+        <texte stime="5565.42">Pas tout de suite !</texte>
+      </paragraphe>
+      </point>
+    <point nivpoint="2" valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637797" ordre_absolu_seance="176" code_grammaire="DISC_ARTICLES_1_1" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3663290" valeur=" (n[[o]] 1025)" bibard=" (n[[o]] 1025)" art="" adt="" ssadt="">
+      <orateurs />
+      <texte>Discussion des articles</texte>
+      </point>
+    <point nivpoint="3" valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637799" ordre_absolu_seance="178" code_grammaire="DISC_ARTICLES_2_4" code_style="Sous-titre bdc" code_parole="" sommaire="1" id_syceron="3663292" valeur=" 1er" bibard=" (n[[o]] 1025)" art=" 1er" adt="" ssadt="">
+      <orateurs />
+      <texte>Article 1<exposant>er</exposant></texte>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637800" ordre_absolu_seance="179" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_9_1" code_parole="" sommaire="1" id_syceron="3663293" valeur=" 4" bibard=" (n[[o]] 1025)" art=" 1er" adt=" 4" ssadt="">
+        <interExtraction nom_orateur="Mme Sophie Pantel" id_acteur="PA841381" id_nomination_oe="-1" id_nomination_op="-1" id_mandat="PM842966">
+          <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637800" ordre_absolu_seance="179" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="DISC_ARTICLES_3_9_1" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3663293" valeur=" 4" bibard=" (n[[o]] 1025)" art=" 1er" adt=" 4" ssadt="" roledebat="president">
+            <orateurs>
+              <orateur>
+                <nom>Mme la présidente</nom>
+                <id>795310</id>
+                <qualite />
+              </orateur>
+            </orateurs>
+            <texte stime="5657.44">Je suis saisie de quatre amendements, n<exposant>os</exposant> 4, 31, 40 et 41, tendant à rétablir l’article 1<exposant>er</exposant>, supprimé par la commission. Ils peuvent être soumis à une discussion commune.<br /> Les amendements n<exposant>os</exposant> 4 et 31 sont identiques.<br /> La parole est à Mme Sophie Pantel, pour soutenir l’amendement n<exposant>o</exposant> 4.</texte>
+          </paragraphe>
+          <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637801" ordre_absolu_seance="180" id_acteur="PA841381" id_mandat="PM842966" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="DISC_ARTICLES_3_9" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663294" valeur="" bibard=" (n[[o]] 1025)" art=" 1er" adt=" 4" ssadt="">
+            <orateurs>
+              <orateur>
+                <nom>Mme Sophie Pantel</nom>
+                <id>841381</id>
+                <qualite />
+              </orateur>
+            </orateurs>
+            <texte stime="5663.71">Cet amendement du groupe Socialistes et apparentés vise à allonger le délai de préavis de deux à quatre mois. Nous proposons de généraliser une mesure qui existait déjà, dans le texte du Sénat, pour les Français vivant à l’étranger, à l’ensemble des titulaires de compte, qu’ils résident en France ou hors de France. L’objectif est de permettre un meilleur accompagnement des publics précaires, qui subissent tout particulièrement la complexité de la vie administrative. Je précise que cet amendement a été élaboré en lien avec l’association UFC-Que choisir.</texte>
+          </paragraphe>
+        </interExtraction>
+      </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637802" ordre_absolu_seance="181" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_30" code_parole="" sommaire="1" id_syceron="3663295" valeur=" 31" bibard=" (n[[o]] 1025)" art=" 1er" adt=" 4" ssadt="">
+        <interExtraction nom_orateur="M. Tristan Lahais" id_acteur="PA841223" id_nomination_oe="-1" id_nomination_op="-1" id_mandat="PM842804">
+          <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637802" ordre_absolu_seance="181" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="DISC_ARTICLES_3_30" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3663295" valeur=" 31" bibard=" (n[[o]] 1025)" art=" 1er" adt=" 4" ssadt="" roledebat="president">
+            <orateurs>
+              <orateur>
+                <nom>Mme la présidente</nom>
+                <id>795310</id>
+                <qualite />
+              </orateur>
+            </orateurs>
+            <texte stime="5844.11">L’amendement n<exposant>o</exposant> 31 de M. Aurélien Le Coq est défendu.<br />La parole est à M. Tristan Lahais, pour soutenir les amendements n<exposant>os</exposant> 40 et 41, qui peuvent faire l’objet d’une présentation groupée.</texte>
+          </paragraphe>
+          <paragraphe valeur_ptsodj="1" ordinal_prise="6" id_preparation="2637804" ordre_absolu_seance="183" id_acteur="PA841223" id_mandat="PM842804" id_nomination_oe="-1" id_nomination_op="-1" code_grammaire="DISC_ARTICLES_3_9" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3663297" valeur="" bibard=" (n[[o]] 1025)" art=" 1er" adt=" 4" ssadt="">
+            <orateurs>
+              <orateur>
+                <nom>M. Tristan Lahais</nom>
+                <id>841223</id>
+                <qualite />
+              </orateur>
+            </orateurs>
+            <texte stime="5846.06">L’amendement n<exposant>o</exposant> 40 vise le même objectif que celui de Mme Pirès Beaune – que Mme Pantel a présenté – et celui de M. Le Coq : allonger de deux à quatre mois le délai de préavis pour celles et ceux qui verraient leur compte bancaire supprimé. Je précise que cette demande est formulée par l’ensemble des associations du secteur social, notamment le Secours catholique, Emmaüs, l’UFC-Que choisir et bien d’autres.<br />Quant à l’amendement n<exposant>o</exposant> 41, il vise – dans l’hypothèse où les précédents ne seraient pas adoptés – à faire passer ce délai de deux à quatre mois pour les seuls Français résidant à l’étranger. C’est une mesure réclamée par nos collègues députés et sénateurs des Français de l’étranger, car ils reçoivent de nombreux retours à ce sujet : lorsqu’une banque décide de fermer le compte d’une personne vivant à l’étranger, l’information arrive à celle-ci plus tardivement que si elle résidait en France. La complexité administrative qui s’ensuit, et qui a déjà été évoquée, est probablement imputable davantage à ces délais trop courts qu’à des droits insuffisamment garantis.</texte>
+          </paragraphe>
+        </interExtraction>
+        <paragraphe valeur_ptsodj="1" ordinal_prise="7" id_preparation="2638494" ordre_absolu_seance="232" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="SCRUT_ADTS_1_2" code_style="NORMAL" code_parole="" sommaire="0" id_syceron="3662795" valeur=" 4 et 31" roledebat="president">
+          <orateurs>
+            <orateur>
+              <nom>Mme la présidente</nom>
+              <id>795310</id>
+              <qualite />
+            </orateur>
+          </orateurs>
+          <texte stime="6481.60">Je mets aux voix les amendements identiques n<exposant>os</exposant> 4 et 31.</texte>
+        </paragraphe>
+        <paragraphe valeur_ptsodj="1" ordinal_prise="7" id_preparation="2638495" ordre_absolu_seance="233" code_grammaire="SCRUT_ADTS_1_3" code_style="Info Italiques" code_parole="" sommaire="0" id_syceron="3662796" valeur="">
+          <orateurs />
+          <texte>
+            <italique>(Il est procédé au scrutin.)</italique>
+          </texte>
+        </paragraphe>
+        </point>
+    </point>
+    <point nivpoint="3" valeur_ptsodj="1" ordinal_prise="7" id_preparation="2638498" ordre_absolu_seance="236" code_grammaire="DISC_ARTICLES_2_4" code_style="Sous-titre bdc" code_parole="" sommaire="1" id_syceron="3662799" valeur=" 2" bibard=" (n[[o]] 1025)" art=" 2" adt="" ssadt="">
+      <orateurs />
+      <texte>Article 2</texte>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="7" id_preparation="2638510" ordre_absolu_seance="251" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_9_1" code_parole="" sommaire="1" id_syceron="3662811" valeur=" 39" bibard=" (n[[o]] 1025)" art=" 2" adt=" 39" ssadt="">
+        <interExtraction nom_orateur="M. Jean-Paul Mattei" qualite="rapporteur" id_acteur="PA720728" id_nomination_oe="-1" id_nomination_op="-5059542" id_mandat="PM843257">
+          <paragraphe valeur_ptsodj="1" ordinal_prise="7" id_preparation="2638510" ordre_absolu_seance="251" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" code_grammaire="DISC_ARTICLES_3_9_1" code_style="NORMAL" code_parole="" sommaire="1" id_syceron="3662811" valeur=" 39" bibard=" (n[[o]] 1025)" art=" 2" adt=" 39" ssadt="" roledebat="president">
+            <orateurs>
+              <orateur>
+                <nom>Mme la présidente</nom>
+                <id>795310</id>
+                <qualite />
+              </orateur>
+            </orateurs>
+            <texte stime="6856.09">Je suis saisie de deux amendements, n<exposant>os</exposant> 39 et 14, pouvant être soumis à une discussion commune.<br /> La parole est à M. le rapporteur, pour soutenir l’amendement n<exposant>o</exposant> 39.</texte>
+          </paragraphe>
+          </interExtraction>
+      </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="7" id_preparation="2638517" ordre_absolu_seance="258" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_30" code_parole="" sommaire="1" id_syceron="3662818" valeur=" 14" bibard=" (n[[o]] 1025)" art=" 2" adt=" 39" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="8" id_preparation="2638342" ordre_absolu_seance="293" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662868" valeur=" 32" bibard=" (n[[o]] 1025)" art=" 2" adt=" 32" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="8" id_preparation="2638350" ordre_absolu_seance="301" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662876" valeur=" 29" bibard=" (n[[o]] 1025)" art=" 2" adt=" 29" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637835" ordre_absolu_seance="318" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662198" valeur=" 27" bibard=" (n[[o]] 1025)" art=" 2" adt=" 27" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637855" ordre_absolu_seance="338" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662218" valeur=" 8" bibard=" (n[[o]] 1025)" art=" 2" adt=" 8" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637861" ordre_absolu_seance="344" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662224" valeur=" 45" bibard=" (n[[o]] 1025)" art=" 2" adt=" 45" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637864" ordre_absolu_seance="347" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_30" code_parole="" sommaire="1" id_syceron="3662227" valeur=" 15" bibard=" (n[[o]] 1025)" art=" 2" adt=" 45" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637870" ordre_absolu_seance="353" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_30" code_parole="" sommaire="1" id_syceron="3662233" valeur=" 43" bibard=" (n[[o]] 1025)" art=" 2" adt=" 45" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637872" ordre_absolu_seance="355" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662235" valeur=" 38" bibard=" (n[[o]] 1025)" art=" 2" adt=" 38" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637881" ordre_absolu_seance="364" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662244" valeur=" 44" bibard=" (n[[o]] 1025)" art=" 2" adt=" 44" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="9" id_preparation="2637888" ordre_absolu_seance="371" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662251" valeur=" 46" bibard=" (n[[o]] 1025)" art=" 2" adt=" 46" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="10" id_preparation="2637926" ordre_absolu_seance="411" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662462" valeur=" 3" bibard=" (n[[o]] 1025)" art=" 2" adt=" 3" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="11" id_preparation="2637981" ordre_absolu_seance="467" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_9_1" code_parole="" sommaire="1" id_syceron="3662670" valeur=" 22" bibard=" (n[[o]] 1025)" art=" 2" adt=" 22" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="11" id_preparation="2637986" ordre_absolu_seance="472" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_30" code_parole="" sommaire="1" id_syceron="3662675" valeur=" 35" bibard=" (n[[o]] 1025)" art=" 2" adt=" 22" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="11" id_preparation="2637993" ordre_absolu_seance="479" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3662682" valeur=" 19" bibard=" (n[[o]] 1025)" art=" 2" adt=" 19" ssadt="">
+        <point nivpoint="5" structure="Oui" valeur_ptsodj="1" ordinal_prise="11" id_preparation="2637999" ordre_absolu_seance="488" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_4_1" code_parole="" sommaire="1" id_syceron="3662688" valeur=" 52 et 50" bibard=" (n[[o]] 1025)" art=" 2" adt=" 19" ssadt=" 52 et 50">
+          </point>
+      </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="12" id_preparation="2638037" ordre_absolu_seance="527" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663001" valeur=" 26" bibard=" (n[[o]] 1025)" art=" 2" adt=" 26" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="12" id_preparation="2638052" ordre_absolu_seance="542" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663016" valeur=" 33" bibard=" (n[[o]] 1025)" art=" 2" adt=" 33" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="12" id_preparation="2638062" ordre_absolu_seance="552" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_9_1" code_parole="" sommaire="1" id_syceron="3663026" valeur=" 12 et 10" bibard=" (n[[o]] 1025)" art=" 2" adt=" 12 et 10" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="12" id_preparation="2638095" ordre_absolu_seance="585" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_9_1" code_parole="" sommaire="1" id_syceron="3663059" valeur=" 17" bibard=" (n[[o]] 1025)" art=" 2" adt=" 17" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="12" id_preparation="2638101" ordre_absolu_seance="591" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663065" valeur=" 34" bibard=" (n[[o]] 1025)" art=" 2" adt=" 34" ssadt="">
+        </point>
+    </point>
+    <point nivpoint="3" valeur_ptsodj="1" ordinal_prise="13" id_preparation="2638271" ordre_absolu_seance="624" code_grammaire="DISC_ARTICLES_2_4" code_style="Sous-titre bdc" code_parole="" sommaire="1" id_syceron="3663180" valeur="Après_ 2" bibard=" (n[[o]] 1025)" art="Après_ 2" adt="" ssadt="">
+      <orateurs />
+      <texte>Après l’article 2</texte>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="13" id_preparation="2638275" ordre_absolu_seance="629" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663184" valeur=" 18" bibard=" (n[[o]] 1025)" art="Après_ 2" adt=" 18" ssadt="">
+        </point>
+    </point>
+    <point nivpoint="3" valeur_ptsodj="1" ordinal_prise="13" id_preparation="2638291" ordre_absolu_seance="647" code_grammaire="DISC_ARTICLES_2_4" code_style="Sous-titre bdc" code_parole="" sommaire="1" id_syceron="3663200" valeur=" 3" bibard=" (n[[o]] 1025)" art=" 3" adt="" ssadt="">
+      <orateurs />
+      <texte>Article 3</texte>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="13" id_preparation="2638292" ordre_absolu_seance="648" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663201" valeur=" 36" bibard=" (n[[o]] 1025)" art=" 3" adt=" 36" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="13" id_preparation="2638300" ordre_absolu_seance="655" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663209" valeur=" 5" bibard=" (n[[o]] 1025)" art=" 3" adt=" 5" ssadt="">
+        <point nivpoint="5" structure="Oui" valeur_ptsodj="1" ordinal_prise="13" id_preparation="2638304" ordre_absolu_seance="659" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="-1" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_4_30" code_parole="" sommaire="1" id_syceron="3663221" valeur=" 53" bibard=" (n[[o]] 1025)" art=" 3" adt=" 5" ssadt="">
+          </point>
+      </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="14" id_preparation="2638104" ordre_absolu_seance="666" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_9_1" code_parole="" sommaire="1" id_syceron="3663406" valeur=" 30" bibard=" (n[[o]] 1025)" art=" 3" adt=" 30" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="14" id_preparation="2638106" ordre_absolu_seance="668" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_30" code_parole="" sommaire="1" id_syceron="3663408" valeur=" 37" bibard=" (n[[o]] 1025)" art=" 3" adt=" 30" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="14" id_preparation="2638113" ordre_absolu_seance="675" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663415" valeur=" 13" bibard=" (n[[o]] 1025)" art=" 3" adt=" 13" ssadt="">
+        </point>
+    </point>
+    <point nivpoint="3" valeur_ptsodj="1" ordinal_prise="14" id_preparation="2638128" ordre_absolu_seance="690" code_grammaire="DISC_ARTICLES_2_4" code_style="Sous-titre bdc" code_parole="" sommaire="1" id_syceron="3663430" valeur="Après_ 3" bibard=" (n[[o]] 1025)" art="Après_ 3" adt="" ssadt="">
+      <orateurs />
+      <texte>Après l’article 3</texte>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="1" ordinal_prise="14" id_preparation="2638129" ordre_absolu_seance="691" id_acteur="PA795310" id_mandat="PM840453" id_nomination_oe="0" id_nomination_op="PM846633" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663431" valeur=" 25" bibard=" (n[[o]] 1025)" art="Après_ 3" adt=" 25" ssadt="">
+        </point>
+    </point>
+    <point nivpoint="2" valeur_ptsodj="1" ordinal_prise="14" id_preparation="2638145" ordre_absolu_seance="703" code_grammaire="DISC_ARTICLES_1_2" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3663447" valeur="">
+      <orateurs />
+      <texte>Explications de vote</texte>
+      </point>
+    <point nivpoint="2" valeur_ptsodj="1" ordinal_prise="15" id_preparation="2638392" ordre_absolu_seance="766" code_grammaire="VOTE_ENS_PPL_ML_1_10" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3663554" valeur=" (n[[o]] 1025)">
+      <orateurs />
+      <texte>Vote sur l’ensemble</texte>
+      <point nivpoint="99" valeur_ptsodj="1" ordinal_prise="15" id_preparation="2638419" ordre_absolu_seance="791" code_grammaire="SUSP_SEAN_PRES_1" code_style="Suspension rappel" code_parole="" sommaire="1" id_syceron="3663581" valeur="">
+        <orateurs />
+        <texte>
+          <italique>Suspension et reprise de la séance</italique>
+        </texte>
+        <changementPresidence nivpoint="100" valeur_ptsodj="1" ordinal_prise="15" id_preparation="2638422" ordre_absolu_seance="794" code_grammaire="SUSP_SEAN_PRES_1_2" code_style="Présidence" code_parole="" sommaire="1" id_syceron="3663584" valeur="">
+          <orateurs />
+          <texte>Présidence de Mme Nadège Abomangoli<br /> vice-présidente</texte>
+          </changementPresidence>
+      </point>
+    </point>
+    <point nivpoint="1" valeur_ptsodj="2" ordinal_prise="15" id_preparation="2638425" ordre_absolu_seance="797" code_grammaire="TITRE_TEXTE_DISCUSSION" code_style="Titre" code_parole="" sommaire="1" id_syceron="3663587" valeur=" (n[[o]] 1030)">
+      <orateurs />
+      <texte>Effets psychologiques de TikTok sur les mineurs</texte>
+    </point>
+    <point nivpoint="2" valeur_ptsodj="2" ordinal_prise="15" id_preparation="2638426" ordre_absolu_seance="798" code_grammaire="SOUS_TITRE_TEXTE_DISCUSSION" code_style="Sous-tit_info" code_parole="" sommaire="1" id_syceron="3663588" valeur="">
+      <orateurs />
+      <texte>Discussion d’une proposition de résolution tendant à la création d’une commission d’enquête</texte>
+      </point>
+    <point nivpoint="2" valeur_ptsodj="2" ordinal_prise="15" id_preparation="2638428" ordre_absolu_seance="800" code_grammaire="PRESENTATION_1_0" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3663590" valeur="">
+      <orateurs />
+      <texte>Présentation</texte>
+      </point>
+    <point nivpoint="2" valeur_ptsodj="2" ordinal_prise="19" id_preparation="2638570" ordre_absolu_seance="939" code_grammaire="DISC_ARTICLES_1_1" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3663343" valeur=" (n[[o]] 1030)" bibard=" (n[[o]] 1030)" art="" adt="" ssadt="">
+      <orateurs />
+      <texte>Discussion des articles</texte>
+      </point>
+    <point nivpoint="3" valeur_ptsodj="2" ordinal_prise="19" id_preparation="2638571" ordre_absolu_seance="941" code_grammaire="DISC_ARTICLES_2_4" code_style="Sous-titre bdc" code_parole="" sommaire="1" id_syceron="3663344" valeur="" bibard=" (n[[o]] 1030)" art="" adt="" ssadt="">
+      <orateurs />
+      <texte>Article unique</texte>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="19" id_preparation="2638572" ordre_absolu_seance="942" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663345" valeur=" 10" bibard=" (n[[o]] 1030)" art="" adt=" 10" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="19" id_preparation="2638598" ordre_absolu_seance="970" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663371" valeur=" 15" bibard=" (n[[o]] 1030)" art="" adt=" 15" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="19" id_preparation="2638607" ordre_absolu_seance="981" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663380" valeur=" 1" bibard=" (n[[o]] 1030)" art="" adt=" 1" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638616" ordre_absolu_seance="990" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663646" valeur=" 2" bibard=" (n[[o]] 1030)" art="" adt=" 2" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638621" ordre_absolu_seance="997" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663651" valeur=" 3" bibard=" (n[[o]] 1030)" art="" adt=" 3" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638626" ordre_absolu_seance="1004" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="ADT_SORTS_DIRECT_1_10" code_parole="" sommaire="1" id_syceron="3663656" valeur=" 6" bibard=" (n[[o]] 1030)" art="" adt=" 3" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638628" ordre_absolu_seance="1006" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663658" valeur=" 4" bibard=" (n[[o]] 1030)" art="" adt=" 4" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638640" ordre_absolu_seance="1020" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663670" valeur=" 16" bibard=" (n[[o]] 1030)" art="" adt=" 16" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638645" ordre_absolu_seance="1027" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="ADT_SORTS_DIRECT_1_10" code_parole="" sommaire="1" id_syceron="3663675" valeur=" 7" bibard=" (n[[o]] 1030)" art="" adt=" 16" ssadt="">
+        </point>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638647" ordre_absolu_seance="1029" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_1" code_parole="" sommaire="1" id_syceron="3663677" valeur=" 17" bibard=" (n[[o]] 1030)" art="" adt=" 17" ssadt="">
+        </point>
+    </point>
+    <point nivpoint="3" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638660" ordre_absolu_seance="1042" code_grammaire="DISC_ARTICLES_2_4" code_style="Sous-titre bdc" code_parole="" sommaire="1" id_syceron="3663690" valeur="" bibard=" (n[[o]] 1030)" art="" adt="" ssadt="">
+      <orateurs />
+      <texte>Titre</texte>
+      <point nivpoint="4" structure="Oui" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638661" ordre_absolu_seance="1043" id_acteur="PA795228" id_mandat="PM840447" id_nomination_oe="0" id_nomination_op="PM846635" orateur="" code_grammaire="DISC_ARTICLES_3_9_1" code_parole="" sommaire="1" id_syceron="3663691" valeur=" 12 et 11" bibard=" (n[[o]] 1030)" art="" adt=" 12 et 11" ssadt="">
+        </point>
+    </point>
+    <point nivpoint="2" valeur_ptsodj="2" ordinal_prise="20" id_preparation="2638665" ordre_absolu_seance="1049" code_grammaire="VOTE_ENS_PPR_S_1_10" code_style="Sous-tit_p_cap" code_parole="" sommaire="1" id_syceron="3663695" valeur=" (n[[o]] 1030)">
+      <orateurs />
+      <texte>Vote sur l’ensemble</texte>
+      </point>
+    <finSeance>
+      <point nivpoint="1" valeur_ptsodj="3" ordinal_prise="20" id_preparation="2638671" ordre_absolu_seance="1055" code_grammaire="FIN_SEAN_1_2" code_style="Titre" code_parole="" sommaire="1" id_syceron="3663701" valeur="">
+        <orateurs />
+        <texte>Ordre du jour de la prochaine séance</texte>
+        </point>
+    </finSeance>
+  </contenu>
+</compteRendu>

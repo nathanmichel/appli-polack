@@ -8,10 +8,11 @@ from pathlib import Path
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ingestion import fr_assemblee
+from ingestion import fr_assemblee, fr_assemblee_debats
 from models.schema import (
     Document,
     DocumentAuthor,
+    AgendaItem,
     Dossier,
     DossierStep,
     IndividualVote,
@@ -22,6 +23,8 @@ from models.schema import (
     Membership,
     Parliament,
     PoliticalGroup,
+    Sitting,
+    Speech,
     VoteEvent,
 )
 from tests.conftest import FIXTURES_DIR, load_fixture, write_archives
@@ -39,6 +42,9 @@ ALL_TABLES = (
     DossierStep,
     Document,
     DocumentAuthor,
+    Sitting,
+    AgendaItem,
+    Speech,
 )
 
 
@@ -151,6 +157,80 @@ def test_reimport_removes_dossier_deleted_upstream_and_unlinks_its_votes(session
     assert session.scalar(select(Dossier).where(Dossier.source_id == drones)) is None
     vote = session.scalar(select(VoteEvent).where(VoteEvent.source_id == "VTANR5L17V499"))
     assert (vote.dossier_id, vote.dossier_step_id, vote.dossier_link_method) == (None, None, None)
+
+
+def _fixture_paragraph_count() -> int:
+    return sum(
+        len(fr_assemblee_debats.parse_report(path.read_bytes()).speeches)
+        for path in FIXTURES_DIR.glob("compterendu_*.xml")
+    )
+
+
+def test_import_loads_sittings_agenda_and_speeches(session: Session, raw_dir: Path) -> None:
+    stats = fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    counts = _counts(session)
+    assert counts["sitting"] == len(list(FIXTURES_DIR.glob("compterendu_*.xml")))
+    assert counts["agenda_item"] > counts["sitting"]
+    assert counts["speech"] == _fixture_paragraph_count() == stats.speeches
+
+
+def test_import_links_votes_to_their_sitting(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    sittings = dict(
+        session.execute(
+            select(VoteEvent.source_id, Sitting.source_id).outerjoin(Sitting, Sitting.id == VoteEvent.sitting_id)
+        ).all()
+    )
+    assert sittings == {
+        "VTANR5L17V499": "RUANR5L17S2025IDS28739",
+        "VTANR5L17V999": "RUANR5L17S2025IDS29165",
+        "VTANR5L17V9578": None,  # séance du 2 novembre 2026 : compte rendu pas encore publié
+    }
+
+
+def test_import_records_speaker_group_at_sitting_date(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    groups = dict(
+        session.execute(
+            select(Member.source_id, PoliticalGroup.short_name)
+            .join(Speech, Speech.member_id == Member.id)
+            .join(PoliticalGroup, PoliticalGroup.id == Speech.group_id)
+            .where(Member.source_id.in_(["PA722366", "PA720728", "PA795136"]))
+            .distinct()
+        ).all()
+    )
+    assert groups == {"PA722366": "EPR", "PA720728": "Dem", "PA795136": "LFI-NFP"}
+
+
+def test_import_links_agenda_items_and_their_children_to_dossiers(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    by_dossier = dict(
+        session.execute(
+            select(Dossier.source_id, func.count())
+            .join(AgendaItem, AgendaItem.dossier_id == Dossier.id)
+            .group_by(Dossier.source_id)
+        ).all()
+    )
+    assert set(by_dossier) == {"DLR5L17N50636", "DLR5L16N49852", "DLR5L17N51279"}
+    assert all(count > 1 for count in by_dossier.values()), "les sous-points héritent du dossier"
+
+
+def test_reimport_removes_report_deleted_upstream(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    fr_assemblee.import_all(
+        session, write_archives(raw_dir, drop_reports=frozenset({"CRSANR5L17S2025O1N059"})), offline=True
+    )
+
+    assert session.scalar(select(func.count()).select_from(Sitting)) == 1
+    vote = session.scalar(select(VoteEvent).where(VoteEvent.source_id == "VTANR5L17V499"))
+    assert vote.sitting_id is None
+    remaining = fr_assemblee_debats.parse_report((FIXTURES_DIR / "compterendu_CRSANR5L17S2025O1N130.xml").read_bytes())
+    assert _counts(session)["speech"] == len(remaining.speeches)
 
 
 def test_import_links_authors_to_known_members(session: Session, raw_dir: Path) -> None:

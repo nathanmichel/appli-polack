@@ -25,6 +25,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from db.upsert import prune, source_id_map, upsert
+from ingestion.fr_assemblee_debats import load_debates, prune_stale_debates
 from ingestion.fr_assemblee_dossiers import DossierImport, load_dossiers, prune_stale_dossiers
 from ingestion.sources import (
     as_list,
@@ -57,6 +58,7 @@ REPOSITORY_URL = "https://data.assemblee-nationale.fr/static/openData/repository
 ACTORS_PATH = "amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip"
 VOTES_PATH = "loi/scrutins/Scrutins.json.zip"
 DOSSIERS_PATH = "loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip"
+DEBATES_PATH = "vp/syceronbrut/syseron.xml.zip"  # « syseron » : orthographe du portail
 
 ASSEMBLY_ORGAN_TYPE = "ASSEMBLEE"
 GROUP_ORGAN_TYPE = "GP"
@@ -81,10 +83,15 @@ class SourceFiles:
     actors_url: str
     votes_url: str
     dossiers_url: str
+    debates_url: str
 
     @property
     def actors_filename(self) -> str:
         return self.actors_url.rsplit("/", 1)[-1]
+
+    @property
+    def debates_filename(self) -> str:
+        return self.debates_url.rsplit("/", 1)[-1]
 
     @property
     def votes_filename(self) -> str:
@@ -101,6 +108,7 @@ def source_files(legislature: str) -> SourceFiles:
         actors_url=f"{base}/{ACTORS_PATH}",
         votes_url=f"{base}/{VOTES_PATH}",
         dossiers_url=f"{base}/{DOSSIERS_PATH}",
+        debates_url=f"{base}/{DEBATES_PATH}",
     )
 
 
@@ -218,6 +226,10 @@ class ImportStats:
     links_seance: int = 0
     links_seance_titre: int = 0
     unlinked_vote_events: int = 0
+    sittings: int = 0
+    agenda_items: int = 0
+    linked_agenda_items: int = 0
+    speeches: int = 0
     pruned_rows: int = 0
 
 
@@ -528,6 +540,16 @@ def _prune_vote_events(session: Session, parliament_id: int, legislature_id: int
     return removed
 
 
+def _dossiers_cited_by_votes(votes_zip: Path) -> dict[str, set[str]]:
+    """Séance → dossiers cités explicitement par ses scrutins (candidats supplémentaires au rattachement)."""
+    cited: dict[str, set[str]] = defaultdict(set)
+    for _name, doc in iter_zip_json(votes_zip, "json/"):
+        parsed = parse_vote_event(doc)
+        if parsed.sitting_ref and parsed.dossier_ref:
+            cited[parsed.sitting_ref].add(parsed.dossier_ref)
+    return cited
+
+
 def _dossier_columns(dossiers: DossierImport, parsed: ParsedVoteEvent, stats: Counter[str]) -> dict[str, Any]:
     """Colonnes de rattachement au dossier d'un scrutin ; compte les rattachements par méthode."""
     link = dossiers.linker.link(parsed)
@@ -552,6 +574,7 @@ def _load_votes(
     resolver: GroupResolver,
     votes_zip: Path,
     dossiers: DossierImport,
+    sitting_ids: dict[str, int],
 ) -> Counter[str]:
     stats: Counter[str] = Counter()
     unknown_refs: Counter[str] = Counter()
@@ -559,7 +582,11 @@ def _load_votes(
     for batch in _iter_vote_batches(votes_zip):
         events = [parsed.event for parsed in batch]
         event_rows = [
-            {**row, **_dossier_columns(dossiers, parsed, stats)}
+            {
+                **row,
+                **_dossier_columns(dossiers, parsed, stats),
+                "sitting_id": sitting_ids.get(parsed.sitting_ref or ""),
+            }
             for row, parsed in zip(
                 record_rows(events, parliament_id=parliament_id, legislature_id=legislature_id), batch
             )
@@ -631,10 +658,11 @@ def import_all(
     legislature: str = DEFAULT_LEGISLATURE,
     offline: bool = False,
 ) -> ImportStats:
-    """Télécharge (si besoin) puis importe députés, groupes, dossiers et scrutins d'une législature."""
+    """Télécharge (si besoin) puis importe députés, groupes, dossiers, débats et scrutins d'une législature."""
     files = source_files(legislature)
     actors_zip = download(files.actors_url, data_dir / files.actors_filename, offline=offline)
     dossiers_zip = download(files.dossiers_url, data_dir / files.dossiers_filename, offline=offline)
+    debates_zip = download(files.debates_url, data_dir / files.debates_filename, offline=offline)
     votes_zip = download(files.votes_url, data_dir / files.votes_filename, offline=offline)
 
     parliament_id = _ensure_parliament(session)
@@ -643,12 +671,33 @@ def import_all(
         session, parliament_id, legislature_id, group_ids, actors_zip, legislature
     )
     dossiers = load_dossiers(session, parliament_id, member_ids, dossiers_zip)
-    vote_stats = _load_votes(
-        session, parliament_id, legislature_id, member_ids, group_ids, resolver, votes_zip, dossiers
+    dossiers.linker.add_sitting_dossiers(_dossiers_cited_by_votes(votes_zip))
+    debates = load_debates(
+        session,
+        parliament_id,
+        source_id_map(session, Legislature, parliament_id),
+        member_ids,
+        resolver,
+        dossiers.linker,
+        dossiers.dossier_ids,
+        debates_zip,
     )
+    vote_stats = _load_votes(
+        session,
+        parliament_id,
+        legislature_id,
+        member_ids,
+        group_ids,
+        resolver,
+        votes_zip,
+        dossiers,
+        debates.sitting_ids,
+    )
+    # Débats avant dossiers : un point d'ordre du jour périmé peut encore pointer vers un dossier périmé.
+    vote_stats["pruned_rows"] += prune_stale_debates(session, parliament_id, debates)
     vote_stats["pruned_rows"] += prune_stale_dossiers(session, parliament_id, dossiers)
 
-    stats = ImportStats(**(reference_stats + dossiers.stats + vote_stats))
+    stats = ImportStats(**(reference_stats + dossiers.stats + debates.stats + vote_stats))
     logger.info(
         "Scrutins rattachés à un dossier : %d par référence publiée, %d par la séance, %d par séance et titre ; "
         "%d sans dossier",

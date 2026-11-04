@@ -10,7 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import enum
 
-from sqlalchemy import BigInteger, Boolean, Date, Enum, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import BigInteger, Boolean, Date, Enum, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -41,6 +41,15 @@ class SubjectKind(str, enum.Enum):
     WHOLE = "ensemble"
     MOTION = "motion"
     OTHER = "autre"
+
+
+class SpeechKind(str, enum.Enum):
+    """Nature d'un paragraphe de compte rendu (déduite de son code d'origine)."""
+
+    SPEECH = "speech"  # prise de parole (y compris celle du président de séance)
+    INTERRUPTION = "interruption"  # exclamation lancée depuis les bancs
+    VOTE_PROCEDURE = "vote_procedure"  # annonce de scrutin, sort d'un amendement…
+    PROCEDURE = "procedure"  # ouverture, suspension, fin de séance…
 
 
 def _str_enum(enum_class: type[enum.Enum]) -> Enum:
@@ -159,6 +168,7 @@ class VoteEvent(Base):
     dossier_id: Mapped[int | None] = mapped_column(ForeignKey("dossier.id"), index=True)
     dossier_step_id: Mapped[int | None] = mapped_column(ForeignKey("dossier_step.id"))
     dossier_link_method: Mapped[LinkMethod | None] = mapped_column(_str_enum(LinkMethod))
+    sitting_id: Mapped[int | None] = mapped_column(ForeignKey("sitting.id"), index=True)
 
 
 class IndividualVote(Base):
@@ -249,3 +259,69 @@ class DocumentAuthor(Base):
     actor_source_id: Mapped[str] = mapped_column(String(64))
     role: Mapped[str] = mapped_column(Text)
     source_id: Mapped[str] = mapped_column(Text)
+
+
+class Sitting(Base):
+    """Séance publique, avec son compte rendu intégral."""
+
+    __tablename__ = "sitting"
+    __table_args__ = (_source_key("sitting"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    parliament_id: Mapped[int] = _parliament_fk()
+    legislature_id: Mapped[int | None] = mapped_column(ForeignKey("legislature.id"), index=True)
+    source_id: Mapped[str] = mapped_column(String(64))
+    report_source_id: Mapped[str | None] = mapped_column(String(64))
+    date: Mapped[dt.date | None] = mapped_column(Date, index=True)
+    number: Mapped[int | None] = mapped_column(Integer)
+    day_number: Mapped[int | None] = mapped_column(Integer)
+    session_label: Mapped[str | None] = mapped_column(Text)
+    president_name: Mapped[str | None] = mapped_column(Text)
+    report_status: Mapped[str | None] = mapped_column(Text)
+
+
+class AgendaItem(Base):
+    """Point de l'ordre du jour d'une séance (arbre : texte → discussion générale → article…)."""
+
+    __tablename__ = "agenda_item"
+    __table_args__ = (_source_key("agenda_item"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    parliament_id: Mapped[int] = _parliament_fk()
+    sitting_id: Mapped[int] = mapped_column(ForeignKey("sitting.id"), index=True)
+    parent_id: Mapped[int | None] = mapped_column(ForeignKey("agenda_item.id"), index=True)
+    source_id: Mapped[str] = mapped_column(String(128))
+    position: Mapped[int | None] = mapped_column(Integer)
+    level: Mapped[int | None] = mapped_column(Integer)
+    code: Mapped[str | None] = mapped_column(Text)
+    title: Mapped[str | None] = mapped_column(Text)
+    dossier_id: Mapped[int | None] = mapped_column(ForeignKey("dossier.id"), index=True)
+    dossier_link_method: Mapped[LinkMethod | None] = mapped_column(_str_enum(LinkMethod))
+
+
+class Speech(Base):
+    """Paragraphe du compte rendu : intervention, interruption ou mention de procédure."""
+
+    __tablename__ = "speech"
+    __table_args__ = (_source_key("speech"),)
+
+    # 64 bits sous PostgreSQL, comme individual_vote (upserts répétés sur ~350 000 lignes).
+    id: Mapped[int] = mapped_column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True)
+    parliament_id: Mapped[int] = _parliament_fk()
+    sitting_id: Mapped[int] = mapped_column(ForeignKey("sitting.id"), index=True)
+    agenda_item_id: Mapped[int | None] = mapped_column(ForeignKey("agenda_item.id"), index=True)
+    source_id: Mapped[str] = mapped_column(String(128))
+    position: Mapped[int | None] = mapped_column(Integer)
+    # Vide pour un orateur absent de la base (ministre non député, personnalité extérieure…).
+    member_id: Mapped[int | None] = mapped_column(ForeignKey("member.id"), index=True)
+    speaker_source_id: Mapped[str | None] = mapped_column(String(64))
+    speaker_name: Mapped[str | None] = mapped_column(Text)
+    speaker_role: Mapped[str | None] = mapped_column(Text)
+    group_id: Mapped[int | None] = mapped_column(ForeignKey("political_group.id"), index=True)
+    presiding: Mapped[bool] = mapped_column(Boolean, default=False)
+    kind: Mapped[SpeechKind] = mapped_column(_str_enum(SpeechKind))
+    code: Mapped[str | None] = mapped_column(Text)
+    text: Mapped[str] = mapped_column(Text)
+    video_time_s: Mapped[float | None] = mapped_column(Float)
+    article_ref: Mapped[str | None] = mapped_column(Text)
+    amendment_ref: Mapped[str | None] = mapped_column(Text)

@@ -34,11 +34,12 @@ def write_archives(
     directory: Path,
     transform_scrutin: Callable[[dict], dict] | None = None,
     drop_dossiers: frozenset[str] = frozenset(),
+    drop_reports: frozenset[str] = frozenset(),
 ) -> Path:
     """Reconstitue des archives ZIP au format du portail à partir des extraits.
 
-    `transform_scrutin` et `drop_dossiers` simulent une correction de la source
-    (ex. un vote retiré, un dossier supprimé).
+    `transform_scrutin`, `drop_dossiers` et `drop_reports` simulent une correction de
+    la source (ex. un vote retiré, un dossier ou un compte rendu supprimé).
     """
     sources = fr_assemblee.source_files(fr_assemblee.DEFAULT_LEGISLATURE)
     with zipfile.ZipFile(directory / sources.actors_filename, "w") as archive:
@@ -53,6 +54,11 @@ def write_archives(
             archive.write(path, f"json/dossierParlementaire/{path.name.removeprefix('dossier_')}")
         for path in sorted(FIXTURES_DIR.glob("document_*.json")):
             archive.write(path, f"json/document/{path.name.removeprefix('document_')}")
+    with zipfile.ZipFile(directory / sources.debates_filename, "w") as archive:
+        for path in sorted(FIXTURES_DIR.glob("compterendu_*.xml")):
+            uid = path.stem.removeprefix("compterendu_")
+            if uid not in drop_reports:
+                archive.write(path, f"xml/compteRendu/{uid}.xml")
     with zipfile.ZipFile(directory / sources.votes_filename, "w") as archive:
         for path in sorted(FIXTURES_DIR.glob("scrutin_*.json")):
             doc = load_fixture(path.name)

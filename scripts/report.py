@@ -15,12 +15,14 @@ from __future__ import annotations
 import argparse
 import random
 import sys
+from typing import Any
 
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from db.session import get_engine
 from models.schema import (
+    AgendaItem,
     Document,
     DocumentAuthor,
     Dossier,
@@ -33,6 +35,9 @@ from models.schema import (
     Membership,
     Parliament,
     PoliticalGroup,
+    Sitting,
+    Speech,
+    SpeechKind,
     SubjectKind,
     VoteEvent,
     VotePosition,
@@ -51,6 +56,9 @@ TABLES = (
     ("Étapes de dossiers", DossierStep),
     ("Documents", Document),
     ("Auteurs et cosignataires", DocumentAuthor),
+    ("Séances (comptes rendus)", Sitting),
+    ("Points d'ordre du jour", AgendaItem),
+    ("Paragraphes de compte rendu", Speech),
 )
 POSITIONS = (VotePosition.FOR, VotePosition.AGAINST, VotePosition.ABSTENTION, VotePosition.NOT_VOTING)
 OFFICIAL_COUNTS = (
@@ -69,6 +77,9 @@ PO0_EXAMPLE = "VTANR5L17V499"
 PLFSS_2026_VOTE = "VTANR5L17V4696"
 SAMPLE_SEED = 17
 MAX_WHOLE_VOTES_SHOWN = 2
+TOP_SPEAKERS = 10
+EXCERPT_SPEECHES = 6
+EXCERPT_LENGTH = 160
 
 
 def _fmt(number: int) -> str:
@@ -143,6 +154,91 @@ def print_title_link_sample(session: Session, size: int) -> None:
     for number, vote_title, dossier_title in sample:
         print(f"  n° {number} : {vote_title[:110]}")
         print(f"      → {dossier_title[:110]}")
+
+
+def _speaking(where: Any = None):  # noqa: ANN202 (requête SQLAlchemy)
+    """Prises de parole « de fond » : hors président de séance, hors interruptions et procédure."""
+    query = select(Speech).where(Speech.kind == SpeechKind.SPEECH, Speech.presiding.is_(False))
+    return query.where(where) if where is not None else query
+
+
+def print_debates(session: Session) -> None:
+    print("\n=== Comptes rendus de séance ===")
+    for kind, count, chars in session.execute(
+        select(Speech.kind, func.count(), func.sum(func.length(Speech.text))).group_by(Speech.kind)
+    ):
+        print(f"  {kind.value:<16} {_fmt(count):>9} paragraphes, {_fmt(chars or 0):>12} caractères")
+    roots = session.execute(
+        select(AgendaItem.dossier_link_method, func.count())
+        .where(AgendaItem.parent_id.is_(None), AgendaItem.code.like("TITRE_TEXTE%"))
+        .group_by(AgendaItem.dossier_link_method)
+    ).all()
+    total = sum(count for _method, count in roots)
+    print(f"  Textes discutés (points racines) : {total}")
+    for method, count in roots:
+        print(f"    {LINK_LABELS[method]:<32} {count:>5}  ({100 * count / total:.1f} %)")
+    unmatched_votes = session.scalar(
+        select(func.count()).select_from(VoteEvent).where(VoteEvent.sitting_id.is_(None))
+    )
+    print(f"  Scrutins sans compte rendu de séance : {unmatched_votes}")
+
+    speeches = _speaking().subquery()
+    print("\n  Députés qui interviennent le plus (prises de parole de fond) :")
+    for name, group, count, chars in session.execute(
+        select(
+            speeches.c.speaker_name,
+            func.max(PoliticalGroup.short_name),
+            func.count(),
+            func.sum(func.length(speeches.c.text)),
+        )
+        .outerjoin(PoliticalGroup, PoliticalGroup.id == speeches.c.group_id)
+        .where(speeches.c.member_id.is_not(None))
+        .group_by(speeches.c.member_id, speeches.c.speaker_name)
+        .order_by(func.count().desc())
+        .limit(TOP_SPEAKERS)
+    ):
+        print(f"    {name:<32} {group or '?':<8} {_fmt(count):>6} interventions, {_fmt(chars):>10} caractères")
+
+
+def print_dossier_debate(session: Session, dossier_id: int) -> None:
+    """Parole par groupe sur un dossier, et extrait des explications de vote."""
+    in_dossier = Speech.agenda_item_id.in_(select(AgendaItem.id).where(AgendaItem.dossier_id == dossier_id))
+    rows = session.execute(
+        select(
+            func.coalesce(PoliticalGroup.short_name, "(hors groupe)"),
+            func.sum(case((Speech.kind == SpeechKind.SPEECH, 1), else_=0)),
+            func.sum(case((Speech.kind == SpeechKind.SPEECH, func.length(Speech.text)), else_=0)),
+            func.sum(case((Speech.kind == SpeechKind.INTERRUPTION, 1), else_=0)),
+        )
+        .outerjoin(PoliticalGroup, PoliticalGroup.id == Speech.group_id)
+        .where(in_dossier, Speech.presiding.is_(False))
+        # Par sigle : un même groupe peut avoir deux identifiants successifs (ex. UDR en 2025).
+        .group_by(PoliticalGroup.short_name)
+        .order_by(func.sum(case((Speech.kind == SpeechKind.SPEECH, func.length(Speech.text)), else_=0)).desc())
+    ).all()
+    if not rows:
+        print("  Débats : aucun point d'ordre du jour rattaché.")
+        return
+    total_chars = sum(chars or 0 for _g, _n, chars, _i in rows) or 1
+    print(f"  Débats (hors présidence) :\n    {'Groupe':<14} {'Interv.':>7} {'Part':>7} {'Interruptions':>13}")
+    for group, count, chars, interruptions in rows:
+        print(f"    {group:<14} {count or 0:>7} {100 * (chars or 0) / total_chars:>5.1f} % {interruptions or 0:>13}")
+    explanations = session.execute(
+        _speaking(in_dossier)
+        .join(AgendaItem, AgendaItem.id == Speech.agenda_item_id)
+        .where(AgendaItem.title.ilike("%xplications de vote%"))
+        .order_by(Speech.sitting_id.desc(), Speech.position)
+        .limit(EXCERPT_SPEECHES)
+    ).scalars().all()
+    if explanations:
+        print("  Extrait des explications de vote :")
+        groups = dict(session.execute(select(PoliticalGroup.id, PoliticalGroup.short_name)).all())
+        for speech in explanations:
+            excerpt = speech.text.replace("\n", " ")[:EXCERPT_LENGTH]
+            group = groups.get(speech.group_id, "—")
+            name = speech.speaker_name or "?"
+            label = name if name.endswith(f"({group})") else f"{name} ({group})"
+            print(f"    {label} : « {excerpt}… »")
 
 
 def default_vote_examples(session: Session) -> list[str]:
@@ -265,6 +361,7 @@ def print_dossier(session: Session, source_id: str) -> None:
         .order_by(func.count().desc())
     ).all()
     print("  Scrutins rattachés : " + (", ".join(f"{k.value} {n}" for k, n in kinds) or "aucun"))
+    print_dossier_debate(session, dossier.id)
     whole_votes = session.scalars(
         select(VoteEvent.source_id)
         .where(VoteEvent.dossier_id == dossier.id, VoteEvent.subject_kind == SubjectKind.WHOLE)
@@ -290,6 +387,7 @@ def main(argv: list[str] | None = None) -> int:
         print_consistency(session)
         print_links(session)
         print_title_link_sample(session, args.sample_size)
+        print_debates(session)
         for source_id in args.scrutin or (default_vote_examples(session) if show_defaults else []):
             print_vote_event(session, source_id)
         for source_id in args.dossier or (default_dossier_examples(session) if show_defaults else []):
