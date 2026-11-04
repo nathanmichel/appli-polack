@@ -25,6 +25,29 @@ class VotePosition(str, enum.Enum):
     NOT_VOTING = "not_voting"
 
 
+class LinkMethod(str, enum.Enum):
+    """Comment un scrutin a été rattaché à son dossier législatif."""
+
+    SOURCE = "source"  # référence publiée dans le scrutin
+    SITTING = "seance"  # un seul dossier débattu dans la séance du scrutin
+    SITTING_TITLE = "seance_titre"  # plusieurs dossiers dans la séance, départagés par le titre
+
+
+class SubjectKind(str, enum.Enum):
+    """Sur quoi porte un scrutin (déduit de son intitulé)."""
+
+    AMENDMENT = "amendement"
+    ARTICLE = "article"
+    WHOLE = "ensemble"
+    MOTION = "motion"
+    OTHER = "autre"
+
+
+def _str_enum(enum_class: type[enum.Enum]) -> Enum:
+    """Enum stocké comme texte (valeurs lisibles en base, portable SQLite / PostgreSQL)."""
+    return Enum(enum_class, native_enum=False, length=16, values_callable=lambda e: [m.value for m in e])
+
+
 def _source_key(table: str) -> UniqueConstraint:
     return UniqueConstraint("parliament_id", "source_id", name=f"uq_{table}_source")
 
@@ -132,6 +155,10 @@ class VoteEvent(Base):
     count_against: Mapped[int | None] = mapped_column(Integer)
     count_abstention: Mapped[int | None] = mapped_column(Integer)
     count_not_voting: Mapped[int | None] = mapped_column(Integer)
+    subject_kind: Mapped[SubjectKind | None] = mapped_column(_str_enum(SubjectKind))
+    dossier_id: Mapped[int | None] = mapped_column(ForeignKey("dossier.id"), index=True)
+    dossier_step_id: Mapped[int | None] = mapped_column(ForeignKey("dossier_step.id"))
+    dossier_link_method: Mapped[LinkMethod | None] = mapped_column(_str_enum(LinkMethod))
 
 
 class IndividualVote(Base):
@@ -149,7 +176,76 @@ class IndividualVote(Base):
     member_id: Mapped[int] = mapped_column(ForeignKey("member.id"), index=True)
     group_id: Mapped[int | None] = mapped_column(ForeignKey("political_group.id"), index=True)
     source_id: Mapped[str] = mapped_column(Text)
-    position: Mapped[VotePosition] = mapped_column(
-        Enum(VotePosition, native_enum=False, length=16, values_callable=lambda e: [m.value for m in e])
-    )
+    position: Mapped[VotePosition] = mapped_column(_str_enum(VotePosition))
     by_delegation: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class Dossier(Base):
+    """Dossier législatif : un texte (ou une procédure) et tout son parcours."""
+
+    __tablename__ = "dossier"
+    __table_args__ = (_source_key("dossier"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    parliament_id: Mapped[int] = _parliament_fk()
+    legislature_id: Mapped[int | None] = mapped_column(ForeignKey("legislature.id"), index=True)
+    source_id: Mapped[str] = mapped_column(String(64))
+    title: Mapped[str] = mapped_column(Text)
+    procedure: Mapped[str | None] = mapped_column(Text)
+    url_path: Mapped[str | None] = mapped_column(Text)
+    last_step_code: Mapped[str | None] = mapped_column(Text)
+    last_step_date: Mapped[dt.date | None] = mapped_column(Date)
+    promulgation_date: Mapped[dt.date | None] = mapped_column(Date)
+
+
+class Document(Base):
+    """Document parlementaire : proposition ou projet de loi, rapport, avis, texte adopté…"""
+
+    __tablename__ = "document"
+    __table_args__ = (_source_key("document"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    parliament_id: Mapped[int] = _parliament_fk()
+    dossier_id: Mapped[int | None] = mapped_column(ForeignKey("dossier.id"), index=True)
+    legislature_id: Mapped[int | None] = mapped_column(ForeignKey("legislature.id"))
+    source_id: Mapped[str] = mapped_column(String(64))
+    type: Mapped[str | None] = mapped_column(Text)
+    subtype: Mapped[str | None] = mapped_column(Text)
+    title: Mapped[str | None] = mapped_column(Text)
+    short_title: Mapped[str | None] = mapped_column(Text)
+    number: Mapped[str | None] = mapped_column(Text)
+    deposit_date: Mapped[dt.date | None] = mapped_column(Date)
+
+
+class DossierStep(Base):
+    """Étape du parcours d'un dossier (arbre : lecture → commission → séance…)."""
+
+    __tablename__ = "dossier_step"
+    __table_args__ = (_source_key("dossier_step"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    parliament_id: Mapped[int] = _parliament_fk()
+    dossier_id: Mapped[int] = mapped_column(ForeignKey("dossier.id"), index=True)
+    parent_id: Mapped[int | None] = mapped_column(ForeignKey("dossier_step.id"), index=True)
+    source_id: Mapped[str] = mapped_column(String(64))
+    code: Mapped[str] = mapped_column(Text)
+    label: Mapped[str | None] = mapped_column(Text)
+    date: Mapped[dt.date | None] = mapped_column(Date)
+    organ_source_id: Mapped[str | None] = mapped_column(Text)
+    document_id: Mapped[int | None] = mapped_column(ForeignKey("document.id"))
+
+
+class DocumentAuthor(Base):
+    """Auteur, rapporteur ou cosignataire d'un document."""
+
+    __tablename__ = "document_author"
+    __table_args__ = (_source_key("document_author"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    parliament_id: Mapped[int] = _parliament_fk()
+    document_id: Mapped[int] = mapped_column(ForeignKey("document.id"), index=True)
+    # Vide quand l'auteur n'est pas un député de la base (sénateur, ministre, ancien député…).
+    member_id: Mapped[int | None] = mapped_column(ForeignKey("member.id"), index=True)
+    actor_source_id: Mapped[str] = mapped_column(String(64))
+    role: Mapped[str] = mapped_column(Text)
+    source_id: Mapped[str] = mapped_column(Text)

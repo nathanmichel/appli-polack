@@ -10,12 +10,25 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from sqlalchemy import Engine, create_engine, event
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import Engine, create_engine, event, inspect
 from sqlalchemy.engine import make_url
 
-from models.schema import Base
-
 DEFAULT_DATABASE_URL = "sqlite:///data/parlement.db"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MIGRATIONS_DIR = PROJECT_ROOT / "db" / "migrations"
+INITIAL_REVISION = "0001"
+STAGE_1_TABLES = {
+    "parliament",
+    "legislature",
+    "member",
+    "mandate",
+    "political_group",
+    "membership",
+    "vote_event",
+    "individual_vote",
+}
 
 
 def get_engine(url: str | None = None) -> Engine:
@@ -38,5 +51,36 @@ def _configure_sqlite(dbapi_connection, _record) -> None:  # noqa: ANN001 (signa
 
 
 def init_db(engine: Engine) -> None:
-    """Crée les tables manquantes (sans toucher aux tables existantes)."""
-    Base.metadata.create_all(engine)
+    """Crée ou met à jour le schéma en appliquant les migrations Alembic (db/migrations)."""
+    config = Config(str(PROJECT_ROOT / "alembic.ini"))
+    config.set_main_option("script_location", str(MIGRATIONS_DIR))
+    is_sqlite = engine.dialect.name == "sqlite"
+    with engine.connect() as connection:
+        if is_sqlite:
+            # Reconstruire une table (seule façon de la modifier sous SQLite) échoue
+            # si les clés étrangères sont vérifiées pendant la copie.
+            connection.exec_driver_sql("PRAGMA foreign_keys=OFF")
+        try:
+            tables = set(inspect(connection).get_table_names())
+            config.attributes["connection"] = connection
+            if "alembic_version" not in tables and tables:
+                _stamp_pre_alembic_database(config, tables)
+            command.upgrade(config, "head")
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            if is_sqlite:
+                connection.exec_driver_sql("PRAGMA foreign_keys=ON")
+
+
+def _stamp_pre_alembic_database(config: Config, tables: set[str]) -> None:
+    """Base créée à l'étape 1, avant Alembic : on la marque comme étant au schéma initial."""
+    missing = STAGE_1_TABLES - tables
+    if missing:
+        raise RuntimeError(
+            "Base existante sans suivi Alembic et qui ne correspond pas au schéma de l'étape 1 "
+            f"(tables manquantes : {', '.join(sorted(missing))}). Repartez d'une base vide."
+        )
+    command.stamp(config, INITIAL_REVISION)

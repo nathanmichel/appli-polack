@@ -1,0 +1,130 @@
+{
+ "acteur": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "uid": {
+   "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+   "@xsi:type": "IdActeur_type",
+   "#text": "PA569"
+  },
+  "etatCivil": {
+   "ident": {
+    "civ": "M.",
+    "prenom": "Philippe",
+    "nom": "Bonnecarrère",
+    "alpha": "Bonnecarrère_philippe",
+    "trigramme": "PBC"
+   },
+   "infoNaissance": {
+    "dateNais": "1955-07-12",
+    "villeNais": "TOULOUSE",
+    "depNais": "Haute-Garonne",
+    "paysNais": "France"
+   },
+   "dateDeces": {
+    "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "@xsi:nil": "true"
+   }
+  },
+  "profession": {
+   "libelleCourant": "Avocat",
+   "socProcINSEE": {
+    "catSocPro": "Professions libérales",
+    "famSocPro": "Cadres et professions intellectuelles supérieures"
+   }
+  },
+  "uri_hatvp": "https://www.hatvp.fr/pages_nominatives/bonnecarrere-philippe",
+  "mandats": {
+   "mandat": [
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM846012",
+     "acteurRef": "PA569",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-19",
+     "datePublication": "2024-07-19",
+     "dateFin": null,
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM843513",
+     "acteurRef": "PA569",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-08",
+     "datePublication": null,
+     "dateFin": "2024-07-18",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM843512",
+     "acteurRef": "PA569",
+     "legislature": "17",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2024-07-07",
+     "datePublication": null,
+     "dateFin": null,
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO838901"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2024-07-07",
+       "dateFin": null,
+       "suppleantRef": "PA841965"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Occitanie",
+       "regionType": "Métropolitain",
+       "departement": "Tarn",
+       "numDepartement": "81",
+       "numCirco": "1"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO839929"
+     },
+     "mandature": {
+      "datePriseFonction": "2024-07-08",
+      "causeFin": null,
+      "premiereElection": "1",
+      "placeHemicycle": "392",
+      "mandatRemplaceRef": null
+     }
+    }
+   ]
+  }
+ }
+}

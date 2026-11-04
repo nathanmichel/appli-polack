@@ -14,9 +14,10 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass, fields
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +25,17 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from db.upsert import prune, source_id_map, upsert
-from ingestion.sources import as_list, download, iter_zip_json
+from ingestion.fr_assemblee_dossiers import DossierImport, load_dossiers, prune_stale_dossiers
+from ingestion.sources import (
+    as_list,
+    download,
+    iter_zip_json,
+    parse_date,
+    parse_int,
+    record_rows,
+    with_foreign_keys,
+    xml_text,
+)
 from models.schema import (
     IndividualVote,
     Legislature,
@@ -33,6 +44,7 @@ from models.schema import (
     Membership,
     Parliament,
     PoliticalGroup,
+    SubjectKind,
     VoteEvent,
     VotePosition,
 )
@@ -44,6 +56,7 @@ DEFAULT_LEGISLATURE = "17"
 REPOSITORY_URL = "https://data.assemblee-nationale.fr/static/openData/repository"
 ACTORS_PATH = "amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip"
 VOTES_PATH = "loi/scrutins/Scrutins.json.zip"
+DOSSIERS_PATH = "loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip"
 
 ASSEMBLY_ORGAN_TYPE = "ASSEMBLEE"
 GROUP_ORGAN_TYPE = "GP"
@@ -67,6 +80,7 @@ POSITION_LISTS = {
 class SourceFiles:
     actors_url: str
     votes_url: str
+    dossiers_url: str
 
     @property
     def actors_filename(self) -> str:
@@ -76,10 +90,18 @@ class SourceFiles:
     def votes_filename(self) -> str:
         return self.votes_url.rsplit("/", 1)[-1]
 
+    @property
+    def dossiers_filename(self) -> str:
+        return self.dossiers_url.rsplit("/", 1)[-1]
+
 
 def source_files(legislature: str) -> SourceFiles:
     base = f"{REPOSITORY_URL}/{legislature}"
-    return SourceFiles(actors_url=f"{base}/{ACTORS_PATH}", votes_url=f"{base}/{VOTES_PATH}")
+    return SourceFiles(
+        actors_url=f"{base}/{ACTORS_PATH}",
+        votes_url=f"{base}/{VOTES_PATH}",
+        dossiers_url=f"{base}/{DOSSIERS_PATH}",
+    )
 
 
 # --- Enregistrements issus du parsing ----------------------------------------
@@ -154,6 +176,7 @@ class VoteEventRecord:
     count_against: int | None
     count_abstention: int | None
     count_not_voting: int | None
+    subject_kind: SubjectKind
 
 
 @dataclass(frozen=True)
@@ -168,6 +191,9 @@ class IndividualVoteRecord:
 class ParsedVoteEvent:
     event: VoteEventRecord
     votes: tuple[IndividualVoteRecord, ...]
+    # Pour le rattachement au dossier (non stockés tels quels) :
+    sitting_ref: str | None = None
+    dossier_ref: str | None = None
 
 
 @dataclass(frozen=True)
@@ -183,34 +209,25 @@ class ImportStats:
     unresolved_groups: int = 0
     unknown_members: int = 0
     duplicate_votes: int = 0
+    dossiers: int = 0
+    dossier_steps: int = 0
+    documents: int = 0
+    document_authors: int = 0
+    withdrawn_cosignatures: int = 0
+    links_source: int = 0
+    links_seance: int = 0
+    links_seance_titre: int = 0
+    unlinked_vote_events: int = 0
     pruned_rows: int = 0
 
 
 # --- Parsing -----------------------------------------------------------------
 
 
-def _date(value: Any) -> dt.date | None:
-    """Date ISO ; None si absente, nulle au sens XML ({"@xsi:nil": "true"}) ou mal formée."""
-    text = _text(value)
-    if not isinstance(text, str) or not text:
-        return None
-    try:
-        return dt.date.fromisoformat(text[:10])
-    except ValueError:
-        logger.warning("Date illisible ignorée : %r", text)
-        return None
 
 
-def _int(value: Any) -> int | None:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return None
 
 
-def _text(value: Any) -> Any:
-    """Certains identifiants sont des objets XML convertis : {"#text": "PA1008", …}."""
-    return value.get("#text") if isinstance(value, dict) else value
 
 
 def _organ_ref(mandat: dict[str, Any]) -> str | None:
@@ -234,9 +251,9 @@ def parse_legislature(organe_doc: dict[str, Any], legislature: str) -> Legislatu
     period = organe.get("viMoDe") or {}
     return LegislatureRecord(
         source_id=legislature,
-        number=_int(legislature),
-        start_date=_date(period.get("dateDebut")),
-        end_date=_date(period.get("dateFin")),
+        number=parse_int(legislature),
+        start_date=parse_date(period.get("dateDebut")),
+        end_date=parse_date(period.get("dateFin")),
     )
 
 
@@ -250,15 +267,15 @@ def parse_group(organe_doc: dict[str, Any], legislature: str) -> GroupRecord | N
         name=organe["libelle"],
         short_name=organe.get("libelleAbrege"),
         color=organe.get("couleurAssociee"),
-        start_date=_date(period.get("dateDebut")),
-        end_date=_date(period.get("dateFin")),
+        start_date=parse_date(period.get("dateDebut")),
+        end_date=parse_date(period.get("dateFin")),
     )
 
 
 def parse_actor(acteur_doc: dict[str, Any], legislature: str) -> ParsedActor | None:
     """Renvoie le député et ses mandats, ou None s'il n'a pas siégé pendant `legislature`."""
     acteur = acteur_doc["acteur"]
-    uid = _text(acteur["uid"])
+    uid = xml_text(acteur["uid"])
     mandats = [m for m in as_list((acteur.get("mandats") or {}).get("mandat")) if m.get("legislature") == legislature]
     assembly_mandats = [m for m in mandats if m.get("typeOrgane") == ASSEMBLY_ORGAN_TYPE]
     if not assembly_mandats:
@@ -271,14 +288,14 @@ def parse_actor(acteur_doc: dict[str, Any], legislature: str) -> ParsedActor | N
         civility=ident.get("civ"),
         first_name=ident["prenom"],
         last_name=ident["nom"],
-        birth_date=_date((civil.get("infoNaissance") or {}).get("dateNais")),
+        birth_date=parse_date((civil.get("infoNaissance") or {}).get("dateNais")),
     )
     mandates = tuple(
         MandateRecord(
             source_id=m["uid"],
             member_source_id=uid,
-            start_date=_date(m.get("dateDebut")),
-            end_date=_date(m.get("dateFin")),
+            start_date=parse_date(m.get("dateDebut")),
+            end_date=parse_date(m.get("dateFin")),
             end_reason=(m.get("mandature") or {}).get("causeFin"),
             constituency=_constituency(m),
         )
@@ -290,8 +307,8 @@ def parse_actor(acteur_doc: dict[str, Any], legislature: str) -> ParsedActor | N
             member_source_id=uid,
             group_source_id=group_ref,
             role=(m.get("infosQualite") or {}).get("codeQualite"),
-            start_date=_date(m.get("dateDebut")),
-            end_date=_date(m.get("dateFin")),
+            start_date=parse_date(m.get("dateDebut")),
+            end_date=parse_date(m.get("dateFin")),
         )
         for m in mandats
         if m.get("typeOrgane") == GROUP_ORGAN_TYPE and (group_ref := _organ_ref(m))
@@ -304,6 +321,23 @@ def _nominal_voters(group: dict[str, Any], list_name: str) -> list[dict[str, Any
     return as_list((nominal.get(list_name) or {}).get("votant"))
 
 
+_SUBJECT_PATTERNS = (
+    (re.compile(r"(l'|les |le )(sous-)?amendements?\b"), SubjectKind.AMENDMENT),
+    (re.compile(r"(l'|les )articles?\b"), SubjectKind.ARTICLE),
+    (re.compile(r"l'ensemble\b"), SubjectKind.WHOLE),
+    (re.compile(r"(la |les )motions?\b"), SubjectKind.MOTION),
+)
+
+
+def subject_kind(title: str) -> SubjectKind:
+    """Nature du scrutin d'après le début de son intitulé (« l'amendement n° 3… », « l'ensemble du… »)."""
+    head = title.strip().lower().replace("’", "'")
+    for pattern, kind in _SUBJECT_PATTERNS:
+        if pattern.match(head):
+            return kind
+    return SubjectKind.OTHER
+
+
 def parse_vote_event(scrutin_doc: dict[str, Any]) -> ParsedVoteEvent:
     scrutin = scrutin_doc["scrutin"]
     synthesis = scrutin.get("syntheseVote") or {}
@@ -311,18 +345,19 @@ def parse_vote_event(scrutin_doc: dict[str, Any]) -> ParsedVoteEvent:
     title = scrutin.get("titre") or (scrutin.get("objet") or {}).get("libelle") or ""
     event = VoteEventRecord(
         source_id=scrutin["uid"],
-        number=_int(scrutin.get("numero")),
-        date=_date(scrutin.get("dateScrutin")),
+        number=parse_int(scrutin.get("numero")),
+        date=parse_date(scrutin.get("dateScrutin")),
         title=title.strip(),
         vote_type=(scrutin.get("typeVote") or {}).get("libelleTypeVote"),
         result=(scrutin.get("sort") or {}).get("code"),
-        voters=_int(synthesis.get("nombreVotants")),
-        expressed=_int(synthesis.get("suffragesExprimes")),
-        required_majority=_int(synthesis.get("nbrSuffragesRequis")),
-        count_for=_int(counts.get("pour")),
-        count_against=_int(counts.get("contre")),
-        count_abstention=_int(counts.get("abstentions")),
-        count_not_voting=_int(counts.get("nonVotants")),
+        voters=parse_int(synthesis.get("nombreVotants")),
+        expressed=parse_int(synthesis.get("suffragesExprimes")),
+        required_majority=parse_int(synthesis.get("nbrSuffragesRequis")),
+        count_for=parse_int(counts.get("pour")),
+        count_against=parse_int(counts.get("contre")),
+        count_abstention=parse_int(counts.get("abstentions")),
+        count_not_voting=parse_int(counts.get("nonVotants")),
+        subject_kind=subject_kind(title),
     )
     groups = as_list((((scrutin.get("ventilationVotes") or {}).get("organe") or {}).get("groupes") or {}).get("groupe"))
     votes = tuple(
@@ -336,7 +371,12 @@ def parse_vote_event(scrutin_doc: dict[str, Any]) -> ParsedVoteEvent:
         for list_name, position in POSITION_LISTS.items()
         for voter in _nominal_voters(group, list_name)
     )
-    return ParsedVoteEvent(event=event, votes=votes)
+    return ParsedVoteEvent(
+        event=event,
+        votes=votes,
+        sitting_ref=scrutin.get("seanceRef"),
+        dossier_ref=((scrutin.get("objet") or {}).get("dossierLegislatif") or {}).get("dossierRef"),
+    )
 
 
 # --- Chargement --------------------------------------------------------------
@@ -364,14 +404,8 @@ class GroupResolver:
         return None
 
 
-def _rows(records: Iterable[Any], **extra: Any) -> list[dict[str, Any]]:
-    return [{**{f.name: getattr(r, f.name) for f in fields(r)}, **extra} for r in records]
 
 
-def _with_foreign_keys(row: dict[str, Any], references: dict[str, tuple[str, dict[str, int]]]) -> dict[str, Any]:
-    """Remplace les identifiants source (ex. member_source_id) par les clés internes (ex. member_id)."""
-    resolved = {fk: ids[row[source_key]] for source_key, (fk, ids) in references.items()}
-    return {**{k: v for k, v in row.items() if k not in references}, **resolved}
 
 
 def _ensure_parliament(session: Session) -> int:
@@ -392,9 +426,9 @@ def _load_organs(session: Session, parliament_id: int, actors_zip: Path, legisla
             "le format de la source a peut-être changé."
         )
 
-    upsert(session, Legislature, _rows([legislature_record], parliament_id=parliament_id))
+    upsert(session, Legislature, record_rows([legislature_record], parliament_id=parliament_id))
     legislature_id = source_id_map(session, Legislature, parliament_id, [legislature])[legislature]
-    upsert(session, PoliticalGroup, _rows(groups, parliament_id=parliament_id, legislature_id=legislature_id))
+    upsert(session, PoliticalGroup, record_rows(groups, parliament_id=parliament_id, legislature_id=legislature_id))
     group_ids = source_id_map(session, PoliticalGroup, parliament_id, [g.source_id for g in groups])
     logger.info("Législature %s : %d groupes politiques", legislature, len(groups))
     return legislature_id, group_ids
@@ -413,13 +447,13 @@ def _load_actors(
         for _name, doc in iter_zip_json(actors_zip, "json/acteur/")
         if (parsed := parse_actor(doc, legislature)) is not None
     ]
-    upsert(session, Member, _rows([a.member for a in actors], parliament_id=parliament_id))
+    upsert(session, Member, record_rows([a.member for a in actors], parliament_id=parliament_id))
     member_ids = source_id_map(session, Member, parliament_id, [a.member.source_id for a in actors])
 
     mandates = [m for a in actors for m in a.mandates]
     mandate_rows = [
-        _with_foreign_keys(row, {"member_source_id": ("member_id", member_ids)})
-        for row in _rows(mandates, parliament_id=parliament_id, legislature_id=legislature_id)
+        with_foreign_keys(row, {"member_source_id": ("member_id", member_ids)})
+        for row in record_rows(mandates, parliament_id=parliament_id, legislature_id=legislature_id)
     ]
     upsert(session, Mandate, mandate_rows)
     pruned = prune(
@@ -432,11 +466,11 @@ def _load_actors(
     if skipped:
         logger.warning("%d appartenances ignorées : groupe absent de la législature %s", skipped, legislature)
     membership_rows = [
-        _with_foreign_keys(
+        with_foreign_keys(
             row,
             {"member_source_id": ("member_id", member_ids), "group_source_id": ("group_id", group_ids)},
         )
-        for row in _rows(known, parliament_id=parliament_id)
+        for row in record_rows(known, parliament_id=parliament_id)
     ]
     upsert(session, Membership, membership_rows)
     pruned += prune(
@@ -494,6 +528,21 @@ def _prune_vote_events(session: Session, parliament_id: int, legislature_id: int
     return removed
 
 
+def _dossier_columns(dossiers: DossierImport, parsed: ParsedVoteEvent, stats: Counter[str]) -> dict[str, Any]:
+    """Colonnes de rattachement au dossier d'un scrutin ; compte les rattachements par méthode."""
+    link = dossiers.linker.link(parsed)
+    dossier_id = dossiers.dossier_ids.get(link.dossier_source_id) if link else None
+    if link is None or dossier_id is None:
+        stats["unlinked_vote_events"] += 1
+        return {"dossier_id": None, "dossier_step_id": None, "dossier_link_method": None}
+    stats[f"links_{link.method.value}"] += 1
+    return {
+        "dossier_id": dossier_id,
+        "dossier_step_id": dossiers.step_ids.get(link.step_source_id or ""),
+        "dossier_link_method": link.method,
+    }
+
+
 def _load_votes(
     session: Session,
     parliament_id: int,
@@ -502,13 +551,20 @@ def _load_votes(
     group_ids: dict[str, int],
     resolver: GroupResolver,
     votes_zip: Path,
+    dossiers: DossierImport,
 ) -> Counter[str]:
     stats: Counter[str] = Counter()
     unknown_refs: Counter[str] = Counter()
     seen_events: set[str] = set()
     for batch in _iter_vote_batches(votes_zip):
         events = [parsed.event for parsed in batch]
-        upsert(session, VoteEvent, _rows(events, parliament_id=parliament_id, legislature_id=legislature_id))
+        event_rows = [
+            {**row, **_dossier_columns(dossiers, parsed, stats)}
+            for row, parsed in zip(
+                record_rows(events, parliament_id=parliament_id, legislature_id=legislature_id), batch
+            )
+        ]
+        upsert(session, VoteEvent, event_rows)
         event_ids = source_id_map(session, VoteEvent, parliament_id, [e.source_id for e in events])
 
         rows: list[dict[str, Any]] = []
@@ -575,9 +631,10 @@ def import_all(
     legislature: str = DEFAULT_LEGISLATURE,
     offline: bool = False,
 ) -> ImportStats:
-    """Télécharge (si besoin) puis importe députés, groupes et scrutins d'une législature."""
+    """Télécharge (si besoin) puis importe députés, groupes, dossiers et scrutins d'une législature."""
     files = source_files(legislature)
     actors_zip = download(files.actors_url, data_dir / files.actors_filename, offline=offline)
+    dossiers_zip = download(files.dossiers_url, data_dir / files.dossiers_filename, offline=offline)
     votes_zip = download(files.votes_url, data_dir / files.votes_filename, offline=offline)
 
     parliament_id = _ensure_parliament(session)
@@ -585,9 +642,21 @@ def import_all(
     member_ids, resolver, reference_stats = _load_actors(
         session, parliament_id, legislature_id, group_ids, actors_zip, legislature
     )
-    vote_stats = _load_votes(session, parliament_id, legislature_id, member_ids, group_ids, resolver, votes_zip)
+    dossiers = load_dossiers(session, parliament_id, member_ids, dossiers_zip)
+    vote_stats = _load_votes(
+        session, parliament_id, legislature_id, member_ids, group_ids, resolver, votes_zip, dossiers
+    )
+    vote_stats["pruned_rows"] += prune_stale_dossiers(session, parliament_id, dossiers)
 
-    stats = ImportStats(**(reference_stats + vote_stats))
+    stats = ImportStats(**(reference_stats + dossiers.stats + vote_stats))
+    logger.info(
+        "Scrutins rattachés à un dossier : %d par référence publiée, %d par la séance, %d par séance et titre ; "
+        "%d sans dossier",
+        stats.links_source,
+        stats.links_seance,
+        stats.links_seance_titre,
+        stats.unlinked_vote_events,
+    )
     if stats.resolved_group_refs or stats.unresolved_groups:
         logger.warning(
             "Référence de groupe inconnue (ex. PO0) dans les scrutins : %d votes rattachés au groupe du député "

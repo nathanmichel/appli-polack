@@ -1,0 +1,74 @@
+{
+ "document": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+  "@xsi:type": "texteLoi_Type",
+  "uid": "PIONSNR5S459B0273",
+  "legislature": null,
+  "cycleDeVie": {
+   "chrono": {
+    "dateCreation": "2025-01-29T00:00:00.000+01:00",
+    "dateDepot": "2025-01-27T00:00:00.000+01:00",
+    "datePublication": "2025-04-09T00:00:00.000+02:00",
+    "datePublicationWeb": null
+   }
+  },
+  "denominationStructurelle": "Proposition de loi",
+  "provenance": "Texte Déposé",
+  "titres": {
+   "titrePrincipal": "proposition de loi visant à améliorer le traitement des maladies affectant les cultures végétales à l'aide d'aéronefs télépilotés",
+   "titrePrincipalCourt": "Traitement des cultures à l'aide d'aéronefs télépilotés"
+  },
+  "dossierRef": "DLR5L17N50636",
+  "redacteur": null,
+  "classification": {
+   "famille": {
+    "depot": {
+     "code": "INITNAV",
+     "libelle": "Initiative en Navette"
+    },
+    "classe": {
+     "code": "PIONLOI",
+     "libelle": "Proposition de loi"
+    }
+   },
+   "type": {
+    "code": "PION",
+    "libelle": "Proposition de loi"
+   },
+   "sousType": null,
+   "statutAdoption": null
+  },
+  "auteurs": {
+   "auteur": {
+    "organe": {
+     "organeRef": "PO78718"
+    }
+   }
+  },
+  "organesReferents": {
+   "organeRef": "PO419610"
+  },
+  "correction": null,
+  "notice": {
+   "numNotice": "273",
+   "formule": ", adoptée, par l'Assemblée nationale, visant à améliorer le traitement des maladies affectant les cultures végétales à l'aide d'aéronefs télépilotés",
+   "adoptionConforme": "false"
+  },
+  "indexation": null,
+  "imprimerie": {
+   "ISSN": null,
+   "ISBN": null,
+   "DIAN": null,
+   "nbPage": null,
+   "prix": null
+  },
+  "coSignataires": null,
+  "depotAmendements": {
+   "amendementsSeance": {
+    "amendable": "false",
+    "dateLimiteDepot": null
+   }
+  }
+ }
+}

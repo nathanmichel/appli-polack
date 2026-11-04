@@ -33,6 +33,15 @@ STAT_LABELS = {
     "unresolved_groups": "Votes sans groupe",
     "unknown_members": "Votes ignorés (député inconnu)",
     "duplicate_votes": "Votes en double ignorés",
+    "dossiers": "Dossiers législatifs",
+    "dossier_steps": "Étapes de dossiers",
+    "documents": "Documents",
+    "document_authors": "Auteurs, rapporteurs et cosignataires",
+    "withdrawn_cosignatures": "Cosignatures retirées (ignorées)",
+    "links_source": "Scrutins rattachés : référence publiée",
+    "links_seance": "Scrutins rattachés : séance",
+    "links_seance_titre": "Scrutins rattachés : séance et titre",
+    "unlinked_vote_events": "Scrutins sans dossier",
     "pruned_rows": "Lignes supprimées (disparues de la source)",
 }
 

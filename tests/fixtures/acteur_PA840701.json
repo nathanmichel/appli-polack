@@ -1,0 +1,172 @@
+{
+ "acteur": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "uid": {
+   "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+   "@xsi:type": "IdActeur_type",
+   "#text": "PA840701"
+  },
+  "etatCivil": {
+   "ident": {
+    "civ": "M.",
+    "prenom": "Bernard",
+    "nom": "Chaix",
+    "alpha": "Chaix",
+    "trigramme": "BCH"
+   },
+   "infoNaissance": {
+    "dateNais": "1965-01-06",
+    "villeNais": "Nice",
+    "depNais": "Alpes-Maritimes",
+    "paysNais": "France"
+   },
+   "dateDeces": {
+    "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "@xsi:nil": "true"
+   }
+  },
+  "profession": {
+   "libelleCourant": "(22) - Commerçant et assimilé",
+   "socProcINSEE": {
+    "catSocPro": "Commerçants et assimilés",
+    "famSocPro": "Artisans, commerçants, chefs d'entreprises"
+   }
+  },
+  "uri_hatvp": "https://www.hatvp.fr/pages_nominatives/chaix-bernard-22632",
+  "mandats": {
+   "mandat": [
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM845571",
+     "acteurRef": "PA840701",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-19",
+     "datePublication": "2024-07-19",
+     "dateFin": "2024-09-11",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO845520"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM847185",
+     "acteurRef": "PA840701",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-09-12",
+     "datePublication": "2024-09-12",
+     "dateFin": "2025-09-04",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO847173"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM872890",
+     "acteurRef": "PA840701",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2025-09-05",
+     "datePublication": "2025-09-05",
+     "dateFin": null,
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO872880"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM842364",
+     "acteurRef": "PA840701",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-08",
+     "datePublication": null,
+     "dateFin": "2024-07-18",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM842363",
+     "acteurRef": "PA840701",
+     "legislature": "17",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2024-07-07",
+     "datePublication": null,
+     "dateFin": null,
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO838901"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2024-07-07",
+       "dateFin": null,
+       "suppleantRef": "PA840705"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Provence-Alpes-Côte d'Azur",
+       "regionType": "Métropolitain",
+       "departement": "Alpes-Maritimes",
+       "numDepartement": "06",
+       "numCirco": "3"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO838963"
+     },
+     "mandature": {
+      "datePriseFonction": "2024-07-08",
+      "causeFin": null,
+      "premiereElection": "0",
+      "placeHemicycle": "087",
+      "mandatRemplaceRef": null
+     }
+    }
+   ]
+  }
+ }
+}

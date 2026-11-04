@@ -1,0 +1,308 @@
+{
+ "acteur": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "uid": {
+   "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+   "@xsi:type": "IdActeur_type",
+   "#text": "PA719472"
+  },
+  "etatCivil": {
+   "ident": {
+    "civ": "M.",
+    "prenom": "Jean-René",
+    "nom": "Cazeneuve",
+    "alpha": "Cazeneuvej",
+    "trigramme": "JCZ"
+   },
+   "infoNaissance": {
+    "dateNais": "1958-06-09",
+    "villeNais": "Paris",
+    "depNais": "Paris",
+    "paysNais": "France"
+   },
+   "dateDeces": {
+    "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "@xsi:nil": "true"
+   }
+  },
+  "profession": {
+   "libelleCourant": "Ingénieur",
+   "socProcINSEE": {
+    "catSocPro": "Cadres des services administratifs et commerciaux d’entreprise",
+    "famSocPro": "Cadres et professions intellectuelles supérieures"
+   }
+  },
+  "uri_hatvp": "https://www.hatvp.fr/pages_nominatives/cazeneuve-jean-rene",
+  "mandats": {
+   "mandat": [
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM800598",
+     "acteurRef": "PA719472",
+     "legislature": "16",
+     "typeOrgane": "GP",
+     "dateDebut": "2022-06-29",
+     "datePublication": "2022-06-29",
+     "dateFin": "2024-06-09",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO800538"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM731049",
+     "acteurRef": "PA719472",
+     "legislature": "15",
+     "typeOrgane": "GP",
+     "dateDebut": "2017-06-27",
+     "datePublication": "2017-06-28",
+     "dateFin": "2022-06-21",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO730964"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM845493",
+     "acteurRef": "PA719472",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-19",
+     "datePublication": "2024-07-19",
+     "dateFin": null,
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO845407"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM724377",
+     "acteurRef": "PA719472",
+     "legislature": "15",
+     "typeOrgane": "GP",
+     "dateDebut": "2017-06-21",
+     "datePublication": null,
+     "dateFin": "2017-06-26",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO723569"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM842721",
+     "acteurRef": "PA719472",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-08",
+     "datePublication": null,
+     "dateFin": "2024-07-18",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM796534",
+     "acteurRef": "PA719472",
+     "legislature": "16",
+     "typeOrgane": "GP",
+     "dateDebut": "2022-06-22",
+     "datePublication": null,
+     "dateFin": "2022-06-28",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Député non-inscrit"
+     },
+     "organes": {
+      "organeRef": "PO793087"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM796533",
+     "acteurRef": "PA719472",
+     "legislature": "16",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2022-06-19",
+     "datePublication": null,
+     "dateFin": "2024-06-09",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO791932"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2022-06-19",
+       "dateFin": "2024-06-09",
+       "suppleantRef": "PA719476"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Occitanie",
+       "regionType": "Métropolitain",
+       "departement": "Gers",
+       "numDepartement": "32",
+       "numCirco": "1"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO793008"
+     },
+     "mandature": {
+      "datePriseFonction": "2022-06-22",
+      "causeFin": "Fin de législature",
+      "premiereElection": "1",
+      "placeHemicycle": "282",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM722672",
+     "acteurRef": "PA719472",
+     "legislature": "15",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2017-06-18",
+     "datePublication": null,
+     "dateFin": "2022-06-21",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO717460"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2017-06-18",
+       "dateFin": "2022-06-21",
+       "suppleantRef": "PA719476"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Occitanie",
+       "regionType": "Métropolitain",
+       "departement": "Gers",
+       "numDepartement": "32",
+       "numCirco": "1"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO717754"
+     },
+     "mandature": {
+      "datePriseFonction": "2017-06-21",
+      "causeFin": "Fin de législature",
+      "premiereElection": "0",
+      "placeHemicycle": "282",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM842720",
+     "acteurRef": "PA719472",
+     "legislature": "17",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2024-07-07",
+     "datePublication": null,
+     "dateFin": null,
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO838901"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2024-07-07",
+       "dateFin": null,
+       "suppleantRef": "PA841115"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Occitanie",
+       "regionType": "Métropolitain",
+       "departement": "Gers",
+       "numDepartement": "32",
+       "numCirco": "1"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO839409"
+     },
+     "mandature": {
+      "datePriseFonction": "2024-07-08",
+      "causeFin": null,
+      "premiereElection": "1",
+      "placeHemicycle": "251",
+      "mandatRemplaceRef": null
+     }
+    }
+   ]
+  }
+ }
+}

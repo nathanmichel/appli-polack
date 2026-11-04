@@ -1,0 +1,76 @@
+{
+ "document": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+  "@xsi:type": "rapportParlementaire_Type",
+  "uid": "RAPPANR5L17B3291",
+  "legislature": "17",
+  "cycleDeVie": {
+   "chrono": {
+    "dateCreation": "2026-10-09T00:00:00.000+02:00",
+    "dateDepot": "2026-10-10T00:00:00.000+02:00",
+    "datePublication": null,
+    "datePublicationWeb": null
+   }
+  },
+  "denominationStructurelle": "Rapport",
+  "provenance": "Commission",
+  "titres": {
+   "titrePrincipal": "rapport sur le projet de loi de finances pour 2027 (n°3210).",
+   "titrePrincipalCourt": "projet de loi de finances pour 2027"
+  },
+  "dossierRef": "DLR5L17N54629",
+  "redacteur": null,
+  "classification": {
+   "famille": {
+    "depot": {
+     "code": "RAPINIT",
+     "libelle": "Rapport sur une initiative"
+    },
+    "classe": {
+     "code": "RAPPORT",
+     "libelle": "Rapport"
+    }
+   },
+   "type": {
+    "code": "RAPP",
+    "libelle": "Rapport"
+   },
+   "sousType": null,
+   "statutAdoption": null
+  },
+  "auteurs": {
+   "auteur": [
+    {
+     "acteur": {
+      "acteurRef": "PA346782",
+      "qualite": "rapporteur général"
+     }
+    },
+    {
+     "organe": {
+      "organeRef": "PO59048"
+     }
+    }
+   ]
+  },
+  "correction": {
+   "typeCorrection": "Rectifié",
+   "niveauCorrection": "1"
+  },
+  "notice": {
+   "numNotice": "3291",
+   "formule": "sur le projet de loi de finances pour 2027 (n°3210).",
+   "adoptionConforme": "false"
+  },
+  "indexation": null,
+  "imprimerie": {
+   "ISSN": null,
+   "ISBN": null,
+   "DIAN": null,
+   "nbPage": "0",
+   "prix": null
+  },
+  "rapportPublie": "false"
+ }
+}

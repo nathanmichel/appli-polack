@@ -10,8 +10,13 @@ from sqlalchemy.orm import Session
 
 from ingestion import fr_assemblee
 from models.schema import (
+    Document,
+    DocumentAuthor,
+    Dossier,
+    DossierStep,
     IndividualVote,
     Legislature,
+    LinkMethod,
     Mandate,
     Member,
     Membership,
@@ -21,7 +26,20 @@ from models.schema import (
 )
 from tests.conftest import FIXTURES_DIR, load_fixture, write_archives
 
-ALL_TABLES = (Parliament, Legislature, Member, Mandate, PoliticalGroup, Membership, VoteEvent, IndividualVote)
+ALL_TABLES = (
+    Parliament,
+    Legislature,
+    Member,
+    Mandate,
+    PoliticalGroup,
+    Membership,
+    VoteEvent,
+    IndividualVote,
+    Dossier,
+    DossierStep,
+    Document,
+    DocumentAuthor,
+)
 
 
 def _counts(session: Session) -> dict[str, int]:
@@ -41,10 +59,14 @@ def test_import_loads_every_entity(session: Session, raw_dir: Path) -> None:
 
     counts = _counts(session)
     assert counts["parliament"] == 1
-    assert counts["legislature"] == 1
+    assert counts["legislature"] == 2  # 17e, plus la 16e pour un dossier ouvert avant
     assert counts["member"] == len(list(FIXTURES_DIR.glob("acteur_*.json")))
     assert counts["political_group"] == 14
-    assert counts["vote_event"] == 2
+    assert counts["vote_event"] == len(list(FIXTURES_DIR.glob("scrutin_*.json")))
+    assert counts["dossier"] == len(list(FIXTURES_DIR.glob("dossier_*.json")))
+    assert counts["document"] == len(list(FIXTURES_DIR.glob("document_*.json")))
+    assert counts["dossier_step"] > counts["dossier"]
+    assert counts["document_author"] > 0
     assert counts["individual_vote"] == _fixture_voter_count()
     assert stats.individual_votes == counts["individual_vote"]
     assert stats.unknown_members == 0
@@ -95,6 +117,48 @@ def test_reimport_updates_changed_values(session: Session, raw_dir: Path) -> Non
 
     titles = set(session.scalars(select(VoteEvent.title)))
     assert titles == {"Titre corrigé"}
+
+
+def test_import_links_vote_events_to_dossiers(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    links = {
+        vote: (dossier, method)
+        for vote, dossier, method in session.execute(
+            select(VoteEvent.source_id, Dossier.source_id, VoteEvent.dossier_link_method).join(
+                Dossier, Dossier.id == VoteEvent.dossier_id
+            )
+        )
+    }
+    assert links == {
+        "VTANR5L17V499": ("DLR5L17N50636", LinkMethod.SITTING),
+        "VTANR5L17V999": ("DLR5L16N49852", LinkMethod.SITTING_TITLE),
+        "VTANR5L17V9578": ("DLR5L17N54629", LinkMethod.SOURCE),
+    }
+    assert session.scalar(select(func.count()).where(VoteEvent.dossier_step_id.is_not(None))) == 3
+
+
+def test_reimport_removes_dossier_deleted_upstream_and_unlinks_its_votes(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+    before = _counts(session)
+
+    drones = "DLR5L17N50636"
+    fr_assemblee.import_all(session, write_archives(raw_dir, drop_dossiers=frozenset({drones})), offline=True)
+
+    after = _counts(session)
+    assert after["dossier"] == before["dossier"] - 1
+    assert after["dossier_step"] < before["dossier_step"]
+    assert session.scalar(select(Dossier).where(Dossier.source_id == drones)) is None
+    vote = session.scalar(select(VoteEvent).where(VoteEvent.source_id == "VTANR5L17V499"))
+    assert (vote.dossier_id, vote.dossier_step_id, vote.dossier_link_method) == (None, None, None)
+
+
+def test_import_links_authors_to_known_members(session: Session, raw_dir: Path) -> None:
+    fr_assemblee.import_all(session, raw_dir, offline=True)
+
+    linked = session.scalar(select(func.count()).where(DocumentAuthor.member_id.is_not(None)))
+    total = session.scalar(select(func.count()).select_from(DocumentAuthor))
+    assert 0 < linked <= total
 
 
 def test_import_resolves_po0_group_from_membership_at_vote_date(session: Session, raw_dir: Path) -> None:

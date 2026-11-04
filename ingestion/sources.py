@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import logging
 import os
 import shutil
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
+from dataclasses import fields
 from email.utils import formatdate, parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -26,6 +28,41 @@ def as_list(value: Any) -> list[Any]:
     if value is None:
         return []
     return value if isinstance(value, list) else [value]
+
+
+def xml_text(value: Any) -> Any:
+    """Certaines valeurs sont des objets XML convertis : {"#text": "PA1008", …}."""
+    return value.get("#text") if isinstance(value, dict) else value
+
+
+def parse_date(value: Any) -> dt.date | None:
+    """Date ISO (heure et fuseau ignorés) ; None si absente, nulle au sens XML ou mal formée."""
+    text = xml_text(value)
+    if not isinstance(text, str) or not text:
+        return None
+    try:
+        return dt.date.fromisoformat(text[:10])
+    except ValueError:
+        logger.warning("Date illisible ignorée : %r", text)
+        return None
+
+
+def parse_int(value: Any) -> int | None:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def record_rows(records: Iterable[Any], **extra: Any) -> list[dict[str, Any]]:
+    """Convertit des dataclasses en lignes à insérer, avec des colonnes supplémentaires."""
+    return [{**{f.name: getattr(r, f.name) for f in fields(r)}, **extra} for r in records]
+
+
+def with_foreign_keys(row: dict[str, Any], references: dict[str, tuple[str, dict[str, int]]]) -> dict[str, Any]:
+    """Remplace les identifiants source (ex. member_source_id) par les clés internes (ex. member_id)."""
+    resolved = {fk: ids[row[source_key]] for source_key, (fk, ids) in references.items()}
+    return {**{k: v for k, v in row.items() if k not in references}, **resolved}
 
 
 def download(url: str, destination: Path, *, offline: bool = False) -> Path:

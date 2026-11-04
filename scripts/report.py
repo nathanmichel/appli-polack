@@ -1,15 +1,19 @@
-"""Affiche un résumé chiffré de la base et le détail de quelques scrutins par groupe.
+"""Affiche un résumé chiffré de la base, des contrôles de cohérence et des exemples à vérifier.
 
 Usage :
     uv run python -m scripts.report [--db-url URL] [--scrutin VTANR5L17V499 ...]
+                                    [--dossier DLR5L17N54629 ...] [--sample-size 20]
 
-Sans --scrutin, trois exemples sont choisis : le scrutin le plus récent, celui
-qui a réuni le plus de votants, et un scrutin où le groupe publié était PO0.
+Sans --scrutin ni --dossier, des exemples sont choisis : le scrutin le plus
+récent, celui qui a réuni le plus de votants, un scrutin où le groupe publié
+était PO0 ; le dossier du PLFSS 2026, le dossier promulgué qui compte le plus
+de scrutins, et le dossier du scrutin le plus récent.
 """
 
 from __future__ import annotations
 
 import argparse
+import random
 import sys
 
 from sqlalchemy import case, func, select
@@ -17,13 +21,19 @@ from sqlalchemy.orm import Session
 
 from db.session import get_engine
 from models.schema import (
+    Document,
+    DocumentAuthor,
+    Dossier,
+    DossierStep,
     IndividualVote,
     Legislature,
+    LinkMethod,
     Mandate,
     Member,
     Membership,
     Parliament,
     PoliticalGroup,
+    SubjectKind,
     VoteEvent,
     VotePosition,
 )
@@ -37,6 +47,10 @@ TABLES = (
     ("Appartenances", Membership),
     ("Scrutins", VoteEvent),
     ("Votes nominatifs", IndividualVote),
+    ("Dossiers législatifs", Dossier),
+    ("Étapes de dossiers", DossierStep),
+    ("Documents", Document),
+    ("Auteurs et cosignataires", DocumentAuthor),
 )
 POSITIONS = (VotePosition.FOR, VotePosition.AGAINST, VotePosition.ABSTENTION, VotePosition.NOT_VOTING)
 OFFICIAL_COUNTS = (
@@ -45,7 +59,20 @@ OFFICIAL_COUNTS = (
     VoteEvent.count_abstention,
     VoteEvent.count_not_voting,
 )
+LINK_LABELS = {
+    LinkMethod.SOURCE: "référence publiée",
+    LinkMethod.SITTING: "séance (un seul dossier)",
+    LinkMethod.SITTING_TITLE: "séance départagée par le titre",
+    None: "sans dossier",
+}
 PO0_EXAMPLE = "VTANR5L17V499"
+PLFSS_2026_VOTE = "VTANR5L17V4696"
+SAMPLE_SEED = 17
+MAX_WHOLE_VOTES_SHOWN = 2
+
+
+def _fmt(number: int) -> str:
+    return f"{number:,}".replace(",", " ")
 
 
 def _count_by_position(position: VotePosition):  # noqa: ANN202 (expression SQLAlchemy)
@@ -55,11 +82,11 @@ def _count_by_position(position: VotePosition):  # noqa: ANN202 (expression SQLA
 def print_summary(session: Session) -> None:
     print("=== Contenu de la base ===")
     for label, model in TABLES:
-        print(f"  {label:<22} {session.scalar(select(func.count()).select_from(model)):>10,}".replace(",", " "))
+        print(f"  {label:<26} {_fmt(session.scalar(select(func.count()).select_from(model))):>10}")
     first, last = session.execute(select(func.min(VoteEvent.date), func.max(VoteEvent.date))).one()
     print(f"  Scrutins du {first} au {last}")
     in_office = session.scalar(select(func.count()).select_from(Mandate).where(Mandate.end_date.is_(None)))
-    print(f"  Députés en fonction    {in_office:>10}")
+    print(f"  Députés en fonction        {in_office:>10}")
 
 
 def print_consistency(session: Session) -> None:
@@ -89,15 +116,64 @@ def print_consistency(session: Session) -> None:
     print(f"  Votes nominatifs sans groupe : {without_group}")
 
 
-def default_examples(session: Session) -> list[str]:
+def print_links(session: Session) -> None:
+    total = session.scalar(select(func.count()).select_from(VoteEvent))
+    print("\n=== Rattachement des scrutins à un dossier ===")
+    for method, count in session.execute(
+        select(VoteEvent.dossier_link_method, func.count()).group_by(VoteEvent.dossier_link_method)
+    ):
+        print(f"  {LINK_LABELS[method]:<32} {_fmt(count):>6}  ({100 * count / total:.1f} %)")
+    print("\n=== Nature des scrutins ===")
+    for kind, count in session.execute(
+        select(VoteEvent.subject_kind, func.count()).group_by(VoteEvent.subject_kind).order_by(func.count().desc())
+    ):
+        print(f"  {kind.value if kind else '?':<12} {_fmt(count):>6}")
+
+
+def print_title_link_sample(session: Session, size: int) -> None:
+    """Rattachements « par le titre » tirés au hasard (graine fixe) pour vérification manuelle."""
+    rows = session.execute(
+        select(VoteEvent.number, VoteEvent.title, Dossier.title)
+        .join(Dossier, Dossier.id == VoteEvent.dossier_id)
+        .where(VoteEvent.dossier_link_method == LinkMethod.SITTING_TITLE)
+        .order_by(VoteEvent.number)
+    ).all()
+    sample = sorted(random.Random(SAMPLE_SEED).sample(rows, min(size, len(rows))))
+    print(f"\n=== {len(sample)} rattachements « séance + titre » à vérifier (sur {len(rows)}) ===")
+    for number, vote_title, dossier_title in sample:
+        print(f"  n° {number} : {vote_title[:110]}")
+        print(f"      → {dossier_title[:110]}")
+
+
+def default_vote_examples(session: Session) -> list[str]:
     latest = session.scalar(
         select(VoteEvent.source_id).order_by(VoteEvent.date.desc().nulls_last(), VoteEvent.number.desc().nulls_last())
     )
     largest = session.scalar(
         select(VoteEvent.source_id).order_by(VoteEvent.voters.desc().nulls_last(), VoteEvent.date.desc().nulls_last())
     )
-    examples = [latest, largest, PO0_EXAMPLE]
-    return list(dict.fromkeys(e for e in examples if e))
+    return list(dict.fromkeys(e for e in (latest, largest, PO0_EXAMPLE) if e))
+
+
+def default_dossier_examples(session: Session) -> list[str]:
+    plfss = session.scalar(
+        select(Dossier.source_id)
+        .join(VoteEvent, VoteEvent.dossier_id == Dossier.id)
+        .where(VoteEvent.source_id == PLFSS_2026_VOTE)
+    )
+    busiest_promulgated = session.scalar(
+        select(Dossier.source_id)
+        .join(VoteEvent, VoteEvent.dossier_id == Dossier.id)
+        .where(Dossier.promulgation_date.is_not(None))
+        .group_by(Dossier.id, Dossier.source_id)
+        .order_by(func.count().desc())
+    )
+    latest = session.scalar(
+        select(Dossier.source_id)
+        .join(VoteEvent, VoteEvent.dossier_id == Dossier.id)
+        .order_by(VoteEvent.date.desc().nulls_last(), VoteEvent.number.desc().nulls_last())
+    )
+    return list(dict.fromkeys(e for e in (plfss, busiest_promulgated, latest) if e))
 
 
 def print_vote_event(session: Session, source_id: str) -> None:
@@ -135,18 +211,89 @@ def print_vote_event(session: Session, source_id: str) -> None:
     print(f"  {'Total':<10} {totals[0]:>6} {totals[1]:>7} {totals[2]:>6} {totals[3]:>4} {totals[4]:>6}")
 
 
+def _root_steps_with_start_date(session: Session, dossier_id: int) -> list[tuple[str | None, str, object]]:
+    """Étapes racines du parcours, datées par la première date de leur branche.
+
+    La source ne date que les sous-étapes (dépôt, commission, séance…), pas les lectures.
+    """
+    steps = session.execute(
+        select(DossierStep.id, DossierStep.parent_id, DossierStep.label, DossierStep.code, DossierStep.date)
+        .where(DossierStep.dossier_id == dossier_id)
+        .order_by(DossierStep.id)
+    ).all()
+    parent = {step.id: step.parent_id for step in steps}
+
+    def root_of(step_id: int) -> int:
+        while parent[step_id] is not None:
+            step_id = parent[step_id]
+        return step_id
+
+    start: dict[int, object] = {}
+    for step in steps:
+        if step.date is not None:
+            root = root_of(step.id)
+            start[root] = min(start.get(root, step.date), step.date)
+    roots = [step for step in steps if step.parent_id is None]
+    return sorted(
+        ((step.label, step.code, start.get(step.id)) for step in roots),
+        key=lambda item: (item[2] is None, str(item[2])),
+    )
+
+
+def print_dossier(session: Session, source_id: str) -> None:
+    dossier = session.scalar(select(Dossier).where(Dossier.source_id == source_id))
+    if dossier is None:
+        print(f"\nDossier {source_id} introuvable.")
+        return
+    print(f"\n### Dossier {dossier.source_id} — {dossier.title}")
+    print(f"  Procédure : {dossier.procedure} | dernière étape : {dossier.last_step_code} le {dossier.last_step_date}")
+    print(f"  Promulgation : {dossier.promulgation_date or 'non'}")
+    authors = session.execute(
+        select(DocumentAuthor.role, func.count(func.distinct(DocumentAuthor.actor_source_id)))
+        .join(Document, Document.id == DocumentAuthor.document_id)
+        .where(Document.dossier_id == dossier.id)
+        .group_by(DocumentAuthor.role)
+    ).all()
+    print("  Auteurs : " + ", ".join(f"{role} {count}" for role, count in authors))
+    print("  Parcours (date de début de chaque étape) :")
+    for label, code, date in _root_steps_with_start_date(session, dossier.id):
+        print(f"    {date or '—'!s:<10}  {label or code}")
+    kinds = session.execute(
+        select(VoteEvent.subject_kind, func.count())
+        .where(VoteEvent.dossier_id == dossier.id)
+        .group_by(VoteEvent.subject_kind)
+        .order_by(func.count().desc())
+    ).all()
+    print("  Scrutins rattachés : " + (", ".join(f"{k.value} {n}" for k, n in kinds) or "aucun"))
+    whole_votes = session.scalars(
+        select(VoteEvent.source_id)
+        .where(VoteEvent.dossier_id == dossier.id, VoteEvent.subject_kind == SubjectKind.WHOLE)
+        .order_by(VoteEvent.date.desc().nulls_last())
+        .limit(MAX_WHOLE_VOTES_SHOWN)
+    ).all()
+    for vote in whole_votes:
+        print_vote_event(session, vote)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--db-url", help="URL SQLAlchemy (défaut : $DATABASE_URL ou sqlite:///data/parlement.db)")
     parser.add_argument("--scrutin", action="append", help="identifiant de scrutin à détailler (répétable)")
+    parser.add_argument("--dossier", action="append", help="identifiant de dossier à détailler (répétable)")
+    parser.add_argument("--sample-size", type=int, default=20, help="rattachements « par le titre » à afficher")
     args = parser.parse_args(argv)
+    show_defaults = not (args.scrutin or args.dossier)
 
     engine = get_engine(args.db_url)
     with Session(engine) as session:
         print_summary(session)
         print_consistency(session)
-        for source_id in args.scrutin or default_examples(session):
+        print_links(session)
+        print_title_link_sample(session, args.sample_size)
+        for source_id in args.scrutin or (default_vote_examples(session) if show_defaults else []):
             print_vote_event(session, source_id)
+        for source_id in args.dossier or (default_dossier_examples(session) if show_defaults else []):
+            print_dossier(session, source_id)
     engine.dispose()
     return 0
 

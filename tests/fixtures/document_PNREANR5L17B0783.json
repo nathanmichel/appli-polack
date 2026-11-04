@@ -1,0 +1,116 @@
+{
+ "document": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+  "@xsi:type": "texteLoi_Type",
+  "uid": "PNREANR5L17B0783",
+  "legislature": "17",
+  "cycleDeVie": {
+   "chrono": {
+    "dateCreation": "2025-01-16T00:00:00.000+01:00",
+    "dateDepot": "2025-01-16T00:00:00.000+01:00",
+    "datePublication": "2025-03-13T00:00:00.000+01:00",
+    "datePublicationWeb": "2025-01-17T11:21:00.000+01:00"
+   }
+  },
+  "denominationStructurelle": "Proposition de résolution",
+  "provenance": "Texte Déposé",
+  "titres": {
+   "titrePrincipal": "proposition de résolution tendant à la création d'une commission d'enquête sur les effets psychologiques de TikTok sur les mineurs",
+   "titrePrincipalCourt": "Les effets psychologiques de TikTok sur les mineurs"
+  },
+  "dossierRef": "DLR5L17N51279",
+  "redacteur": null,
+  "classification": {
+   "famille": {
+    "depot": {
+     "code": "INITDEP",
+     "libelle": "Initiative en 1er Dépôt"
+    },
+    "classe": {
+     "code": "PIONRES",
+     "libelle": "Proposition de résolution"
+    },
+    "espece": {
+     "code": "COMENQ",
+     "libelle": "tendant à la création d'une commission d'enquête"
+    }
+   },
+   "type": {
+    "code": "PNRE",
+    "libelle": "Proposition de résolution"
+   },
+   "sousType": {
+    "code": "COMENQ",
+    "libelle": "tendant à la création d'une commission d'enquête"
+   },
+   "statutAdoption": null
+  },
+  "auteurs": {
+   "auteur": {
+    "acteur": {
+     "acteurRef": "PA817203",
+     "qualite": "auteur"
+    }
+   }
+  },
+  "organesReferents": {
+   "organeRef": "PO420120"
+  },
+  "correction": null,
+  "notice": {
+   "numNotice": "783",
+   "formule": "tendant à la création d'une commission d'enquête sur les effets psychologiques de TikTok sur les mineurs",
+   "adoptionConforme": "false"
+  },
+  "indexation": null,
+  "imprimerie": {
+   "ISSN": null,
+   "ISBN": null,
+   "DIAN": null,
+   "nbPage": null,
+   "prix": null
+  },
+  "coSignataires": {
+   "coSignataire": [
+    {
+     "acteur": {
+      "acteurRef": "PA721296"
+     },
+     "dateCosignature": "2025-02-04+01:00",
+     "dateRetraitCosignature": null,
+     "edite": "false"
+    },
+    {
+     "acteur": {
+      "acteurRef": "PA795950"
+     },
+     "dateCosignature": "2025-02-04+01:00",
+     "dateRetraitCosignature": null,
+     "edite": "false"
+    },
+    {
+     "acteur": {
+      "acteurRef": "PA642695"
+     },
+     "dateCosignature": "2025-02-04+01:00",
+     "dateRetraitCosignature": null,
+     "edite": "false"
+    }
+   ]
+  },
+  "depotAmendements": {
+   "amendementsSeance": {
+    "amendable": "true",
+    "dateLimiteDepot": null
+   },
+   "amendementsCommission": {
+    "commission": {
+     "organeRef": "PO420120",
+     "amendable": "true",
+     "dateLimiteDepot": null
+    }
+   }
+  }
+ }
+}

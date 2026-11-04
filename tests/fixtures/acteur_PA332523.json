@@ -1,0 +1,575 @@
+{
+ "acteur": {
+  "@xmlns": "http://schemas.assemblee-nationale.fr/referentiel",
+  "uid": {
+   "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+   "@xsi:type": "IdActeur_type",
+   "#text": "PA332523"
+  },
+  "etatCivil": {
+   "ident": {
+    "civ": "Mme",
+    "prenom": "Marie-Christine",
+    "nom": "Dalloz",
+    "alpha": "Dalloz",
+    "trigramme": "MDL"
+   },
+   "infoNaissance": {
+    "dateNais": "1958-01-10",
+    "villeNais": "Saint-Claude",
+    "depNais": "Jura",
+    "paysNais": "France"
+   },
+   "dateDeces": {
+    "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+    "@xsi:nil": "true"
+   }
+  },
+  "profession": {
+   "libelleCourant": "retraitée",
+   "socProcINSEE": {
+    "catSocPro": "Sans profession déclarée",
+    "famSocPro": "Sans profession déclarée"
+   }
+  },
+  "uri_hatvp": "https://www.hatvp.fr/pages_nominatives/dalloz-marie-christine",
+  "mandats": {
+   "mandat": [
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM801081",
+     "acteurRef": "PA332523",
+     "legislature": "16",
+     "typeOrgane": "GP",
+     "dateDebut": "2022-06-29",
+     "datePublication": "2022-06-29",
+     "dateFin": "2024-06-09",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO800508"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM708230",
+     "acteurRef": "PA332523",
+     "legislature": "14",
+     "typeOrgane": "GP",
+     "dateDebut": "2015-06-02",
+     "datePublication": "2015-06-02",
+     "dateFin": "2017-06-20",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO707869"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM868387",
+     "acteurRef": "PA332523",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2025-04-08",
+     "datePublication": "2025-04-08",
+     "dateFin": null,
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO845425"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM731315",
+     "acteurRef": "PA332523",
+     "legislature": "15",
+     "typeOrgane": "GP",
+     "dateDebut": "2017-06-27",
+     "datePublication": "2017-06-28",
+     "dateFin": "2022-06-21",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO730934"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM656360",
+     "acteurRef": "PA332523",
+     "legislature": "14",
+     "typeOrgane": "GP",
+     "dateDebut": "2012-06-26",
+     "datePublication": "2012-06-27",
+     "dateFin": "2015-06-01",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO656006"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM845661",
+     "acteurRef": "PA332523",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-19",
+     "datePublication": "2024-07-19",
+     "dateFin": "2025-02-13",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO845425"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM389769",
+     "acteurRef": "PA332523",
+     "legislature": "13",
+     "typeOrgane": "GP",
+     "dateDebut": "2007-06-27",
+     "datePublication": "2007-06-27",
+     "dateFin": "2012-06-19",
+     "preseance": "20",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Membre",
+      "libQualite": "Membre du",
+      "libQualiteSex": "Membre du"
+     },
+     "organes": {
+      "organeRef": "PO389395"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM868379",
+     "acteurRef": "PA332523",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2025-04-07",
+     "datePublication": null,
+     "dateFin": "2025-04-07",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Députée non-inscrite"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM387343",
+     "acteurRef": "PA332523",
+     "legislature": "13",
+     "typeOrgane": "GP",
+     "dateDebut": "2007-06-20",
+     "datePublication": null,
+     "dateFin": "2007-06-26",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Députée non-inscrite"
+     },
+     "organes": {
+      "organeRef": "PO387155"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM796684",
+     "acteurRef": "PA332523",
+     "legislature": "16",
+     "typeOrgane": "GP",
+     "dateDebut": "2022-06-22",
+     "datePublication": null,
+     "dateFin": "2022-06-28",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Députée non-inscrite"
+     },
+     "organes": {
+      "organeRef": "PO793087"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM724437",
+     "acteurRef": "PA332523",
+     "legislature": "15",
+     "typeOrgane": "GP",
+     "dateDebut": "2017-06-21",
+     "datePublication": null,
+     "dateFin": "2017-06-26",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Députée non-inscrite"
+     },
+     "organes": {
+      "organeRef": "PO723569"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatSimple_Type",
+     "uid": "PM842859",
+     "acteurRef": "PA332523",
+     "legislature": "17",
+     "typeOrgane": "GP",
+     "dateDebut": "2024-07-08",
+     "datePublication": null,
+     "dateFin": "2024-07-18",
+     "preseance": "28",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "Député non-inscrit",
+      "libQualite": "Député non-inscrit",
+      "libQualiteSex": "Députée non-inscrite"
+     },
+     "organes": {
+      "organeRef": "PO840056"
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM645550",
+     "acteurRef": "PA332523",
+     "legislature": "14",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2012-06-20",
+     "datePublication": null,
+     "dateFin": "2017-06-20",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO644420"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2012-06-20",
+       "dateFin": "2017-06-20",
+       "suppleantRef": "PA342523"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Bourgogne-Franche-Comté",
+       "regionType": "Métropolitain",
+       "departement": "Jura",
+       "numDepartement": "39",
+       "numCirco": "2"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO644607"
+     },
+     "mandature": {
+      "datePriseFonction": "2012-06-20",
+      "causeFin": "Fin de législature",
+      "premiereElection": "1",
+      "placeHemicycle": "168",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM386145",
+     "acteurRef": "PA332523",
+     "legislature": "13",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2007-06-20",
+     "datePublication": null,
+     "dateFin": "2012-06-19",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO384266"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2007-06-20",
+       "dateFin": "2012-06-19",
+       "suppleantRef": "PA342523"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Bourgogne-Franche-Comté",
+       "regionType": "Métropolitain",
+       "departement": "Jura",
+       "numDepartement": "39",
+       "numCirco": "2"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO384453"
+     },
+     "mandature": {
+      "datePriseFonction": "2007-06-20",
+      "causeFin": "Fin de législature",
+      "premiereElection": "0",
+      "placeHemicycle": "168",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM796683",
+     "acteurRef": "PA332523",
+     "legislature": "16",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2022-06-19",
+     "datePublication": null,
+     "dateFin": "2024-06-09",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO791932"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2022-06-19",
+       "dateFin": "2024-06-09",
+       "suppleantRef": "PA868377"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Bourgogne-Franche-Comté",
+       "regionType": "Métropolitain",
+       "departement": "Jura",
+       "numDepartement": "39",
+       "numCirco": "2"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO793060"
+     },
+     "mandature": {
+      "datePriseFonction": "2022-06-22",
+      "causeFin": "Fin de législature",
+      "premiereElection": "1",
+      "placeHemicycle": "168",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM842858",
+     "acteurRef": "PA332523",
+     "legislature": "17",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2024-07-07",
+     "datePublication": null,
+     "dateFin": "2025-02-13",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO838901"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2024-07-07",
+       "dateFin": "2025-02-13",
+       "suppleantRef": "PA868377"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Bourgogne-Franche-Comté",
+       "regionType": "Métropolitain",
+       "departement": "Jura",
+       "numDepartement": "39",
+       "numCirco": "2"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO839497"
+     },
+     "mandature": {
+      "datePriseFonction": "2024-07-08",
+      "causeFin": "Annulation de l'élection sur décision du Conseil constitutionnel",
+      "premiereElection": "1",
+      "placeHemicycle": "168",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM868378",
+     "acteurRef": "PA332523",
+     "legislature": "17",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2025-04-06",
+     "datePublication": null,
+     "dateFin": null,
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO838901"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2025-04-06",
+       "dateFin": null,
+       "suppleantRef": "PA868377"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Bourgogne-Franche-Comté",
+       "regionType": "Métropolitain",
+       "departement": "Jura",
+       "numDepartement": "39",
+       "numCirco": "2"
+      },
+      "causeMandat": "élection partielle, suite à l'annulation de l'élection d'un député",
+      "refCirconscription": "PO839497"
+     },
+     "mandature": {
+      "datePriseFonction": "2025-04-07",
+      "causeFin": null,
+      "premiereElection": "1",
+      "placeHemicycle": "168",
+      "mandatRemplaceRef": null
+     }
+    },
+    {
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:type": "MandatParlementaire_type",
+     "uid": "PM722792",
+     "acteurRef": "PA332523",
+     "legislature": "15",
+     "typeOrgane": "ASSEMBLEE",
+     "dateDebut": "2017-06-18",
+     "datePublication": null,
+     "dateFin": "2022-06-21",
+     "preseance": "50",
+     "nominPrincipale": "1",
+     "infosQualite": {
+      "codeQualite": "membre",
+      "libQualite": "membre",
+      "libQualiteSex": "membre"
+     },
+     "organes": {
+      "organeRef": "PO717460"
+     },
+     "suppleants": {
+      "suppleant": {
+       "dateDebut": "2017-06-18",
+       "dateFin": "2022-06-21",
+       "suppleantRef": "PA719898"
+      }
+     },
+     "chambre": null,
+     "election": {
+      "lieu": {
+       "region": "Bourgogne-Franche-Comté",
+       "regionType": "Métropolitain",
+       "departement": "Jura",
+       "numDepartement": "39",
+       "numCirco": "2"
+      },
+      "causeMandat": "élections générales",
+      "refCirconscription": "PO717806"
+     },
+     "mandature": {
+      "datePriseFonction": "2017-06-21",
+      "causeFin": "Fin de législature",
+      "premiereElection": "1",
+      "placeHemicycle": "168",
+      "mandatRemplaceRef": null
+     }
+    }
+   ]
+  }
+ }
+}
