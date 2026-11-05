@@ -67,6 +67,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
-  brand: { fontFamily: fonts.extrabold, fontSize: 30, color: colors.ink, letterSpacing: -0.5 },
+  // Hauteur de ligne explicite : sans elle, iOS rogne le haut des lettres de ce gros titre.
+  brand: { fontFamily: fonts.extrabold, fontSize: 30, lineHeight: 38, paddingTop: 2, color: colors.ink },
   sectionTitle: { marginHorizontal: 4, marginTop: 4 },
 });
