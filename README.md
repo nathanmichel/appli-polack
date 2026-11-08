@@ -61,6 +61,10 @@ Options utiles :
 
 ## Mise à jour automatique
 
+> **Suspendu pour l'instant** : tant que l'application n'est pas en ligne, le lancement planifié est
+> désactivé et la mise à jour se fait à la main. Pour le réactiver, décommenter les lignes
+> `schedule` dans `.github/workflows/mise-a-jour.yml`.
+
 Le portail republie ses archives chaque jour. Le workflow GitHub Actions
 `.github/workflows/mise-a-jour.yml` relance l'import **deux fois par jour** (5 h 17 et 15 h 17 UTC)
 vers la base de production : nouveaux scrutins, nouveaux dossiers et documents, nouveaux comptes

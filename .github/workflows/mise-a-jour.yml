@@ -9,9 +9,10 @@
 name: Mise à jour des données
 
 on:
-  schedule:
-    # Heures UTC : 5 h 17 et 15 h 17 (6 h 17 / 16 h 17 à Paris en hiver, une heure de plus en été).
-    - cron: "17 5,15 * * *"
+  # Lancement planifié suspendu tant que l'application n'est pas en ligne (mise à jour manuelle).
+  # Pour le réactiver, décommenter les trois lignes suivantes (heures UTC : 5 h 17 et 15 h 17).
+  # schedule:
+  #   - cron: "17 5,15 * * *"
   workflow_dispatch: # lancement manuel depuis l'onglet Actions
 
 concurrency:
