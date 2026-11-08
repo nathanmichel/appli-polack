@@ -3,17 +3,19 @@
 from __future__ import annotations
 
 import datetime as dt
+import http.client
 import json
 import logging
 import os
 import shutil
+import time
 import zipfile
 from collections.abc import Iterable, Iterator
 from dataclasses import fields
 from email.utils import formatdate, parsedate_to_datetime
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 logger = logging.getLogger(__name__)
@@ -21,6 +23,15 @@ logger = logging.getLogger(__name__)
 USER_AGENT = "appli-polack-pipeline/0.1"
 DOWNLOAD_TIMEOUT_SECONDS = 300
 HTTP_NOT_MODIFIED = 304
+HTTP_SERVER_ERROR = 500
+# Le portail régénère ses archives en soirée : on peut alors recevoir un ZIP tronqué.
+# On réessaie après une attente, le temps que la nouvelle version soit complète.
+DOWNLOAD_ATTEMPTS = 3
+RETRY_DELAY_SECONDS = 120
+
+
+class InvalidArchiveError(RuntimeError):
+    """Le serveur n'a renvoyé qu'une archive incomplète et aucune version valide n'est en cache."""
 
 
 def as_list(value: Any) -> list[Any]:
@@ -66,7 +77,11 @@ def with_foreign_keys(row: dict[str, Any], references: dict[str, tuple[str, dict
 
 
 def download(url: str, destination: Path, *, offline: bool = False) -> Path:
-    """Télécharge `url` dans `destination`, seulement si la version distante est plus récente."""
+    """Télécharge `url` dans `destination`, seulement si la version distante est plus récente.
+
+    Une archive ZIP reçue incomplète est retéléchargée ; si elle l'est encore au dernier essai,
+    on garde la version précédente du cache (ou on lève InvalidArchiveError s'il n'y en a pas).
+    """
     if offline:
         if not destination.exists():
             raise FileNotFoundError(f"Mode hors ligne : fichier absent du cache {destination}")
@@ -74,28 +89,71 @@ def download(url: str, destination: Path, *, offline: bool = False) -> Path:
         return destination
 
     destination.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(1, DOWNLOAD_ATTEMPTS + 1):
+        if _fetch(url, destination):
+            return destination
+        if attempt < DOWNLOAD_ATTEMPTS:
+            logger.warning(
+                "Archive incomplète reçue pour %s (essai %d/%d) ; nouvel essai dans %d s",
+                destination.name, attempt, DOWNLOAD_ATTEMPTS, RETRY_DELAY_SECONDS,
+            )
+            time.sleep(RETRY_DELAY_SECONDS)
+
+    if destination.exists() and zipfile.is_zipfile(destination):
+        logger.warning("Archive toujours incomplète : on garde la version précédente de %s", destination.name)
+        return destination
+    raise InvalidArchiveError(f"Archive incomplète après {DOWNLOAD_ATTEMPTS} essais : {url}")
+
+
+def _fetch(url: str, destination: Path) -> bool:
+    """Un essai de téléchargement. Renvoie False si l'essai est à refaire (archive incomplète,
+    coupure réseau, erreur du serveur) ; le fichier en cache n'est alors jamais remplacé."""
     request = Request(url, headers={"User-Agent": USER_AGENT})
     if destination.exists():
         request.add_header("If-Modified-Since", formatdate(destination.stat().st_mtime, usegmt=True))
 
+    partial = destination.with_name(destination.name + ".part")
     try:
         with urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
-            partial = destination.with_name(destination.name + ".part")
             with partial.open("wb") as output:
                 shutil.copyfileobj(response, output)
-            partial.replace(destination)
             last_modified = response.headers.get("Last-Modified")
+        if _is_zip(destination) and not zipfile.is_zipfile(partial):
+            return False
+        partial.replace(destination)
     except HTTPError as error:
         if error.code == HTTP_NOT_MODIFIED:
-            logger.info("Déjà à jour : %s", destination.name)
-            return destination
+            return _cached_copy_is_usable(destination)
+        if error.code >= HTTP_SERVER_ERROR:
+            logger.warning("Erreur %d du serveur pour %s", error.code, destination.name)
+            return False
         raise
+    except (URLError, OSError, http.client.HTTPException) as error:
+        logger.warning("Téléchargement interrompu pour %s : %s", destination.name, error)
+        return False
+    finally:
+        partial.unlink(missing_ok=True)
 
     if last_modified:
         timestamp = parsedate_to_datetime(last_modified).timestamp()
         os.utime(destination, (timestamp, timestamp))
     logger.info("Téléchargé : %s (%.1f Mo)", destination.name, destination.stat().st_size / 1e6)
-    return destination
+    return True
+
+
+def _is_zip(path: Path) -> bool:
+    return path.suffix == ".zip"
+
+
+def _cached_copy_is_usable(destination: Path) -> bool:
+    """Réponse « pas modifié » : on garde le cache, sauf s'il est lui-même abîmé (on le supprime
+    alors, pour que l'essai suivant retélécharge l'archive en entier)."""
+    if _is_zip(destination) and not zipfile.is_zipfile(destination):
+        logger.warning("Cache abîmé, nouveau téléchargement : %s", destination.name)
+        destination.unlink()
+        return False
+    logger.info("Déjà à jour : %s", destination.name)
+    return True
 
 
 def iter_zip_files(archive_path: Path, prefix: str, suffix: str) -> Iterator[tuple[str, bytes]]:
