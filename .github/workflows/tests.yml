@@ -42,6 +42,22 @@ jobs:
           TEST_DATABASE_URL: postgresql+psycopg://appli:appli@localhost:5432/appli_test
         run: uv run pytest -q
 
+  projet-ml:
+    # Projet d'apprentissage automatique (ml_dissidence/) : règles de la cible et absence de fuite.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Installer les dépendances
+        run: uv sync --frozen --group ml
+
+      - name: Tests du projet ML
+        working-directory: ml_dissidence
+        run: uv run --project .. --group ml pytest -q
+
   application-mobile:
     runs-on: ubuntu-latest
     timeout-minutes: 15

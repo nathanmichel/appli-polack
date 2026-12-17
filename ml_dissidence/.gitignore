@@ -1,0 +1,5 @@
+# Fichiers générés : on les regénère (voir data/README.md), on ne les versionne pas.
+data/jeu_dissidence.parquet
+data/jeu_dissidence.json
+results/*.parquet
+.ipynb_checkpoints/

@@ -317,7 +317,11 @@ api/                        API FastAPI : main.py (create_app), routes.py, schem
 scripts/                    import, rapport, vérification de DATABASE_URL, utilisateur lecture seule
 deploy/                     déploiement de l'API (Docker Compose + Caddy pour le HTTPS)
 tests/                      tests pytest et extraits réels du portail
+ml_dissidence/              projet d'apprentissage automatique : prédire la dissidence des députés
 ```
+
+Le projet `ml_dissidence/` (cours de M1) s'appuie sur la base construite par ce pipeline ; il a son
+propre [README](ml_dissidence/README.md) et ses dépendances dans le groupe uv `ml` (`uv sync --group ml`).
 
 Pour ajouter une source (ex. Parlement européen) : créer `ingestion/eu_parlement.py` avec ses
 propres fonctions de parsing et une fonction `import_all`, en réutilisant `ingestion/sources.py`,
