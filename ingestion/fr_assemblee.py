@@ -176,6 +176,7 @@ class VoteEventRecord:
     date: dt.date | None
     title: str
     vote_type: str | None
+    requester: str | None
     result: str | None
     voters: int | None
     expressed: int | None
@@ -193,6 +194,7 @@ class IndividualVoteRecord:
     group_source_id: str | None
     position: VotePosition
     by_delegation: bool
+    intended_position: VotePosition | None = None
 
 
 @dataclass(frozen=True)
@@ -327,6 +329,27 @@ def parse_actor(acteur_doc: dict[str, Any], legislature: str) -> ParsedActor | N
     )
     return ParsedActor(member=member, mandates=mandates, memberships=memberships)
 
+# Mises au point : mêmes listes, plus les corrections pour dysfonctionnement du vote électronique.
+CORRECTION_LISTS = {
+    **POSITION_LISTS,
+    "nonVotantsVolontaires": VotePosition.NOT_VOTING,
+    "pour": VotePosition.FOR,
+    "contre": VotePosition.AGAINST,
+}
+
+
+def _declared_corrections(scrutin: dict[str, Any]) -> dict[str, VotePosition]:
+    """Député → position déclarée dans une mise au point (listes parfois imbriquées ou nulles)."""
+    corrections: dict[str, VotePosition] = {}
+    section = scrutin.get("miseAuPoint") or {}
+    for block in (section, section.get("dysfonctionnement") or {}):
+        for list_name, position in CORRECTION_LISTS.items():
+            for entry in as_list(block.get(list_name)):
+                for voter in as_list((entry or {}).get("votant")):
+                    if voter and voter.get("acteurRef"):
+                        corrections[voter["acteurRef"]] = position
+    return corrections
+
 
 def _nominal_voters(group: dict[str, Any], list_name: str) -> list[dict[str, Any]]:
     nominal = (group.get("vote") or {}).get("decompteNominatif") or {}
@@ -361,6 +384,7 @@ def parse_vote_event(scrutin_doc: dict[str, Any]) -> ParsedVoteEvent:
         date=parse_date(scrutin.get("dateScrutin")),
         title=title.strip(),
         vote_type=(scrutin.get("typeVote") or {}).get("libelleTypeVote"),
+        requester=((scrutin.get("demandeur") or {}).get("texte") or None),
         result=(scrutin.get("sort") or {}).get("code"),
         voters=parse_int(synthesis.get("nombreVotants")),
         expressed=parse_int(synthesis.get("suffragesExprimes")),
@@ -371,6 +395,7 @@ def parse_vote_event(scrutin_doc: dict[str, Any]) -> ParsedVoteEvent:
         count_not_voting=parse_int(counts.get("nonVotants")),
         subject_kind=subject_kind(title),
     )
+    corrections = _declared_corrections(scrutin)
     groups = as_list((((scrutin.get("ventilationVotes") or {}).get("organe") or {}).get("groupes") or {}).get("groupe"))
     votes = tuple(
         IndividualVoteRecord(
@@ -378,6 +403,7 @@ def parse_vote_event(scrutin_doc: dict[str, Any]) -> ParsedVoteEvent:
             group_source_id=group.get("organeRef"),
             position=position,
             by_delegation=str(voter.get("parDelegation")).lower() == "true",
+            intended_position=corrections.get(voter["acteurRef"]),
         )
         for group in groups
         for list_name, position in POSITION_LISTS.items()
@@ -622,6 +648,7 @@ def _load_votes(
                         "source_id": f"{event.source_id}:{vote.member_source_id}",
                         "position": vote.position,
                         "by_delegation": vote.by_delegation,
+                        "intended_position": vote.intended_position,
                     }
                 )
         upsert(session, IndividualVote, rows)

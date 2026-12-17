@@ -26,6 +26,7 @@ from models.schema import (
     Sitting,
     Speech,
     VoteEvent,
+    VotePosition,
 )
 from tests.conftest import FIXTURES_DIR, load_fixture, write_archives
 
@@ -123,6 +124,26 @@ def test_reimport_updates_changed_values(session: Session, raw_dir: Path) -> Non
 
     titles = set(session.scalars(select(VoteEvent.title)))
     assert titles == {"Titre corrigé"}
+
+
+def test_import_stores_requester_and_declared_corrections(session: Session, raw_dir: Path) -> None:
+    def with_correction(doc: dict) -> dict:
+        changed = copy.deepcopy(doc)
+        groups = changed["scrutin"]["ventilationVotes"]["organe"]["groupes"]["groupe"]
+        for group in groups if isinstance(groups, list) else [groups]:
+            voters = ((group["vote"].get("decompteNominatif") or {}).get("pours") or {}).get("votant")
+            if voters:
+                first = voters[0] if isinstance(voters, list) else voters
+                changed["scrutin"]["miseAuPoint"] = {"contres": {"votant": first}}
+                return changed
+        return changed
+
+    fr_assemblee.import_all(session, write_archives(raw_dir, with_correction), offline=True)
+
+    assert session.scalar(select(func.count()).where(VoteEvent.requester.is_not(None))) >= 1
+    corrected = session.scalars(select(IndividualVote).where(IndividualVote.intended_position.is_not(None))).all()
+    assert corrected and all(v.intended_position == VotePosition.AGAINST for v in corrected)
+    assert all(v.position == VotePosition.FOR for v in corrected)
 
 
 def test_import_links_vote_events_to_dossiers(session: Session, raw_dir: Path) -> None:

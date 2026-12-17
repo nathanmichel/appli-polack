@@ -185,3 +185,41 @@ def test_parse_vote_event_keeps_unknown_group_reference_as_published() -> None:
 
     assert parsed.votes
     assert {v.group_source_id for v in parsed.votes} == {"PO0"}
+
+
+def test_parse_vote_event_reads_requester() -> None:
+    parsed = fr_assemblee.parse_vote_event(load_fixture("scrutin_VTANR5L17V999.json"))
+
+    assert parsed.event.requester == 'Président du groupe "Les Démocrates"'
+
+
+def test_parse_vote_event_reads_declared_corrections() -> None:
+    """Mises au point : un député déclare après coup qu'il voulait voter autrement."""
+    doc = _scrutin_with_groups(
+        [
+            {
+                "organeRef": "PO845419",
+                "vote": {
+                    "decompteNominatif": {
+                        "pours": {"votant": [_voter("PA2"), _voter("PA3")]},
+                        "contres": {"votant": [_voter("PA1"), _voter("PA4")]},
+                    }
+                },
+            }
+        ]
+    )
+    doc["scrutin"]["miseAuPoint"] = {
+        "pours": {"votant": _voter("PA1")},
+        "abstentions": [None, {"votant": [_voter("PA2")]}],
+        "nonVotants": None,
+        "dysfonctionnement": {"contre": {"votant": _voter("PA3")}, "pour": None},
+    }
+
+    intended = {v.member_source_id: v.intended_position for v in fr_assemblee.parse_vote_event(doc).votes}
+
+    assert intended == {
+        "PA1": VotePosition.FOR,
+        "PA2": VotePosition.ABSTENTION,
+        "PA3": VotePosition.AGAINST,
+        "PA4": None,
+    }

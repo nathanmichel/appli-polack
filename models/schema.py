@@ -156,6 +156,8 @@ class VoteEvent(Base):
     date: Mapped[dt.date | None] = mapped_column(Date, index=True)
     title: Mapped[str] = mapped_column(Text)
     vote_type: Mapped[str | None] = mapped_column(Text)
+    # Auteur de la demande de scrutin public, tel que publié (« Président du groupe "…" »).
+    requester: Mapped[str | None] = mapped_column(Text)
     result: Mapped[str | None] = mapped_column(Text)
     voters: Mapped[int | None] = mapped_column(Integer)
     expressed: Mapped[int | None] = mapped_column(Integer)
@@ -187,6 +189,9 @@ class IndividualVote(Base):
     group_id: Mapped[int | None] = mapped_column(ForeignKey("political_group.id"), index=True)
     source_id: Mapped[str] = mapped_column(Text)
     position: Mapped[VotePosition] = mapped_column(_str_enum(VotePosition))
+    # Mise au point : position que le député déclare après coup avoir voulu exprimer.
+    # Le vote officiel (`position`) n'est pas modifié.
+    intended_position: Mapped[VotePosition | None] = mapped_column(_str_enum(VotePosition), nullable=True)
     by_delegation: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
