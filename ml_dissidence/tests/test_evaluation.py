@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-
 from dissidence.baselines import dissidence_passee, toujours_aligne
 from dissidence.evaluation import metriques, plis, seuil_optimal, valider
 
