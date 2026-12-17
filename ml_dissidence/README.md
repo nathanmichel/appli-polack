@@ -113,7 +113,7 @@ ml_dissidence/
 | 01 — Exploration | fait : voir `notebooks/01_exploration.ipynb` |
 | 02 — Baselines | fait : PR-AUC 0,036 (toujours aligné), 0,122 (dissidence passée), **0,215** (50 derniers votes) |
 | 03 — Modèles (régression logistique, LightGBM) | fait : test PR-AUC **0,210** (logistique), 0,179 (LightGBM), 0,155 (meilleure baseline) |
-| 04 — Analyse des erreurs | à venir |
+| 04 — Analyse des erreurs | fait : rappel 28 %, précision 25 % (logistique) ; erreurs typiques et variables clés |
 | 05 — Approfondissement : erreurs selon les catégories | à venir |
 | 06 — Approfondissement : stabilité dans le temps | à venir |
 
@@ -137,3 +137,10 @@ Modèles (validation croisée → test) :
   probabilités mal calibrées (poids des dissidences ≈ 9) ;
 - les deux battent toutes les baselines sur le test (B2b : 0,155 ; hasard : 0,033). L'écart de LightGBM est étudié
   dans les notebooks 04 et 06 (hypothèses : extrapolation des variables de calendrier, changement de période).
+
+Analyse des erreurs (test) :
+- les modèles captent la ligne du groupe (une abstention de groupe signale une division), le groupe, les séries de
+  dissidence et le contexte du scrutin (demandeur, auteur de l'amendement, thème) ;
+- ils ratent les dissidences isolées de députés très disciplinés, sans signe avant-coureur, et ne savent pas quand
+  une série s'arrête ; 3,7 % des dissidences ratées sont des « dissidences involontaires » (mises au point) ;
+- `mois_depuis_debut` est la 3e variable de LightGBM (SHAP) mais la 13e de la logistique : piste d'extrapolation.
