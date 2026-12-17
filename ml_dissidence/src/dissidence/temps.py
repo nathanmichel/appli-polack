@@ -14,6 +14,8 @@ Les hyperparamètres sont ceux retenus au notebook 03 (aucun nouveau réglage).
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import pandas as pd
 
 from dissidence.evaluation import CIBLE, Methode, metriques
@@ -26,7 +28,7 @@ def fenetres_croissantes(dates: pd.Series, debut: str | pd.Timestamp, pas_mois: 
     bornes = list(pd.date_range(debut, fin_donnees, freq=pd.DateOffset(months=pas_mois)))
     if bornes[-1] < fin_donnees:
         bornes.append(fin_donnees)
-    return list(zip(bornes[:-1], bornes[1:]))
+    return list(pairwise(bornes))
 
 
 def evaluer_fenetres(

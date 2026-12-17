@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import numpy as np
 import pandas as pd
 from dissidence.baselines import dissidence_recente
@@ -58,7 +60,7 @@ def test_windows_follow_each_other_without_overlap() -> None:
     fenetres = fenetres_croissantes(dates, "2025-04-01", pas_mois=2)
 
     assert fenetres[0][0] == pd.Timestamp("2025-04-01")
-    assert all(fin == debut_suivant for (_, fin), (debut_suivant, _) in zip(fenetres, fenetres[1:]))
+    assert all(fin == debut_suivant for (_, fin), (debut_suivant, _) in pairwise(fenetres))
     assert fenetres[-1][1] > dates.max()
 
 
