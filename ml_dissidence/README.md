@@ -111,7 +111,7 @@ ml_dissidence/
 | Étape | État |
 |---|---|
 | 01 — Exploration | fait : voir `notebooks/01_exploration.ipynb` |
-| 02 — Baselines | à venir |
+| 02 — Baselines | fait : PR-AUC 0,036 (toujours aligné), 0,122 (dissidence passée), **0,215** (50 derniers votes) |
 | 03 — Modèles (régression logistique, LightGBM) | à venir |
 | 04 — Analyse des erreurs | à venir |
 | 05 — Approfondissement : erreurs selon les catégories | à venir |
@@ -123,3 +123,10 @@ Principaux constats de l'exploration (période d'entraînement) :
 - santé et fin de vie sont les thèmes les plus clivants (6,8 %) ;
 - la dissidence passée d'un député prédit fortement sa dissidence future (de 0,9 % à 17 % selon la tranche) ;
 - un amendement de son propre groupe, ou un scrutin demandé par son groupe, divise deux fois moins.
+
+Baselines (validation croisée groupée par scrutin, période d'entraînement) :
+- « toujours aligné » : accuracy 96,4 % mais aucune dissidence détectée (PR-AUC 0,036) ;
+- la dissidence sur les 50 derniers votes est la référence à battre (PR-AUC 0,215, F1 0,27) ;
+- la dissidence vient en séries : après un vote dissident sur le même texte le même jour, le suivant l'est
+  3 fois sur 10 (contre moins de 3 sur 100 sinon). Conséquence signalée : la validation croisée groupée par
+  scrutin (et non par texte) peut être un peu optimiste ; le test temporel le vérifiera.
