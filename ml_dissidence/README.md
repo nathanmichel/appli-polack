@@ -85,7 +85,8 @@ uv run --group ml python -m dissidence.jeu_de_donnees # construit le jeu de donn
 cd ml_dissidence && uv run --project .. --group ml pytest   # tests (règles de la cible, absence de fuite)
 ```
 
-Ouvrir les notebooks dans l'ordre (par exemple dans VS Code, en choisissant l'environnement `.venv` du dépôt),
+Les notebooks 04, 05 et 06 réutilisent les modèles enregistrés par le 03 : il faut donc les exécuter **dans l'ordre**
+(le 03 prend environ 25 minutes, le 06 environ 10). Ouvrir les notebooks dans l'ordre (par exemple dans VS Code, en choisissant l'environnement `.venv` du dépôt),
 ou les ré-exécuter en ligne de commande :
 
 ```bash
@@ -97,50 +98,85 @@ cd ml_dissidence/notebooks && uv run --project ../.. --group ml jupyter nbconver
 ```
 ml_dissidence/
 ├── data/            gouvernements.csv (versionné) ; jeu_dissidence.parquet (généré) ; README.md
-├── src/dissidence/  config, extraction (SQLite), cible, variables, themes, libelles, jeu_de_donnees, figures
+├── src/dissidence/  données : config, extraction (SQLite), cible, variables, themes, libelles, jeu_de_donnees
+│                    modèles : evaluation, baselines, modeles, reglage ; approfondissements : categories, temps
+│                    figures (style commun des graphiques)
 ├── notebooks/       01_exploration, 02_baselines, 03_modeles, 04_erreurs,
 │                    05_approfondissement_categories, 06_approfondissement_temps
 ├── figures/         graphiques réutilisables pour la soutenance (PNG)
-├── results/         tableaux de résultats (réglages essayés, comparatifs)
+├── results/         tableaux de résultats (CSV versionnés) ; modèles et prédictions (générés, non versionnés)
 ├── tests/           tests de la cible, de l'absence de fuite et des libellés
 └── CONTRIBUTIONS.md qui a fait quoi
 ```
 
 ## Résultats
 
-| Étape | État |
-|---|---|
-| 01 — Exploration | fait : voir `notebooks/01_exploration.ipynb` |
-| 02 — Baselines | fait : PR-AUC 0,036 (toujours aligné), 0,122 (dissidence passée), **0,215** (50 derniers votes) |
-| 03 — Modèles (régression logistique, LightGBM) | fait : test PR-AUC **0,210** (logistique), 0,179 (LightGBM), 0,155 (meilleure baseline) |
-| 04 — Analyse des erreurs | fait : rappel 28 %, précision 25 % (logistique) ; erreurs typiques et variables clés |
-| 05 — Approfondissement : erreurs selon les catégories | à venir |
-| 06 — Approfondissement : stabilité dans le temps | à venir |
+| Étape | Notebook | Résultat principal |
+|---|---|---|
+| Exploration | `01_exploration` | 3,6 % de dissidence ; de 0,8 % (LFI-NFP) à 18 % (LIOT) |
+| Baselines | `02_baselines` | PR-AUC 0,036 (toujours aligné), 0,122 (dissidence passée), 0,215 (50 derniers votes) |
+| Modèles | `03_modeles` | Test : **logistique 0,210**, LightGBM 0,179, meilleure baseline 0,155, hasard 0,033 |
+| Erreurs | `04_erreurs` | Rappel 28 %, précision 25 % ; ratés : dissidences isolées, fins de séries |
+| Approfondissement 1 | `05_approfondissement_categories` | Fiable pour les groupes divisés ; rappel nul pour RN et LFI-NFP |
+| Approfondissement 2 | `06_approfondissement_temps` | Validation aléatoire trop optimiste ; réentraîner ; pas de calendrier pour les arbres |
 
-Principaux constats de l'exploration (période d'entraînement) :
-- dissidence très inégale entre groupes : de 0,8 % (LFI-NFP) à 18 % (LIOT) ;
-- une ligne de groupe « abstention » signale un groupe divisé : 11,3 % de dissidence ;
-- santé et fin de vie sont les thèmes les plus clivants (6,8 %) ;
-- la dissidence passée d'un député prédit fortement sa dissidence future (de 0,9 % à 17 % selon la tranche) ;
-- un amendement de son propre groupe, ou un scrutin demandé par son groupe, divise deux fois moins.
+### Synthèse
 
-Baselines (validation croisée groupée par scrutin, période d'entraînement) :
-- « toujours aligné » : accuracy 96,4 % mais aucune dissidence détectée (PR-AUC 0,036) ;
-- la dissidence sur les 50 derniers votes est la référence à battre (PR-AUC 0,215, F1 0,27) ;
-- la dissidence vient en séries : après un vote dissident sur le même texte le même jour, le suivant l'est
-  3 fois sur 10 (contre moins de 3 sur 100 sinon). Conséquence signalée : la validation croisée groupée par
-  scrutin (et non par texte) peut être un peu optimiste ; le test temporel le vérifiera.
+**La question** : connaissant la ligne de son groupe, un député va-t-il dévier ? Sur 1,45 million de votes de la
+17e législature, 3,6 % sont dissidents : la classe est très minoritaire, d'où la PR-AUC comme métrique principale.
 
-Modèles (validation croisée → test) :
-- régression logistique : PR-AUC 0,264 → **0,210**, bien calibrée (Brier 0,029) ;
-- LightGBM : PR-AUC **0,343** → 0,179 : meilleur en validation mais nettement moins stable dans le temps, et
-  probabilités mal calibrées (poids des dissidences ≈ 9) ;
-- les deux battent toutes les baselines sur le test (B2b : 0,155 ; hasard : 0,033). L'écart de LightGBM est étudié
-  dans les notebooks 04 et 06 (hypothèses : extrapolation des variables de calendrier, changement de période).
+**1. Le contexte du scrutin aide à prédire la dissidence, au-delà du passé du député.** Sur le jeu de test (les
+scrutins de juillet à décembre 2026), la régression logistique atteint une PR-AUC de 0,210 : 6 fois le hasard (0,033)
+et nettement plus que la meilleure règle simple (0,155). Au seuil retenu, elle retrouve 28 % des dissidences et une
+alerte sur quatre est juste.
 
-Analyse des erreurs (test) :
-- les modèles captent la ligne du groupe (une abstention de groupe signale une division), le groupe, les séries de
-  dissidence et le contexte du scrutin (demandeur, auteur de l'amendement, thème) ;
-- ils ratent les dissidences isolées de députés très disciplinés, sans signe avant-coureur, et ne savent pas quand
-  une série s'arrête ; 3,7 % des dissidences ratées sont des « dissidences involontaires » (mises au point) ;
-- `mois_depuis_debut` est la 3e variable de LightGBM (SHAP) mais la 13e de la logistique : piste d'extrapolation.
+**2. Ce qui annonce une dissidence** : une ligne de groupe « abstention » (le groupe est divisé), l'appartenance à un
+groupe peu discipliné (LIOT, Horizons, Démocrates, DR), une **série** de dissidences en cours sur le même texte (après
+un vote dissident, le suivant l'est 3 fois sur 10), les textes de santé et de fin de vie. Ce qui annonce l'alignement :
+un scrutin demandé par son groupe, un amendement de son propre groupe, une motion.
+
+**3. Ce que le modèle ne sait pas faire** : prévoir les dissidences isolées des groupes très disciplinés (RN,
+LFI-NFP : rappel nul), et savoir quand une série s'arrête. 3,7 % des dissidences ratées sont d'ailleurs des erreurs
+de vote reconnues par les députés eux-mêmes (mises au point).
+
+**4. Le modèle le plus simple l'emporte, et c'est instructif.** LightGBM était le meilleur en validation croisée
+aléatoire (0,343) mais pas sur le test (0,179). Les approfondissements expliquent pourquoi :
+- la validation croisée aléatoire, même groupée par scrutin, est trop optimiste quand le phénomène évolue dans le
+  temps ; une validation temporelle donne le même classement que le test ;
+- un arbre n'extrapole pas les dates : sans les variables de calendrier, LightGBM rejoint la logistique ;
+- ses probabilités sont mal calibrées, différemment selon les groupes, ce qui brouille le classement global.
+
+**5. Le comportement change dans le temps** : un modèle figé se dégrade en quelques mois, et ce sont désormais les
+votes les plus récents qui comptent le plus. Il faut réentraîner le modèle à chaque mise à jour des données.
+
+**Pour l'application Polack** : utiliser la régression logistique (probabilités bien calibrées, stable, quelques
+secondes d'entraînement), réentraînée à chaque import, pour signaler les textes susceptibles de diviser les groupes.
+
+### Limites
+
+- Avis du gouvernement et de la commission non disponibles dans nos sources.
+- Statut de DR après octobre 2025 codé par choix (hors gouvernement, soutien ambigu).
+- Hyperparamètres réglés sur un quart des scrutins et par validation croisée aléatoire ; une validation temporelle
+  serait préférable (leçon de l'approfondissement 2).
+- Les pistes d'amélioration (retirer le calendrier, régler par validation temporelle) n'ont **pas** été appliquées au
+  test final, pour ne pas choisir un modèle après avoir vu le test.
+
+### Graphiques pour la soutenance (20 à 30 minutes)
+
+Tous dans `figures/`. Ordre proposé :
+
+| # | Figure | Message |
+|---|---|---|
+| 1 | `01_dissidence_par_groupe.png` | Le phénomène : 3,6 % de dissidence, très inégale selon les groupes |
+| 2 | `02_dissidence_type_et_ligne.png` | Une ligne de groupe « abstention » signale un groupe divisé |
+| 3 | `06_dissidence_passee_vs_observee.png` | Le passé prédit l'avenir : idée des baselines |
+| 4 | `07_baselines_precision_rappel.png` | Pourquoi la PR-AUC, et la barre à franchir (0,215) |
+| 5 | `12_test_precision_rappel.png` | Résultat final sur le test : la logistique devant |
+| 6 | `13_matrices_confusion.png` | Ce que cela veut dire concrètement : 28 % retrouvées, 1 alerte sur 4 juste |
+| 7 | `14_coefficients_logistique.png` | Ce que le modèle a appris (variables clés) |
+| 8 | `17_fiabilite_par_groupe.png` | Approfondissement 1 : fiable pour les groupes divisés, pas pour RN / LFI-NFP |
+| 9 | `20_validation_temporelle.png` | Approfondissement 2 : validation aléatoire trop optimiste, stabilité dans le temps |
+| 10 | `22_modele_fige_vs_reentraine.png` | Il faut réentraîner, surtout LightGBM |
+
+Figures de réserve pour les questions : `11_calibration_modeles.png` (calibration), `16_shap_essaim_lightgbm.png`
+(SHAP), `21_effet_variables_calendrier.png` (extrapolation), `23_importance_dans_le_temps.png` (importance qui évolue).
