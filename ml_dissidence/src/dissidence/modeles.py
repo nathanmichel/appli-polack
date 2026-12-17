@@ -15,6 +15,7 @@ même protocole (`evaluation.valider`).
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 import lightgbm as lgb
@@ -40,15 +41,24 @@ NB_COEURS = 4
 # --- Modèle 1 : régression logistique ----------------------------------------------------
 
 
-def regression_logistique(alpha: float = 1.0, poids: str | None = "balanced") -> Pipeline:
-    """`alpha` : force de la régularisation (grand alpha = coefficients plus resserrés vers 0, modèle plus prudent)."""
+def _parmi(liste: Sequence[str], variables: Sequence[str]) -> list[str]:
+    return [v for v in liste if v in variables]
+
+
+def regression_logistique(
+    alpha: float = 1.0, poids: str | None = "balanced", variables: Sequence[str] = VARIABLES
+) -> Pipeline:
+    """`alpha` : force de la régularisation (grand alpha = coefficients plus resserrés vers 0, modèle plus prudent).
+
+    `variables` : sous-ensemble de VARIABLES à utiliser (toutes par défaut).
+    """
     preparation = ColumnTransformer(
         [
             ("numeriques", make_pipeline(SimpleImputer(strategy="median", add_indicator=True), StandardScaler()),
-             VARIABLES_NUMERIQUES),
-            ("binaires", SimpleImputer(strategy="most_frequent"), VARIABLES_BINAIRES),
+             _parmi(VARIABLES_NUMERIQUES, variables)),
+            ("binaires", SimpleImputer(strategy="most_frequent"), _parmi(VARIABLES_BINAIRES, variables)),
             ("categorielles", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=100),
-             VARIABLES_CATEGORIELLES),
+             _parmi(VARIABLES_CATEGORIELLES, variables)),
         ],
         verbose_feature_names_out=False,
     )
@@ -56,10 +66,12 @@ def regression_logistique(alpha: float = 1.0, poids: str | None = "balanced") ->
     return Pipeline([("preparation", preparation), ("modele", modele)])
 
 
-def methode_logistique(**parametres: Any) -> Methode:
+def methode_logistique(variables: Sequence[str] = VARIABLES, **parametres: Any) -> Methode:
+    colonnes = list(variables)
+
     def methode(apprentissage: pd.DataFrame, validation: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
-        modele = regression_logistique(**parametres).fit(apprentissage[VARIABLES], apprentissage[CIBLE])
-        return modele.predict_proba(apprentissage[VARIABLES])[:, 1], modele.predict_proba(validation[VARIABLES])[:, 1]
+        modele = regression_logistique(variables=colonnes, **parametres).fit(apprentissage[colonnes], apprentissage[CIBLE])
+        return modele.predict_proba(apprentissage[colonnes])[:, 1], modele.predict_proba(validation[colonnes])[:, 1]
 
     return methode
 
@@ -86,15 +98,21 @@ class PreparationLGBM:
     validation devient une valeur manquante (que LightGBM sait traiter).
     """
 
-    def __init__(self) -> None:
+    # Attribut de classe : les préparations enregistrées avant l'ajout de ce paramètre gardent toutes les variables.
+    variables: list[str] = VARIABLES
+
+    def __init__(self, variables: Sequence[str] = VARIABLES) -> None:
+        self.variables = list(variables)
         self.categories: dict[str, list[str]] = {}
 
     def fit(self, donnees: pd.DataFrame) -> PreparationLGBM:
-        self.categories = {c: sorted(donnees[c].dropna().astype(str).unique()) for c in VARIABLES_CATEGORIELLES}
+        self.categories = {
+            c: sorted(donnees[c].dropna().astype(str).unique()) for c in _parmi(VARIABLES_CATEGORIELLES, self.variables)
+        }
         return self
 
     def transform(self, donnees: pd.DataFrame) -> pd.DataFrame:
-        matrice = donnees[VARIABLES].copy()
+        matrice = donnees[self.variables].copy()
         for colonne, categories in self.categories.items():
             valeurs = matrice[colonne].astype("string")
             valeurs = valeurs.where(valeurs.isin(categories))  # inconnue → manquante
@@ -109,15 +127,17 @@ def lightgbm(**parametres: Any) -> lgb.LGBMClassifier:
     )
 
 
-def entrainer_lightgbm(apprentissage: pd.DataFrame, **parametres: Any) -> tuple[PreparationLGBM, lgb.LGBMClassifier]:
-    preparation = PreparationLGBM().fit(apprentissage)
+def entrainer_lightgbm(
+    apprentissage: pd.DataFrame, variables: Sequence[str] = VARIABLES, **parametres: Any
+) -> tuple[PreparationLGBM, lgb.LGBMClassifier]:
+    preparation = PreparationLGBM(variables).fit(apprentissage)
     modele = lightgbm(**parametres).fit(preparation.transform(apprentissage), apprentissage[CIBLE])
     return preparation, modele
 
 
-def methode_lightgbm(**parametres: Any) -> Methode:
+def methode_lightgbm(variables: Sequence[str] = VARIABLES, **parametres: Any) -> Methode:
     def methode(apprentissage: pd.DataFrame, validation: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
-        preparation, modele = entrainer_lightgbm(apprentissage, **parametres)
+        preparation, modele = entrainer_lightgbm(apprentissage, variables, **parametres)
         return (
             modele.predict_proba(preparation.transform(apprentissage))[:, 1],
             modele.predict_proba(preparation.transform(validation))[:, 1],

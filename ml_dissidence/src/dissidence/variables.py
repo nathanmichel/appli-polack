@@ -54,6 +54,9 @@ VARIABLES_CATEGORIELLES = [
     "auteur_relation",
 ]
 VARIABLES = VARIABLES_NUMERIQUES + VARIABLES_BINAIRES + VARIABLES_CATEGORIELLES
+# Variables « de calendrier » : elles situent le vote dans le temps (étudiées dans l'approfondissement 2).
+VARIABLES_CALENDRIER = ["mois_depuis_debut", "periode_gouvernement"]
+VARIABLES_SANS_CALENDRIER = [v for v in VARIABLES if v not in VARIABLES_CALENDRIER]
 
 
 # --- Caractéristiques du scrutin (connues avant le vote) ---------------------------------

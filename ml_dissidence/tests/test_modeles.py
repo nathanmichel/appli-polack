@@ -14,7 +14,7 @@ from dissidence.reglage import (
     regler,
     sous_echantillon_scrutins,
 )
-from dissidence.variables import VARIABLES, ajouter_variables
+from dissidence.variables import VARIABLES, VARIABLES_SANS_CALENDRIER, ajouter_variables
 
 PETIT_LGBM = {"n_estimators": 20, "num_leaves": 7, "min_child_samples": 5}
 
@@ -92,3 +92,15 @@ def test_subsample_keeps_whole_votes(jeu: pd.DataFrame) -> None:
 
     assert extrait["scrutin_id"].nunique() == int(jeu["scrutin_id"].nunique() * 0.25)
     assert (extrait.groupby("scrutin_id").size() == tailles[extrait["scrutin_id"].unique()]).all()
+
+
+@pytest.mark.parametrize("fabrique", [methode_logistique, methode_lightgbm])
+def test_models_can_be_restricted_to_a_subset_of_variables(jeu: pd.DataFrame, fabrique) -> None:
+    apprentissage, validation = _decoupe(jeu)
+    parametres = PETIT_LGBM if fabrique is methode_lightgbm else {}
+    methode = fabrique(variables=VARIABLES_SANS_CALENDRIER, **parametres)
+    reference = methode(apprentissage, validation)[1]
+
+    # Les variables retirées n'ont plus aucun effet.
+    modifie = validation.assign(mois_depuis_debut=999.0, periode_gouvernement="Inconnu")
+    np.testing.assert_allclose(methode(apprentissage, modifie)[1], reference)
