@@ -3,3 +3,5 @@ data/jeu_dissidence.parquet
 data/jeu_dissidence.json
 results/*.parquet
 .ipynb_checkpoints/
+results/*.joblib
+results/modeles/
