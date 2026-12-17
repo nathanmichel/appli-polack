@@ -112,7 +112,7 @@ ml_dissidence/
 |---|---|
 | 01 — Exploration | fait : voir `notebooks/01_exploration.ipynb` |
 | 02 — Baselines | fait : PR-AUC 0,036 (toujours aligné), 0,122 (dissidence passée), **0,215** (50 derniers votes) |
-| 03 — Modèles (régression logistique, LightGBM) | à venir |
+| 03 — Modèles (régression logistique, LightGBM) | fait : test PR-AUC **0,210** (logistique), 0,179 (LightGBM), 0,155 (meilleure baseline) |
 | 04 — Analyse des erreurs | à venir |
 | 05 — Approfondissement : erreurs selon les catégories | à venir |
 | 06 — Approfondissement : stabilité dans le temps | à venir |
@@ -130,3 +130,10 @@ Baselines (validation croisée groupée par scrutin, période d'entraînement) :
 - la dissidence vient en séries : après un vote dissident sur le même texte le même jour, le suivant l'est
   3 fois sur 10 (contre moins de 3 sur 100 sinon). Conséquence signalée : la validation croisée groupée par
   scrutin (et non par texte) peut être un peu optimiste ; le test temporel le vérifiera.
+
+Modèles (validation croisée → test) :
+- régression logistique : PR-AUC 0,264 → **0,210**, bien calibrée (Brier 0,029) ;
+- LightGBM : PR-AUC **0,343** → 0,179 : meilleur en validation mais nettement moins stable dans le temps, et
+  probabilités mal calibrées (poids des dissidences ≈ 9) ;
+- les deux battent toutes les baselines sur le test (B2b : 0,155 ; hasard : 0,033). L'écart de LightGBM est étudié
+  dans les notebooks 04 et 06 (hypothèses : extrapolation des variables de calendrier, changement de période).
