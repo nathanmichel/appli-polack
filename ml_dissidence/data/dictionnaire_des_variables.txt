@@ -1,0 +1,87 @@
+JEU DE DONNÉES — PRÉDIRE LA DISSIDENCE DES DÉPUTÉS
+Projet d'apprentissage automatique (M1) — Nathan Michel, Jenny Vienne, Camille
+
+Fichier : jeu_dissidence.parquet (format Parquet, environ 50 Mo)
+Lecture en Python : pandas.read_parquet("jeu_dissidence.parquet")
+Métadonnées (dates, exclusions, découpage) : jeu_dissidence.json, et dans le fichier Parquet lui-même
+
+SOURCE
+Données ouvertes officielles de l'Assemblée nationale (data.assemblee-nationale.fr), 17e législature :
+députés, groupes politiques, scrutins publics et votes nominatifs, dossiers législatifs.
+Extraction du 17 décembre 2026 ; scrutins du 8 octobre 2024 au 16 décembre 2026.
+La table des gouvernements successifs (groupes participant au gouvernement) a été saisie à la main.
+
+QUESTION ÉTUDIÉE
+Sachant la position majoritaire de son groupe sur un scrutin, un député va-t-il voter contre elle ?
+
+UNITÉ D'OBSERVATION
+Une ligne = un couple (député, scrutin) où le député a voté pour, contre ou s'est abstenu, en étant membre
+d'un groupe politique ce jour-là.
+1 449 129 lignes ; 645 députés ; 10 502 scrutins ; 44 colonnes.
+
+Exclusions : non-votants (26 597), non-inscrits (12 672), groupe avec moins de 3 autres votants exprimés
+(47 069), égalité entre les deux positions majoritaires du groupe (5 712).
+
+CIBLE
+dissident          1 si le vote du député diffère de la ligne de son groupe (abstention comprise), sinon 0.
+                   Taux : 3,56 %. C'est la cible retenue.
+dissident_oppose   Variante de contrôle : 1 seulement si le député vote pour quand son groupe vote contre,
+                   ou l'inverse. Taux : 1,73 %.
+
+La « ligne du groupe » est la position majoritaire (pour / contre / abstention) des AUTRES membres du groupe
+qui se sont exprimés sur le scrutin : le député lui-même est retiré du décompte.
+
+DÉCOUPAGE
+jeu                « entrainement » ou « test ». Le test regroupe les 20 % de scrutins les plus récents
+                   (à partir du 17 juillet 2026, 261 361 lignes).
+
+VARIABLES EXPLICATIVES (23, utilisées par les modèles)
+Règle anti-fuite : seules des informations connues avant le vote. L'historique est calculé uniquement sur les
+scrutins strictement antérieurs ; la seule information du scrutin courant est la ligne du groupe hors député.
+
+Historique du député
+  nb_votes_passes               nombre de votes exprimés antérieurs retenus dans le jeu
+  taux_dissidence_passe         part de dissidences parmi ses votes antérieurs (variante A)
+  taux_dissidence_recente       part de dissidences sur ses 50 derniers votes
+  taux_dissidence_oppose_passe  part de votes opposés à son groupe parmi ses votes antérieurs (variante B)
+  taux_participation_passe      part des scrutins depuis le début de son mandat où il s'est exprimé
+Historique du groupe
+  division_groupe_passee        taux de dissidence passé des membres du groupe
+  division_groupe_theme_passee  même chose, sur les scrutins antérieurs du même thème
+  nb_votes_groupe_theme_passes  nombre de votes antérieurs du groupe sur ce thème
+Député
+  age                           âge à la date du scrutin (années)
+  femme                         1 si la civilité est « Mme »
+  groupe                        sigle du groupe politique au moment du vote (RN, EPR, LFI-NFP, SOC, DR…)
+  groupe_au_gouvernement        1 si le groupe participe au gouvernement en fonction
+  groupe_soutien_ambigu         1 pour DR après octobre 2025 (ministres LR sans participation officielle)
+Scrutin
+  ligne_groupe                  position majoritaire du groupe hors député : pour, contre ou abstention
+  type_scrutin                  amendement, article, ensemble (du texte), motion, autre
+  theme                         thème du texte, par règles de mots-clés (budget, santé et fin de vie…)
+  scrutin_solennel              1 pour un scrutin public solennel
+  mois_depuis_debut             mois écoulés depuis le début de la législature (18 juillet 2024)
+  periode_gouvernement          gouvernement en fonction (Barnier, Bayrou, Lecornu II…)
+  demandeur_categorie           qui a demandé le scrutin public : groupe, présidence de séance, conférence des
+                                présidents, gouvernement, commission, autre, inconnu
+  demandeur_mon_groupe          1 si le groupe du député a demandé le scrutin
+  auteur_relation               auteur de l'amendement par rapport au député : lui_meme, meme_groupe,
+                                autre_groupe, gouvernement, commission, depute_non_identifie, inconnu,
+                                sans_objet (pas un amendement)
+  auteur_est_le_depute          1 si le député a lui-même déposé l'amendement
+
+COLONNES D'IDENTIFICATION ET D'ANALYSE (pas des variables du modèle)
+  scrutin_id, scrutin_uid       identifiants du scrutin (uid = identifiant officiel, ex. VTANR5L17V999)
+  numero, date                  numéro et date du scrutin (le numéro croît avec la date)
+  titre, dossier_titre          libellé du scrutin et titre du texte examiné
+  resultat                      adopté / rejeté
+  depute_id, depute_uid         identifiants du député (uid = identifiant officiel, ex. PA1008)
+  prenom, nom                   identité du député
+  position                      vote du député : pour, contre, abstention (ne jamais utiliser comme variable)
+  position_voulue               position déclarée après coup dans une « mise au point » (sinon vide)
+  groupe_pour, groupe_contre,   décomptes du groupe sur ce scrutin, hors député (servent à calculer la ligne ;
+  groupe_abstention,            ne jamais utiliser comme variables)
+  groupe_votants
+  auteur_categorie              catégorie brute de l'auteur de l'amendement, avant mise en relation avec le député
+
+Code complet (construction, tests anti-fuite, modèles) : dossier ml_dissidence/ du dépôt du projet.

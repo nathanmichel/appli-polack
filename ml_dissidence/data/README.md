@@ -6,6 +6,7 @@ Aucune grosse donnée n'est versionnée : tout se regénère à partir des donn�
 |---|---|---|
 | `gouvernements.csv` | oui | Gouvernements successifs (début inclus, fin exclue) et groupes qui y participent ; une source par ligne |
 | `jeu_dissidence.parquet` | non (~50 Mo) | Jeu final : une ligne par couple (député, scrutin) |
+| `dictionnaire_des_variables.txt` | oui | Description de chacune des 44 colonnes (texte brut, à joindre quand on partage le jeu) |
 | `jeu_dissidence.json` | non | Métadonnées du jeu : date d'extraction, exclusions, taux, découpage, liste des variables |
 
 ## Regénérer
